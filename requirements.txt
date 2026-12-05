@@ -1,0 +1,11 @@
+torch
+pandas
+numpy
+scikit-learn
+joblib
+matplotlib
+fastapi[standard]
+uvicorn
+requests
+httpx
+pytest
