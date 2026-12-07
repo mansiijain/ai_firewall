@@ -11,6 +11,7 @@ from pydantic import ValidationError
 from rich.console import Console
 from rich.table import Table
 
+from fogguard.runtime.orchestrator import OsmoticMode, WorkflowOrchestrator
 from fogguard.workflow.analyzer import analyze_workflow
 from fogguard.workflow.compiler import (
     WorkflowCompileError,
@@ -135,3 +136,36 @@ def workflow_sign_cmd(
         )
     else:
         console.print(f"[green]Signed[/green] plan -> {sig_path}")
+
+
+@workflow_app.command("run")
+def workflow_run_cmd(
+    plan_file: Path = typer.Argument(..., exists=True),
+    input_json: Path | None = typer.Option(None, "--input", "-i"),
+    osmotic: OsmoticMode = typer.Option("auto", "--osmotic"),
+    dry_run: bool = typer.Option(True, "--dry-run/--enforce"),
+    json_output: bool = typer.Option(False, "--json"),
+) -> None:
+    """Execute a compiled workflow DAG locally over the in-memory pub/sub orchestrator."""
+    plan = json.loads(plan_file.read_text(encoding="utf-8"))
+    if input_json is not None:
+        event = json.loads(input_json.read_text(encoding="utf-8"))
+    else:
+        event = {
+            "flow_id": "cli-sample-01",
+            "src_ip": "192.168.10.42",
+            "packet_count": 120,
+            "Tot Fwd Pkts": 120.0,
+            "Fwd Pkt Len Max": 1460.0,
+            "Flow Pkts/s": 12000.0,
+        }
+    orch = WorkflowOrchestrator(osmotic_mode=osmotic, dry_run=dry_run)
+    res = orch.invoke_sync(plan, event)
+    if json_output:
+        typer.echo(json.dumps(res.to_dict(), indent=2))
+    else:
+        console.print(
+            f"[green]Executed[/green] {res.workflow_name} corr={res.correlation_id[:10]} | "
+            f"label={res.effective_security_label} billed={res.trilemma.total_billed_ms:.2f}ms "
+            f"(wait_double_bill={res.trilemma.coordinator_wait_billed_ms:.2f}ms)"
+        )

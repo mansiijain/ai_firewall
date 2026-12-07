@@ -5,7 +5,7 @@
   "tenant": "campus-edge",
   "compliance_profile": "fog-ids-strict",
   "source_path": "workflows/detect-and-respond.yaml",
-  "compiled_at": "2026-12-07T18:11:32.882158+00:00",
+  "compiled_at": "2026-12-07T18:15:05.994079+00:00",
   "critical_path_ms": 104.0,
   "placement": {
     "available_tiers": [
@@ -61,6 +61,8 @@
       "branches": [],
       "parallel_targets": [],
       "join_target": null,
+      "collection_field": null,
+      "unwrap_default": null,
       "declassify": null,
       "recursion": null
     },
@@ -86,6 +88,8 @@
       "branches": [],
       "parallel_targets": [],
       "join_target": null,
+      "collection_field": null,
+      "unwrap_default": null,
       "declassify": null,
       "recursion": null
     },
@@ -111,6 +115,8 @@
       "branches": [],
       "parallel_targets": [],
       "join_target": null,
+      "collection_field": null,
+      "unwrap_default": "zero_vector",
       "declassify": null,
       "recursion": null
     },
@@ -136,6 +142,8 @@
       "branches": [],
       "parallel_targets": [],
       "join_target": null,
+      "collection_field": null,
+      "unwrap_default": null,
       "declassify": null,
       "recursion": null
     },
@@ -161,6 +169,8 @@
       "branches": [],
       "parallel_targets": [],
       "join_target": null,
+      "collection_field": null,
+      "unwrap_default": null,
       "declassify": null,
       "recursion": null
     },
@@ -186,6 +196,8 @@
       "branches": [],
       "parallel_targets": [],
       "join_target": null,
+      "collection_field": null,
+      "unwrap_default": null,
       "declassify": {
         "from_level": "CONFIDENTIAL",
         "to_level": "INTERNAL",
@@ -235,6 +247,8 @@
       ],
       "parallel_targets": [],
       "join_target": null,
+      "collection_field": null,
+      "unwrap_default": null,
       "declassify": null,
       "recursion": null
     },
@@ -264,6 +278,8 @@
         "check_drift"
       ],
       "join_target": null,
+      "collection_field": null,
+      "unwrap_default": null,
       "declassify": null,
       "recursion": null
     },
@@ -289,6 +305,8 @@
       "branches": [],
       "parallel_targets": [],
       "join_target": null,
+      "collection_field": null,
+      "unwrap_default": null,
       "declassify": null,
       "recursion": {
         "enabled": true,
@@ -319,6 +337,8 @@
       "branches": [],
       "parallel_targets": [],
       "join_target": null,
+      "collection_field": null,
+      "unwrap_default": null,
       "declassify": null,
       "recursion": null
     },
@@ -344,6 +364,8 @@
       "branches": [],
       "parallel_targets": [],
       "join_target": null,
+      "collection_field": null,
+      "unwrap_default": null,
       "declassify": null,
       "recursion": null
     },
@@ -369,6 +391,8 @@
       "branches": [],
       "parallel_targets": [],
       "join_target": null,
+      "collection_field": null,
+      "unwrap_default": null,
       "declassify": null,
       "recursion": null
     },
@@ -394,6 +418,8 @@
       "branches": [],
       "parallel_targets": [],
       "join_target": null,
+      "collection_field": null,
+      "unwrap_default": null,
       "declassify": null,
       "recursion": null
     }
@@ -548,5 +574,5 @@
       "audit_ledger": "INTERNAL"
     }
   },
-  "plan_sha256": "79dab38ce9aab4439cd35c402b5109e8fe36b4c60ef2ec6cdf7222c7f0c31f5f"
+  "plan_sha256": "0bf1a4d3a81e0511c3d514e691e8a78ad273d9358aaa45ab249be8794bba01d1"
 }

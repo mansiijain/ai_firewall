@@ -43,3 +43,12 @@
   - `make workflow-lint`: `fogguard-detect-and-respond` PASS (`errors=0, warnings=0, notes=0, critical_path=104.0ms`); compiled & signed `artifacts/workflows/detect-and-respond.plan.json` (`plan_sha256=79dab38c...`).
   - `Security Reviewer` subagent sign-off: `APPROVED`.
 - **Next**: Phase 5 — Serverless runtime orchestrator (`LocalRuntime` & `OpenFaaSRuntime` adapter), Event-Condition-Action triggers, NATS JetStream / in-memory pubsub bus, tail-call elision, osmotic `lite`/`full` degradation, stateless function handlers, and Hypothesis trilemma property tests.
+
+## Phase 5 — Serverless Runtime Orchestrator & Stateless Pipeline Functions
+- **Status**: Complete
+- **Actions**:
+  - Built safe AST predicate evaluator blocking arbitrary builtins/dunders (`src/fogguard/runtime/expr.py`), async pub/sub message bus (`InMemoryBus` with blake2b-jitter retries, idempotency deduplication & DLQ + `NatsJetStreamBus` adapter in `src/fogguard/runtime/bus.py`), and `WorkflowOrchestrator` supporting `LocalRuntime`, `OpenFaaSRuntime` HTTP adapter, ECA triggers, bounded tail-call trampoline (`max_call_stack_depth == 1`), `parallel`/`branch`/`for_each`, zero wait double-billing accounting, and `auto`/`full`/`lite` osmotic degradation (`src/fogguard/runtime/orchestrator.py`).
+  - Implemented all stateless FaaS pipeline handlers (`capture`, `featurize`, `coalesce`, `validate`, `infer` wired to live flagship & lite ONNX Runtime sessions, `declassify` field sanitization, `explain`, `drift`, `decide`, `enforce` observe-default, `audit` in `src/fogguard/functions/registry.py`) plus `fogguard workflow run`.
+- **Evidence**:
+  - `make check`: `ruff` + `mypy` across 59 files + 105/105 `pytest` cases passed (including Hypothesis property tests verifying Serverless Trilemma & substitution principle across arbitrary chains and bounded tail-call recursion depths).
+- **Next**: Phase 6 — Cloud-IoT continuum discrete-event placement simulator, all 8 placement strategies (Paper A P2 + Security-Aware two-stage), failure & 24h cloud-disconnect fallback, MAPE self-adaptation loop, and `fogguard sim run|compare`.

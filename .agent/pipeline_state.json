@@ -1,6 +1,6 @@
 {
   "project": "FogGuard AI Firewall",
-  "current_phase": 5,
+  "current_phase": 6,
   "phases": {
     "0": { "name": "Audit and scaffolding", "status": "done" },
     "1": { "name": "Data and feature contracts", "status": "done" },
@@ -32,6 +32,14 @@
         "make_check": "ruff + mypy + 100/100 pytest passed",
         "compiled_plan": "artifacts/workflows/detect-and-respond.plan.json",
         "sarif": "artifacts/workflows/detect-and-respond.sarif"
+      }
+    },
+    "5": {
+      "name": "Serverless runtime orchestrator and functions",
+      "status": "done",
+      "evidence": {
+        "make_check": "ruff + mypy + 105/105 pytest passed",
+        "compiled_plan": "artifacts/workflows/detect-and-respond.plan.json"
       }
     }
   }

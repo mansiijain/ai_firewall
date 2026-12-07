@@ -77,6 +77,8 @@ def compile_workflow_spec(
                 "branches": [arm.model_dump() for arm in n.branches],
                 "parallel_targets": list(n.parallel_targets),
                 "join_target": n.join_target,
+                "collection_field": n.collection_field,
+                "unwrap_default": n.unwrap_default,
                 "declassify": n.declassify.model_dump() if n.declassify else None,
                 "recursion": n.recursion.model_dump() if n.recursion else None,
             }
