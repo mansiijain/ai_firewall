@@ -1,0 +1,613 @@
+{
+  "experiment": "edgeiiot_paper_faithful",
+  "mode": "paper_faithful",
+  "model": "dcnn_bilstm",
+  "profile": "edgeiiot-v1",
+  "seed": 13,
+  "config_hash": "2f48d5b6ac106991",
+  "config": {
+    "name": "edgeiiot_paper_faithful",
+    "mode": "paper_faithful",
+    "dataset_parquet": "data/processed/edgeiiot-v1/edgeiiot.parquet",
+    "profile": "edgeiiot-v1",
+    "model": "dcnn_bilstm",
+    "seed": 13,
+    "seeds": [
+      42,
+      7,
+      13
+    ],
+    "split_strategy": "stratified",
+    "test_size": 0.2,
+    "val_size": 0.15,
+    "deduplicate_before_split": false,
+    "resample_before_split": true,
+    "smote_in_train_only": false,
+    "smote_max_samples_per_class": 1200,
+    "drop_paper_fields": true,
+    "drop_shortcuts": false,
+    "max_rows": 6000,
+    "epochs": 6,
+    "batch_size": 256,
+    "lr": 0.0005,
+    "class_weight": false,
+    "focal_loss": false,
+    "grad_clip": 1.0,
+    "early_stopping_patience": 4,
+    "clip_z": 10.0,
+    "mixed_precision": true,
+    "mlflow_tracking_uri": "sqlite:///artifacts/mlflow.db",
+    "output_dir": "artifacts\\eval\\edgeiiot\\paper_faithful_dcnn_bilstm\\seed_13"
+  },
+  "git_commit": "366f336",
+  "executed_at": "2026-12-07T17:25:25.994086+00:00",
+  "hardware": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "is_synthetic": true,
+  "data_origin": "synthetic / pending real data",
+  "train_rows": 14035,
+  "val_rows": 2477,
+  "test_rows": 4128,
+  "train_seconds": 70.612,
+  "best_val_macro_f1": 0.788971,
+  "metrics": {
+    "accuracy": 0.816134,
+    "balanced_accuracy": 0.800434,
+    "macro_precision": 0.799042,
+    "macro_recall": 0.800434,
+    "macro_f1": 0.796631,
+    "weighted_f1": 0.813747,
+    "mcc": 0.800171,
+    "roc_auc_ovr": 0.989978,
+    "pr_auc_ovr": 0.847436,
+    "fpr_at_95_recall": 0.00651,
+    "fpr_at_99_recall": 0.098958,
+    "ece": 0.059452,
+    "avg_misclassification_cost": 0.128149,
+    "false_negatives_attack": 47,
+    "false_positives_attack": 59,
+    "per_class": {
+      "Backdoor": {
+        "precision": 0.8138,
+        "recall": 0.8375,
+        "f1": 0.8255,
+        "support": 240
+      },
+      "DDoS_HTTP": {
+        "precision": 0.7717,
+        "recall": 0.8875,
+        "f1": 0.8256,
+        "support": 240
+      },
+      "DDoS_ICMP": {
+        "precision": 0.6364,
+        "recall": 0.6417,
+        "f1": 0.639,
+        "support": 240
+      },
+      "DDoS_TCP": {
+        "precision": 0.8689,
+        "recall": 0.7458,
+        "f1": 0.8027,
+        "support": 240
+      },
+      "DDoS_UDP": {
+        "precision": 0.6264,
+        "recall": 0.475,
+        "f1": 0.5403,
+        "support": 240
+      },
+      "Fingerprinting": {
+        "precision": 0.9402,
+        "recall": 0.9833,
+        "f1": 0.9613,
+        "support": 240
+      },
+      "MITM": {
+        "precision": 0.9056,
+        "recall": 0.8792,
+        "f1": 0.8922,
+        "support": 240
+      },
+      "Normal": {
+        "precision": 0.9378,
+        "recall": 0.9232,
+        "f1": 0.9304,
+        "support": 768
+      },
+      "Password": {
+        "precision": 0.7821,
+        "recall": 0.9125,
+        "f1": 0.8423,
+        "support": 240
+      },
+      "Port_Scanning": {
+        "precision": 0.7421,
+        "recall": 0.7792,
+        "f1": 0.7602,
+        "support": 240
+      },
+      "Ransomware": {
+        "precision": 0.7885,
+        "recall": 0.8542,
+        "f1": 0.82,
+        "support": 240
+      },
+      "SQL_injection": {
+        "precision": 0.6949,
+        "recall": 0.8542,
+        "f1": 0.7664,
+        "support": 240
+      },
+      "Uploading": {
+        "precision": 0.8347,
+        "recall": 0.8208,
+        "f1": 0.8277,
+        "support": 240
+      },
+      "Vulnerability_scanner": {
+        "precision": 0.8393,
+        "recall": 0.7833,
+        "f1": 0.8103,
+        "support": 240
+      },
+      "XSS": {
+        "precision": 0.8032,
+        "recall": 0.6292,
+        "f1": 0.7056,
+        "support": 240
+      }
+    },
+    "reliability_bins": [
+      {
+        "bin_low": 0.0,
+        "bin_high": 0.1,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.1,
+        "bin_high": 0.2,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.2,
+        "bin_high": 0.30000000000000004,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.30000000000000004,
+        "bin_high": 0.4,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.4,
+        "bin_high": 0.5,
+        "count": 158,
+        "acc": 0.538,
+        "conf": 0.484
+      },
+      {
+        "bin_low": 0.5,
+        "bin_high": 0.6,
+        "count": 609,
+        "acc": 0.6141,
+        "conf": 0.5509
+      },
+      {
+        "bin_low": 0.6,
+        "bin_high": 0.7,
+        "count": 612,
+        "acc": 0.7337,
+        "conf": 0.6538
+      },
+      {
+        "bin_low": 0.7,
+        "bin_high": 0.8,
+        "count": 975,
+        "acc": 0.8082,
+        "conf": 0.751
+      },
+      {
+        "bin_low": 0.8,
+        "bin_high": 0.9,
+        "count": 981,
+        "acc": 0.9144,
+        "conf": 0.8448
+      },
+      {
+        "bin_low": 0.9,
+        "bin_high": 1.0,
+        "count": 793,
+        "acc": 0.9786,
+        "conf": 0.9464
+      }
+    ],
+    "confusion_matrix": [
+      [
+        201,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        18,
+        0,
+        0,
+        21,
+        0,
+        0
+      ],
+      [
+        1,
+        213,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        18,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        154,
+        0,
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        73,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        31,
+        0,
+        179,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        78,
+        0,
+        114,
+        0,
+        0,
+        47,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        236,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        211,
+        0,
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        55,
+        0,
+        0,
+        709,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        219,
+        0,
+        0,
+        16,
+        0,
+        5,
+        0
+      ],
+      [
+        33,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        187,
+        0,
+        0,
+        0,
+        0,
+        20
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        18,
+        0,
+        0,
+        0,
+        205,
+        0,
+        0,
+        0,
+        17
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        28,
+        0,
+        0,
+        205,
+        0,
+        1,
+        0
+      ],
+      [
+        11,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        197,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        19,
+        0,
+        0,
+        0,
+        0,
+        33,
+        0,
+        0,
+        0,
+        0,
+        188,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        47,
+        41,
+        0,
+        0,
+        0,
+        151
+      ]
+    ],
+    "classification_report": "                       precision    recall  f1-score   support\n\n             Backdoor     0.8138    0.8375    0.8255       240\n            DDoS_HTTP     0.7717    0.8875    0.8256       240\n            DDoS_ICMP     0.6364    0.6417    0.6390       240\n             DDoS_TCP     0.8689    0.7458    0.8027       240\n             DDoS_UDP     0.6264    0.4750    0.5403       240\n       Fingerprinting     0.9402    0.9833    0.9613       240\n                 MITM     0.9056    0.8792    0.8922       240\n               Normal     0.9378    0.9232    0.9304       768\n             Password     0.7821    0.9125    0.8423       240\n        Port_Scanning     0.7421    0.7792    0.7602       240\n           Ransomware     0.7885    0.8542    0.8200       240\n        SQL_injection     0.6949    0.8542    0.7664       240\n            Uploading     0.8347    0.8208    0.8277       240\nVulnerability_scanner     0.8393    0.7833    0.8103       240\n                  XSS     0.8032    0.6292    0.7056       240\n\n             accuracy                         0.8161      4128\n            macro avg     0.7990    0.8004    0.7966      4128\n         weighted avg     0.8168    0.8161    0.8137      4128\n"
+  },
+  "leakage_audit": {
+    "mode": "paper_faithful",
+    "passed": false,
+    "train_rows": 14035,
+    "test_rows": 4128,
+    "exact_cross_split_duplicates": 0,
+    "cross_split_overlap_rate": 0.0,
+    "max_single_feature_stump_acc": 0.237161,
+    "top_single_feature": "mqtt.ver",
+    "flagged_single_features": [],
+    "shuffled_label_acc": 0.185966,
+    "shuffled_macro_f1": 0.020907,
+    "majority_baseline_acc": 0.186047,
+    "shuffled_sanity_passed": true,
+    "top_mi_features": [
+      {
+        "feature": "tcp.checksum",
+        "mi": 0.87699
+      },
+      {
+        "feature": "mqtt.len",
+        "mi": 0.8731
+      },
+      {
+        "feature": "dns.qry.name",
+        "mi": 0.86746
+      },
+      {
+        "feature": "icmp.seq_le",
+        "mi": 0.86482
+      },
+      {
+        "feature": "dns.retransmit_request_in",
+        "mi": 0.86374
+      },
+      {
+        "feature": "tcp.ack",
+        "mi": 0.8595
+      },
+      {
+        "feature": "mqtt.hdrflags",
+        "mi": 0.85883
+      },
+      {
+        "feature": "tcp.ack_raw",
+        "mi": 0.85874
+      },
+      {
+        "feature": "dns.qry.type",
+        "mi": 0.85738
+      },
+      {
+        "feature": "mqtt.conflags",
+        "mi": 0.85441
+      },
+      {
+        "feature": "mqtt.ver",
+        "mi": 0.85376
+      },
+      {
+        "feature": "mqtt.topic_len",
+        "mi": 0.8515
+      },
+      {
+        "feature": "http.content_length",
+        "mi": 0.85063
+      },
+      {
+        "feature": "icmp.checksum",
+        "mi": 0.8494
+      },
+      {
+        "feature": "tcp.seq",
+        "mi": 0.84748
+      }
+    ],
+    "range_shift_features": [],
+    "findings": [
+      "Resampling (SMOTE) ran BEFORE train/test split \u2014 synthetic neighbors leak."
+    ],
+    "resample_before_split_flag": true,
+    "near_duplicate_fraction": 0.015
+  },
+  "history": [
+    {
+      "epoch": 1.0,
+      "loss": 2.477816,
+      "val_acc": 0.200646,
+      "val_macro_f1": 0.123819
+    },
+    {
+      "epoch": 2.0,
+      "loss": 1.710367,
+      "val_acc": 0.430359,
+      "val_macro_f1": 0.426879
+    },
+    {
+      "epoch": 3.0,
+      "loss": 1.060786,
+      "val_acc": 0.766653,
+      "val_macro_f1": 0.716972
+    },
+    {
+      "epoch": 4.0,
+      "loss": 0.713538,
+      "val_acc": 0.795317,
+      "val_macro_f1": 0.773095
+    },
+    {
+      "epoch": 5.0,
+      "loss": 0.622831,
+      "val_acc": 0.770287,
+      "val_macro_f1": 0.740718
+    },
+    {
+      "epoch": 6.0,
+      "loss": 0.562339,
+      "val_acc": 0.807025,
+      "val_macro_f1": 0.788971
+    }
+  ],
+  "artifact_dir": "artifacts\\eval\\edgeiiot\\paper_faithful_dcnn_bilstm\\seed_13"
+}

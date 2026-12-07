@@ -1,0 +1,314 @@
+{
+  "experiment": "cicids2018_honest_ae",
+  "mode": "honest",
+  "model": "ae",
+  "profile": "cicflow-v1",
+  "seed": 42,
+  "config_hash": "ecedce5484089d1b",
+  "config": {
+    "name": "cicids2018_honest_ae",
+    "mode": "honest",
+    "dataset_parquet": "data/processed/cicflow-v1/cicids2018-ddos.parquet",
+    "profile": "cicflow-v1",
+    "model": "ae",
+    "seed": 42,
+    "seeds": [
+      42,
+      7,
+      13,
+      21,
+      99
+    ],
+    "split_strategy": "group_dedup",
+    "test_size": 0.25,
+    "val_size": 0.15,
+    "deduplicate_before_split": true,
+    "resample_before_split": false,
+    "smote_in_train_only": true,
+    "smote_max_samples_per_class": 10000,
+    "drop_paper_fields": true,
+    "drop_shortcuts": true,
+    "max_rows": 9000,
+    "epochs": 5,
+    "batch_size": 512,
+    "lr": 0.0005,
+    "class_weight": true,
+    "focal_loss": false,
+    "grad_clip": 1.0,
+    "early_stopping_patience": 4,
+    "clip_z": 10.0,
+    "mixed_precision": true,
+    "mlflow_tracking_uri": "sqlite:///artifacts/mlflow.db",
+    "output_dir": "artifacts\\eval\\cicids2018\\honest_ae\\seed_42"
+  },
+  "git_commit": "366f336",
+  "executed_at": "2026-12-07T17:02:49.805474+00:00",
+  "hardware": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "is_synthetic": false,
+  "data_origin": "real download (https://cse-cic-ids2018.s3.amazonaws.com/Processed%20Traffic%20Data%20for%20ML%20Algorithms/Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv)",
+  "train_rows": 9966,
+  "val_rows": 958,
+  "test_rows": 2128,
+  "train_seconds": 1.228,
+  "best_val_macro_f1": 1.0,
+  "metrics": {
+    "accuracy": 0.99859,
+    "balanced_accuracy": 0.999233,
+    "macro_precision": 0.998715,
+    "macro_recall": 0.999233,
+    "macro_f1": 0.998972,
+    "weighted_f1": 0.998591,
+    "mcc": 0.99714,
+    "roc_auc_ovr": 0.999999,
+    "pr_auc_ovr": 1.0,
+    "fpr_at_95_recall": 0.0,
+    "fpr_at_99_recall": 0.0,
+    "ece": 0.039906,
+    "avg_misclassification_cost": 0.014098,
+    "false_negatives_attack": 3,
+    "false_positives_attack": 0,
+    "per_class": {
+      "Benign": {
+        "precision": 0.9961,
+        "recall": 1.0,
+        "f1": 0.9981,
+        "support": 775
+      },
+      "DDOS attack-HOIC": {
+        "precision": 1.0,
+        "recall": 0.9977,
+        "f1": 0.9988,
+        "support": 1303
+      },
+      "DDOS attack-LOIC-UDP": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 50
+      }
+    },
+    "reliability_bins": [
+      {
+        "bin_low": 0.0,
+        "bin_high": 0.1,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.1,
+        "bin_high": 0.2,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.2,
+        "bin_high": 0.30000000000000004,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.30000000000000004,
+        "bin_high": 0.4,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.4,
+        "bin_high": 0.5,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.5,
+        "bin_high": 0.6000000000000001,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.6,
+        "bin_high": 0.7,
+        "count": 1,
+        "acc": 0.0,
+        "conf": 0.6564
+      },
+      {
+        "bin_low": 0.7,
+        "bin_high": 0.8,
+        "count": 3,
+        "acc": 1.0,
+        "conf": 0.7766
+      },
+      {
+        "bin_low": 0.8,
+        "bin_high": 0.9,
+        "count": 51,
+        "acc": 0.9608,
+        "conf": 0.8535
+      },
+      {
+        "bin_low": 0.9,
+        "bin_high": 1.0,
+        "count": 2073,
+        "acc": 1.0,
+        "conf": 0.9623
+      }
+    ],
+    "confusion_matrix": [
+      [
+        775,
+        0,
+        0
+      ],
+      [
+        3,
+        1300,
+        0
+      ],
+      [
+        0,
+        0,
+        50
+      ]
+    ],
+    "classification_report": "                      precision    recall  f1-score   support\n\n              Benign     0.9961    1.0000    0.9981       775\n    DDOS attack-HOIC     1.0000    0.9977    0.9988      1303\nDDOS attack-LOIC-UDP     1.0000    1.0000    1.0000        50\n\n            accuracy                         0.9986      2128\n           macro avg     0.9987    0.9992    0.9990      2128\n        weighted avg     0.9986    0.9986    0.9986      2128\n"
+  },
+  "leakage_audit": {
+    "mode": "honest",
+    "passed": true,
+    "train_rows": 9966,
+    "test_rows": 2128,
+    "exact_cross_split_duplicates": 0,
+    "cross_split_overlap_rate": 0.0,
+    "max_single_feature_stump_acc": 0.976034,
+    "top_single_feature": "Fwd Pkt Len Max",
+    "flagged_single_features": [
+      {
+        "feature": "Fwd Pkt Len Max",
+        "stump_acc": 0.976
+      },
+      {
+        "feature": "Fwd Pkt Len Mean",
+        "stump_acc": 0.976
+      },
+      {
+        "feature": "Fwd Seg Size Avg",
+        "stump_acc": 0.976
+      },
+      {
+        "feature": "Fwd Pkt Len Std",
+        "stump_acc": 0.9751
+      }
+    ],
+    "shuffled_label_acc": 0.202068,
+    "shuffled_macro_f1": 0.177614,
+    "majority_baseline_acc": 0.612312,
+    "shuffled_sanity_passed": true,
+    "top_mi_features": [
+      {
+        "feature": "Tot Fwd Pkts",
+        "mi": 1.09799
+      },
+      {
+        "feature": "Subflow Fwd Pkts",
+        "mi": 1.09799
+      },
+      {
+        "feature": "Fwd IAT Min",
+        "mi": 1.09791
+      },
+      {
+        "feature": "Fwd Header Len",
+        "mi": 1.09544
+      },
+      {
+        "feature": "Subflow Fwd Byts",
+        "mi": 1.09517
+      },
+      {
+        "feature": "TotLen Fwd Pkts",
+        "mi": 1.09513
+      },
+      {
+        "feature": "Fwd Seg Size Avg",
+        "mi": 1.09144
+      },
+      {
+        "feature": "Fwd Pkt Len Mean",
+        "mi": 1.09136
+      },
+      {
+        "feature": "Fwd Pkt Len Max",
+        "mi": 1.08968
+      },
+      {
+        "feature": "Flow IAT Min",
+        "mi": 0.93457
+      },
+      {
+        "feature": "Fwd IAT Std",
+        "mi": 0.91249
+      },
+      {
+        "feature": "Pkt Size Avg",
+        "mi": 0.90513
+      },
+      {
+        "feature": "Flow IAT Std",
+        "mi": 0.90199
+      },
+      {
+        "feature": "Pkt Len Mean",
+        "mi": 0.90184
+      },
+      {
+        "feature": "Pkt Len Max",
+        "mi": 0.87449
+      }
+    ],
+    "range_shift_features": [],
+    "findings": [
+      "4 single feature(s) exceed 95% stump accuracy (top=Fwd Pkt Len Max: 97.60%)."
+    ],
+    "resample_before_split_flag": false,
+    "near_duplicate_fraction": 0.488
+  },
+  "history": [
+    {
+      "epoch": 1.0,
+      "loss": 1.057439,
+      "val_acc": 0.742171,
+      "val_macro_f1": 0.639076
+    },
+    {
+      "epoch": 2.0,
+      "loss": 0.597117,
+      "val_acc": 0.832985,
+      "val_macro_f1": 0.885243
+    },
+    {
+      "epoch": 3.0,
+      "loss": 0.230702,
+      "val_acc": 0.989562,
+      "val_macro_f1": 0.992428
+    },
+    {
+      "epoch": 4.0,
+      "loss": 0.082016,
+      "val_acc": 1.0,
+      "val_macro_f1": 1.0
+    },
+    {
+      "epoch": 5.0,
+      "loss": 0.042902,
+      "val_acc": 1.0,
+      "val_macro_f1": 1.0
+    }
+  ],
+  "artifact_dir": "artifacts\\eval\\cicids2018\\honest_ae\\seed_42"
+}

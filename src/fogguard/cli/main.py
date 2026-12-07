@@ -18,6 +18,8 @@ from rich.table import Table
 
 from fogguard import __version__
 from fogguard.cli.data_cmd import data_app
+from fogguard.cli.eval_cmd import eval_app
+from fogguard.cli.train_cmd import train_app
 
 app = typer.Typer(
     name="fogguard",
@@ -208,8 +210,8 @@ def _register_group(name: str, help_text: str) -> typer.Typer:
 
 
 app.add_typer(data_app, name="data")
-train_app = _register_group("train", "Train IDS models and run Optuna sweeps.")
-eval_app = _register_group("eval", "Run honest evaluation, leakage audits, and comparisons.")
+app.add_typer(train_app, name="train")
+app.add_typer(eval_app, name="eval")
 export_app = _register_group("export", "Export ONNX, int8 quantization, and benchmarks.")
 workflow_app = _register_group("workflow", "Lint, compile, sign, and deploy FaaS workflows.")
 sim_app = _register_group("sim", "Run Fog placement discrete-event simulations.")

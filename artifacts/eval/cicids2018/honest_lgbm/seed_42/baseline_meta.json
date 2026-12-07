@@ -1,0 +1,8 @@
+{
+  "model": "lightgbm",
+  "classes": [
+    "Benign",
+    "DDOS attack-HOIC",
+    "DDOS attack-LOIC-UDP"
+  ]
+}

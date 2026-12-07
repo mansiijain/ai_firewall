@@ -1,0 +1,350 @@
+{
+  "experiment": "cicids2018_paper_faithful",
+  "mode": "paper_faithful",
+  "model": "dcnn_bilstm",
+  "profile": "cicflow-v1",
+  "seed": 7,
+  "config_hash": "00e398514ab6265f",
+  "config": {
+    "name": "cicids2018_paper_faithful",
+    "mode": "paper_faithful",
+    "dataset_parquet": "data/processed/cicflow-v1/cicids2018-ddos.parquet",
+    "profile": "cicflow-v1",
+    "model": "dcnn_bilstm",
+    "seed": 7,
+    "seeds": [
+      42,
+      7,
+      13
+    ],
+    "split_strategy": "stratified",
+    "test_size": 0.25,
+    "val_size": 0.15,
+    "deduplicate_before_split": false,
+    "resample_before_split": false,
+    "smote_in_train_only": false,
+    "smote_max_samples_per_class": 25000,
+    "drop_paper_fields": true,
+    "drop_shortcuts": false,
+    "max_rows": 9000,
+    "epochs": 5,
+    "batch_size": 256,
+    "lr": 0.0005,
+    "class_weight": false,
+    "focal_loss": false,
+    "grad_clip": 1.0,
+    "early_stopping_patience": 4,
+    "clip_z": 10.0,
+    "mixed_precision": true,
+    "mlflow_tracking_uri": "sqlite:///artifacts/mlflow.db",
+    "output_dir": "artifacts\\eval\\cicids2018\\paper_faithful_dcnn_bilstm\\seed_7"
+  },
+  "git_commit": "366f336",
+  "executed_at": "2026-12-07T16:43:31.948271+00:00",
+  "hardware": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "is_synthetic": false,
+  "data_origin": "real download (https://cse-cic-ids2018.s3.amazonaws.com/Processed%20Traffic%20Data%20for%20ML%20Algorithms/Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv)",
+  "train_rows": 5854,
+  "val_rows": 1034,
+  "test_rows": 2297,
+  "train_seconds": 48.716,
+  "best_val_macro_f1": 1.0,
+  "metrics": {
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "mcc": 1.0,
+    "roc_auc_ovr": 1.0,
+    "pr_auc_ovr": 1.0,
+    "fpr_at_95_recall": 0.0,
+    "fpr_at_99_recall": 0.0,
+    "ece": 0.02135,
+    "avg_misclassification_cost": 0.0,
+    "false_negatives_attack": 0,
+    "false_positives_attack": 0,
+    "per_class": {
+      "Benign": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 775
+      },
+      "DDOS attack-HOIC": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1472
+      },
+      "DDOS attack-LOIC-UDP": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 50
+      }
+    },
+    "reliability_bins": [
+      {
+        "bin_low": 0.0,
+        "bin_high": 0.1,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.1,
+        "bin_high": 0.2,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.2,
+        "bin_high": 0.30000000000000004,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.3,
+        "bin_high": 0.4,
+        "count": 56,
+        "acc": 1.0,
+        "conf": 0.3909
+      },
+      {
+        "bin_low": 0.4,
+        "bin_high": 0.5,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.5,
+        "bin_high": 0.6000000000000001,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.6000000000000001,
+        "bin_high": 0.7000000000000001,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.7000000000000001,
+        "bin_high": 0.8,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.8,
+        "bin_high": 0.9,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.9,
+        "bin_high": 1.0,
+        "count": 2241,
+        "acc": 1.0,
+        "conf": 0.9933
+      }
+    ],
+    "confusion_matrix": [
+      [
+        775,
+        0,
+        0
+      ],
+      [
+        0,
+        1472,
+        0
+      ],
+      [
+        0,
+        0,
+        50
+      ]
+    ],
+    "classification_report": "                      precision    recall  f1-score   support\n\n              Benign     1.0000    1.0000    1.0000       775\n    DDOS attack-HOIC     1.0000    1.0000    1.0000      1472\nDDOS attack-LOIC-UDP     1.0000    1.0000    1.0000        50\n\n            accuracy                         1.0000      2297\n           macro avg     1.0000    1.0000    1.0000      2297\n        weighted avg     1.0000    1.0000    1.0000      2297\n"
+  },
+  "leakage_audit": {
+    "mode": "paper_faithful",
+    "passed": false,
+    "train_rows": 5854,
+    "test_rows": 2297,
+    "exact_cross_split_duplicates": 227,
+    "cross_split_overlap_rate": 0.098825,
+    "max_single_feature_stump_acc": 0.978232,
+    "top_single_feature": "Tot Fwd Pkts",
+    "flagged_single_features": [
+      {
+        "feature": "Tot Fwd Pkts",
+        "stump_acc": 0.9782
+      },
+      {
+        "feature": "Subflow Fwd Pkts",
+        "stump_acc": 0.9782
+      },
+      {
+        "feature": "Fwd Header Len",
+        "stump_acc": 0.9778
+      },
+      {
+        "feature": "TotLen Fwd Pkts",
+        "stump_acc": 0.9769
+      },
+      {
+        "feature": "Subflow Fwd Byts",
+        "stump_acc": 0.9769
+      },
+      {
+        "feature": "Fwd Pkt Len Max",
+        "stump_acc": 0.9761
+      },
+      {
+        "feature": "Fwd Pkt Len Mean",
+        "stump_acc": 0.9761
+      },
+      {
+        "feature": "Fwd Seg Size Avg",
+        "stump_acc": 0.9761
+      },
+      {
+        "feature": "Fwd Pkt Len Std",
+        "stump_acc": 0.9756
+      },
+      {
+        "feature": "Fwd IAT Min",
+        "stump_acc": 0.9756
+      },
+      {
+        "feature": "Init Bwd Win Byts",
+        "stump_acc": 0.9756
+      },
+      {
+        "feature": "Bwd IAT Min",
+        "stump_acc": 0.9747
+      }
+    ],
+    "shuffled_label_acc": 0.641126,
+    "shuffled_macro_f1": 0.260988,
+    "majority_baseline_acc": 0.640836,
+    "shuffled_sanity_passed": true,
+    "top_mi_features": [
+      {
+        "feature": "Fwd IAT Min",
+        "mi": 0.73504
+      },
+      {
+        "feature": "Subflow Fwd Pkts",
+        "mi": 0.73146
+      },
+      {
+        "feature": "Tot Fwd Pkts",
+        "mi": 0.73137
+      },
+      {
+        "feature": "TotLen Fwd Pkts",
+        "mi": 0.72964
+      },
+      {
+        "feature": "Subflow Fwd Byts",
+        "mi": 0.72955
+      },
+      {
+        "feature": "Fwd Seg Size Avg",
+        "mi": 0.72924
+      },
+      {
+        "feature": "Fwd Pkt Len Max",
+        "mi": 0.72916
+      },
+      {
+        "feature": "Fwd Pkt Len Mean",
+        "mi": 0.72906
+      },
+      {
+        "feature": "Fwd Header Len",
+        "mi": 0.72506
+      },
+      {
+        "feature": "Init Bwd Win Byts",
+        "mi": 0.63349
+      },
+      {
+        "feature": "Bwd Seg Size Avg",
+        "mi": 0.63254
+      },
+      {
+        "feature": "Bwd Pkt Len Std",
+        "mi": 0.63068
+      },
+      {
+        "feature": "Bwd Pkt Len Max",
+        "mi": 0.6305
+      },
+      {
+        "feature": "Fwd Pkt Len Std",
+        "mi": 0.62984
+      },
+      {
+        "feature": "Tot Bwd Pkts",
+        "mi": 0.62961
+      }
+    ],
+    "range_shift_features": [
+      "Bwd Pkt Len Min",
+      "Fwd PSH Flags",
+      "SYN Flag Cnt"
+    ],
+    "findings": [
+      "Cross-split duplicate leakage: 227 test rows (9.88%) also appear identically in train.",
+      "12 single feature(s) exceed 95% stump accuracy (top=Tot Fwd Pkts: 97.82%).",
+      "3 feature(s) exhibit >3x span shift in test split."
+    ],
+    "resample_before_split_flag": false,
+    "near_duplicate_fraction": 0.527
+  },
+  "history": [
+    {
+      "epoch": 1.0,
+      "loss": 0.829698,
+      "val_acc": 0.641199,
+      "val_macro_f1": 0.26046
+    },
+    {
+      "epoch": 2.0,
+      "loss": 0.236117,
+      "val_acc": 0.977756,
+      "val_macro_f1": 0.655753
+    },
+    {
+      "epoch": 3.0,
+      "loss": 0.05286,
+      "val_acc": 1.0,
+      "val_macro_f1": 1.0
+    },
+    {
+      "epoch": 4.0,
+      "loss": 0.022986,
+      "val_acc": 0.999033,
+      "val_macro_f1": 0.992114
+    },
+    {
+      "epoch": 5.0,
+      "loss": 0.008862,
+      "val_acc": 1.0,
+      "val_macro_f1": 1.0
+    }
+  ],
+  "artifact_dir": "artifacts\\eval\\cicids2018\\paper_faithful_dcnn_bilstm\\seed_7"
+}

@@ -17,7 +17,7 @@ typecheck:
 	$(UV) run mypy src
 
 test:
-	$(UV) run pytest -v
+	$(UV) run pytest -v --basetemp=.pytest_tmp
 
 check: lint typecheck test
 

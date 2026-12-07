@@ -1,16 +1,17 @@
 {
   "project": "FogGuard AI Firewall",
-  "current_phase": 2,
+  "current_phase": 3,
   "phases": {
     "0": { "name": "Audit and scaffolding", "status": "done" },
-    "1": {
-      "name": "Data and feature contracts",
+    "1": { "name": "Data and feature contracts", "status": "done" },
+    "2": {
+      "name": "Models, training, honest evaluation",
       "status": "done",
+      "reviewer_signoff": "APPROVED (ml-reviewer)",
       "evidence": {
-        "make_check": "ruff + mypy + 32/32 pytest passed",
-        "real_cicids2018_rows": 1048575,
-        "real_cicids2018_duplicate_rows": 487179,
-        "parity_report": "artifacts/parity/parity_report.json"
+        "make_check": "ruff + mypy + 51/51 pytest passed",
+        "cicids2018_report": "artifacts/eval/cicids2018/comparison_report.md",
+        "edgeiiot_report": "artifacts/eval/edgeiiot/comparison_report.md"
       }
     }
   }

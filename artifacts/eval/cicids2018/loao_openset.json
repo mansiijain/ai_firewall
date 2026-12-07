@@ -1,0 +1,10 @@
+{
+  "method": "energy",
+  "threshold": -0.354847,
+  "auroc": 0.62381,
+  "ood_detection_rate_at_95_id": 0.0,
+  "id_false_reject_rate": 0.0465,
+  "n_id": 2000,
+  "n_ood": 50,
+  "held_out_attack_class": "DDOS attack-LOIC-UDP"
+}

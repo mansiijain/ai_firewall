@@ -1,0 +1,727 @@
+{
+  "experiment": "edgeiiot_paper_faithful",
+  "mode": "paper_faithful",
+  "model": "dcnn_bilstm",
+  "profile": "edgeiiot-v1",
+  "seeds": [
+    42,
+    7,
+    13
+  ],
+  "is_synthetic": true,
+  "data_origin": "synthetic / pending real data",
+  "accuracy_mean": 0.792797,
+  "accuracy_std": 0.029152,
+  "macro_f1_mean": 0.761808,
+  "macro_f1_std": 0.045271,
+  "mcc_mean": 0.775083,
+  "mcc_std": 0.031309,
+  "ece_mean": 0.060981,
+  "ece_std": 0.008088,
+  "fpr_at_95_recall_mean": 0.00651,
+  "roc_auc_ovr_mean": 0.988516,
+  "pr_auc_ovr_mean": 0.830712,
+  "bootstrap_macro_f1_ci": {
+    "mean": 0.69722,
+    "std": 0.006584,
+    "ci95_low": 0.684811,
+    "ci95_high": 0.710719
+  },
+  "leakage_audit": {
+    "mode": "paper_faithful",
+    "passed": false,
+    "train_rows": 14035,
+    "test_rows": 4128,
+    "exact_cross_split_duplicates": 0,
+    "cross_split_overlap_rate": 0.0,
+    "max_single_feature_stump_acc": 0.23595,
+    "top_single_feature": "tcp.len",
+    "flagged_single_features": [],
+    "shuffled_label_acc": 0.185966,
+    "shuffled_macro_f1": 0.020907,
+    "majority_baseline_acc": 0.186047,
+    "shuffled_sanity_passed": true,
+    "top_mi_features": [
+      {
+        "feature": "dns.retransmit_request_in",
+        "mi": 0.89198
+      },
+      {
+        "feature": "mqtt.topic_len",
+        "mi": 0.86837
+      },
+      {
+        "feature": "icmp.seq_le",
+        "mi": 0.86628
+      },
+      {
+        "feature": "mqtt.ver",
+        "mi": 0.86545
+      },
+      {
+        "feature": "mqtt.proto_len",
+        "mi": 0.86524
+      },
+      {
+        "feature": "arp.opcode",
+        "mi": 0.86318
+      },
+      {
+        "feature": "mqtt.len",
+        "mi": 0.86
+      },
+      {
+        "feature": "tcp.seq",
+        "mi": 0.85783
+      },
+      {
+        "feature": "mbtcp.trans_id",
+        "mi": 0.85691
+      },
+      {
+        "feature": "mqtt.hdrflags",
+        "mi": 0.85666
+      },
+      {
+        "feature": "dns.qry.name",
+        "mi": 0.85387
+      },
+      {
+        "feature": "http.tls_port",
+        "mi": 0.84939
+      },
+      {
+        "feature": "tcp.checksum",
+        "mi": 0.84931
+      },
+      {
+        "feature": "mqtt.conflags",
+        "mi": 0.84626
+      },
+      {
+        "feature": "tcp.ack",
+        "mi": 0.84619
+      }
+    ],
+    "range_shift_features": [],
+    "findings": [
+      "Resampling (SMOTE) ran BEFORE train/test split \u2014 synthetic neighbors leak."
+    ],
+    "resample_before_split_flag": true,
+    "near_duplicate_fraction": 0.005
+  },
+  "first_run": {
+    "experiment": "edgeiiot_paper_faithful",
+    "mode": "paper_faithful",
+    "model": "dcnn_bilstm",
+    "profile": "edgeiiot-v1",
+    "seed": 42,
+    "config_hash": "e97a05884571bc6f",
+    "config": {
+      "name": "edgeiiot_paper_faithful",
+      "mode": "paper_faithful",
+      "dataset_parquet": "data/processed/edgeiiot-v1/edgeiiot.parquet",
+      "profile": "edgeiiot-v1",
+      "model": "dcnn_bilstm",
+      "seed": 42,
+      "seeds": [
+        42,
+        7,
+        13
+      ],
+      "split_strategy": "stratified",
+      "test_size": 0.2,
+      "val_size": 0.15,
+      "deduplicate_before_split": false,
+      "resample_before_split": true,
+      "smote_in_train_only": false,
+      "smote_max_samples_per_class": 1200,
+      "drop_paper_fields": true,
+      "drop_shortcuts": false,
+      "max_rows": 6000,
+      "epochs": 6,
+      "batch_size": 256,
+      "lr": 0.0005,
+      "class_weight": false,
+      "focal_loss": false,
+      "grad_clip": 1.0,
+      "early_stopping_patience": 4,
+      "clip_z": 10.0,
+      "mixed_precision": true,
+      "mlflow_tracking_uri": "sqlite:///artifacts/mlflow.db",
+      "output_dir": "artifacts\\eval\\edgeiiot\\paper_faithful_dcnn_bilstm\\seed_42"
+    },
+    "git_commit": "366f336",
+    "executed_at": "2026-12-07T17:22:32.362500+00:00",
+    "hardware": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "is_synthetic": true,
+    "data_origin": "synthetic / pending real data",
+    "train_rows": 14035,
+    "val_rows": 2477,
+    "test_rows": 4128,
+    "train_seconds": 93.976,
+    "best_val_macro_f1": 0.69678,
+    "metrics": {
+      "accuracy": 0.751696,
+      "balanced_accuracy": 0.718524,
+      "macro_precision": 0.686068,
+      "macro_recall": 0.718524,
+      "macro_f1": 0.697871,
+      "weighted_f1": 0.728009,
+      "mcc": 0.730943,
+      "roc_auc_ovr": 0.986188,
+      "pr_auc_ovr": 0.807763,
+      "fpr_at_95_recall": 0.005208,
+      "fpr_at_99_recall": 0.178385,
+      "ece": 0.071563,
+      "avg_misclassification_cost": 0.222141,
+      "false_negatives_attack": 90,
+      "false_positives_attack": 17,
+      "per_class": {
+        "Backdoor": {
+          "precision": 0.8414,
+          "recall": 0.7958,
+          "f1": 0.818,
+          "support": 240
+        },
+        "DDoS_HTTP": {
+          "precision": 0.7489,
+          "recall": 0.6958,
+          "f1": 0.7214,
+          "support": 240
+        },
+        "DDoS_ICMP": {
+          "precision": 0.684,
+          "recall": 0.7125,
+          "f1": 0.698,
+          "support": 240
+        },
+        "DDoS_TCP": {
+          "precision": 0.716,
+          "recall": 0.725,
+          "f1": 0.7205,
+          "support": 240
+        },
+        "DDoS_UDP": {
+          "precision": 0.6516,
+          "recall": 0.6,
+          "f1": 0.6247,
+          "support": 240
+        },
+        "Fingerprinting": {
+          "precision": 0.8097,
+          "recall": 0.975,
+          "f1": 0.8847,
+          "support": 240
+        },
+        "MITM": {
+          "precision": 0.6332,
+          "recall": 0.7625,
+          "f1": 0.6919,
+          "support": 240
+        },
+        "Normal": {
+          "precision": 0.893,
+          "recall": 0.9779,
+          "f1": 0.9335,
+          "support": 768
+        },
+        "Password": {
+          "precision": 0.8612,
+          "recall": 0.75,
+          "f1": 0.8018,
+          "support": 240
+        },
+        "Port_Scanning": {
+          "precision": 0.605,
+          "recall": 0.9,
+          "f1": 0.7236,
+          "support": 240
+        },
+        "Ransomware": {
+          "precision": 0.5644,
+          "recall": 0.6208,
+          "f1": 0.5913,
+          "support": 240
+        },
+        "SQL_injection": {
+          "precision": 0.723,
+          "recall": 0.6417,
+          "f1": 0.6799,
+          "support": 240
+        },
+        "Uploading": {
+          "precision": 0.8095,
+          "recall": 0.7083,
+          "f1": 0.7556,
+          "support": 240
+        },
+        "Vulnerability_scanner": {
+          "precision": 0.75,
+          "recall": 0.9125,
+          "f1": 0.8233,
+          "support": 240
+        },
+        "XSS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 240
+        }
+      },
+      "reliability_bins": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "count": 0,
+          "acc": 0.0,
+          "conf": 0.0
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 0,
+          "acc": 0.0,
+          "conf": 0.0
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 186,
+          "acc": 0.1667,
+          "conf": 0.2534
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 134,
+          "acc": 0.5821,
+          "conf": 0.3433
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 301,
+          "acc": 0.5781,
+          "conf": 0.455
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "count": 572,
+          "acc": 0.5962,
+          "conf": 0.551
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "count": 852,
+          "acc": 0.7606,
+          "conf": 0.6523
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "count": 986,
+          "acc": 0.8134,
+          "conf": 0.7488
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "count": 468,
+          "acc": 0.9124,
+          "conf": 0.8539
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "count": 629,
+          "acc": 0.9571,
+          "conf": 0.9552
+        }
+      ],
+      "confusion_matrix": [
+        [
+          191,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          17,
+          0,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          167,
+          0,
+          65,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          171,
+          0,
+          56,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          174,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          62,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          144,
+          0,
+          0,
+          87,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          234,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          54,
+          183,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          17,
+          0,
+          0,
+          751,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          180,
+          0,
+          0,
+          48,
+          0,
+          11,
+          0
+        ],
+        [
+          19,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          216,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          90,
+          0,
+          0,
+          0,
+          149,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          69,
+          0,
+          4,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          154,
+          0,
+          0,
+          0
+        ],
+        [
+          17,
+          52,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          170,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          1,
+          0,
+          219,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          123,
+          108,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "classification_report": "                       precision    recall  f1-score   support\n\n             Backdoor     0.8414    0.7958    0.8180       240\n            DDoS_HTTP     0.7489    0.6958    0.7214       240\n            DDoS_ICMP     0.6840    0.7125    0.6980       240\n             DDoS_TCP     0.7160    0.7250    0.7205       240\n             DDoS_UDP     0.6516    0.6000    0.6247       240\n       Fingerprinting     0.8097    0.9750    0.8847       240\n                 MITM     0.6332    0.7625    0.6919       240\n               Normal     0.8930    0.9779    0.9335       768\n             Password     0.8612    0.7500    0.8018       240\n        Port_Scanning     0.6050    0.9000    0.7236       240\n           Ransomware     0.5644    0.6208    0.5913       240\n        SQL_injection     0.7230    0.6417    0.6799       240\n            Uploading     0.8095    0.7083    0.7556       240\nVulnerability_scanner     0.7500    0.9125    0.8233       240\n                  XSS     0.0000    0.0000    0.0000       240\n\n             accuracy                         0.7517      4128\n            macro avg     0.6861    0.7185    0.6979      4128\n         weighted avg     0.7125    0.7517    0.7280      4128\n"
+    },
+    "leakage_audit": {
+      "mode": "paper_faithful",
+      "passed": false,
+      "train_rows": 14035,
+      "test_rows": 4128,
+      "exact_cross_split_duplicates": 0,
+      "cross_split_overlap_rate": 0.0,
+      "max_single_feature_stump_acc": 0.23595,
+      "top_single_feature": "tcp.len",
+      "flagged_single_features": [],
+      "shuffled_label_acc": 0.185966,
+      "shuffled_macro_f1": 0.020907,
+      "majority_baseline_acc": 0.186047,
+      "shuffled_sanity_passed": true,
+      "top_mi_features": [
+        {
+          "feature": "dns.retransmit_request_in",
+          "mi": 0.89198
+        },
+        {
+          "feature": "mqtt.topic_len",
+          "mi": 0.86837
+        },
+        {
+          "feature": "icmp.seq_le",
+          "mi": 0.86628
+        },
+        {
+          "feature": "mqtt.ver",
+          "mi": 0.86545
+        },
+        {
+          "feature": "mqtt.proto_len",
+          "mi": 0.86524
+        },
+        {
+          "feature": "arp.opcode",
+          "mi": 0.86318
+        },
+        {
+          "feature": "mqtt.len",
+          "mi": 0.86
+        },
+        {
+          "feature": "tcp.seq",
+          "mi": 0.85783
+        },
+        {
+          "feature": "mbtcp.trans_id",
+          "mi": 0.85691
+        },
+        {
+          "feature": "mqtt.hdrflags",
+          "mi": 0.85666
+        },
+        {
+          "feature": "dns.qry.name",
+          "mi": 0.85387
+        },
+        {
+          "feature": "http.tls_port",
+          "mi": 0.84939
+        },
+        {
+          "feature": "tcp.checksum",
+          "mi": 0.84931
+        },
+        {
+          "feature": "mqtt.conflags",
+          "mi": 0.84626
+        },
+        {
+          "feature": "tcp.ack",
+          "mi": 0.84619
+        }
+      ],
+      "range_shift_features": [],
+      "findings": [
+        "Resampling (SMOTE) ran BEFORE train/test split \u2014 synthetic neighbors leak."
+      ],
+      "resample_before_split_flag": true,
+      "near_duplicate_fraction": 0.005
+    },
+    "history": [
+      {
+        "epoch": 1.0,
+        "loss": 2.499144,
+        "val_acc": 0.327412,
+        "val_macro_f1": 0.130817
+      },
+      {
+        "epoch": 2.0,
+        "loss": 1.802822,
+        "val_acc": 0.424304,
+        "val_macro_f1": 0.253876
+      },
+      {
+        "epoch": 3.0,
+        "loss": 1.347783,
+        "val_acc": 0.640694,
+        "val_macro_f1": 0.508791
+      },
+      {
+        "epoch": 4.0,
+        "loss": 1.119911,
+        "val_acc": 0.688333,
+        "val_macro_f1": 0.604275
+      },
+      {
+        "epoch": 5.0,
+        "loss": 0.90301,
+        "val_acc": 0.727897,
+        "val_macro_f1": 0.653419
+      },
+      {
+        "epoch": 6.0,
+        "loss": 0.756067,
+        "val_acc": 0.74889,
+        "val_macro_f1": 0.69678
+      }
+    ],
+    "artifact_dir": "artifacts\\eval\\edgeiiot\\paper_faithful_dcnn_bilstm\\seed_42"
+  },
+  "generated_at": "2026-12-07T17:25:27.559868+00:00"
+}

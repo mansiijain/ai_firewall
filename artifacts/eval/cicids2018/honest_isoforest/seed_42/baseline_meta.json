@@ -1,0 +1,8 @@
+{
+  "model": "isolation_forest",
+  "classes": [
+    "Benign",
+    "DDOS attack-HOIC",
+    "DDOS attack-LOIC-UDP"
+  ]
+}

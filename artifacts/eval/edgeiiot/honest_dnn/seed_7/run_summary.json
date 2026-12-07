@@ -1,0 +1,613 @@
+{
+  "experiment": "edgeiiot_honest_dnn",
+  "mode": "honest",
+  "model": "dnn",
+  "profile": "edgeiiot-v1",
+  "seed": 7,
+  "config_hash": "0cb4c025f93642c2",
+  "config": {
+    "name": "edgeiiot_honest_dnn",
+    "mode": "honest",
+    "dataset_parquet": "data/processed/edgeiiot-v1/edgeiiot.parquet",
+    "profile": "edgeiiot-v1",
+    "model": "dnn",
+    "seed": 7,
+    "seeds": [
+      42,
+      7,
+      13,
+      21,
+      99
+    ],
+    "split_strategy": "group_dedup",
+    "test_size": 0.2,
+    "val_size": 0.15,
+    "deduplicate_before_split": true,
+    "resample_before_split": false,
+    "smote_in_train_only": true,
+    "smote_max_samples_per_class": 1200,
+    "drop_paper_fields": true,
+    "drop_shortcuts": true,
+    "max_rows": 6000,
+    "epochs": 6,
+    "batch_size": 256,
+    "lr": 0.0005,
+    "class_weight": true,
+    "focal_loss": false,
+    "grad_clip": 1.0,
+    "early_stopping_patience": 4,
+    "clip_z": 10.0,
+    "mixed_precision": true,
+    "mlflow_tracking_uri": "sqlite:///artifacts/mlflow.db",
+    "output_dir": "artifacts\\eval\\edgeiiot\\honest_dnn\\seed_7"
+  },
+  "git_commit": "366f336",
+  "executed_at": "2026-12-07T17:42:20.152673+00:00",
+  "hardware": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "is_synthetic": true,
+  "data_origin": "synthetic / pending real data",
+  "train_rows": 19411,
+  "val_rows": 801,
+  "test_rows": 1335,
+  "train_seconds": 3.763,
+  "best_val_macro_f1": 0.673302,
+  "metrics": {
+    "accuracy": 0.802996,
+    "balanced_accuracy": 0.722996,
+    "macro_precision": 0.722439,
+    "macro_recall": 0.722996,
+    "macro_f1": 0.717397,
+    "weighted_f1": 0.815428,
+    "mcc": 0.711258,
+    "roc_auc_ovr": 0.982006,
+    "pr_auc_ovr": 0.714237,
+    "fpr_at_95_recall": 0.123698,
+    "fpr_at_99_recall": 0.402344,
+    "ece": 0.049162,
+    "avg_misclassification_cost": 0.305618,
+    "false_negatives_attack": 32,
+    "false_positives_attack": 88,
+    "per_class": {
+      "Backdoor": {
+        "precision": 0.75,
+        "recall": 0.825,
+        "f1": 0.7857,
+        "support": 40
+      },
+      "DDoS_HTTP": {
+        "precision": 0.7255,
+        "recall": 0.925,
+        "f1": 0.8132,
+        "support": 40
+      },
+      "DDoS_ICMP": {
+        "precision": 0.7273,
+        "recall": 0.6667,
+        "f1": 0.6957,
+        "support": 60
+      },
+      "DDoS_TCP": {
+        "precision": 0.7667,
+        "recall": 0.575,
+        "f1": 0.6571,
+        "support": 40
+      },
+      "DDoS_UDP": {
+        "precision": 0.2326,
+        "recall": 0.4167,
+        "f1": 0.2985,
+        "support": 72
+      },
+      "Fingerprinting": {
+        "precision": 0.8947,
+        "recall": 0.8095,
+        "f1": 0.85,
+        "support": 21
+      },
+      "MITM": {
+        "precision": 0.7273,
+        "recall": 0.6667,
+        "f1": 0.6957,
+        "support": 24
+      },
+      "Normal": {
+        "precision": 0.9551,
+        "recall": 0.8854,
+        "f1": 0.9189,
+        "support": 768
+      },
+      "Password": {
+        "precision": 0.6977,
+        "recall": 0.75,
+        "f1": 0.7229,
+        "support": 40
+      },
+      "Port_Scanning": {
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6667,
+        "support": 40
+      },
+      "Ransomware": {
+        "precision": 0.7,
+        "recall": 0.7,
+        "f1": 0.7,
+        "support": 30
+      },
+      "SQL_injection": {
+        "precision": 0.7021,
+        "recall": 0.825,
+        "f1": 0.7586,
+        "support": 40
+      },
+      "Uploading": {
+        "precision": 0.8889,
+        "recall": 0.8,
+        "f1": 0.8421,
+        "support": 40
+      },
+      "Vulnerability_scanner": {
+        "precision": 0.6667,
+        "recall": 0.65,
+        "f1": 0.6582,
+        "support": 40
+      },
+      "XSS": {
+        "precision": 0.6522,
+        "recall": 0.75,
+        "f1": 0.6977,
+        "support": 40
+      }
+    },
+    "reliability_bins": [
+      {
+        "bin_low": 0.0,
+        "bin_high": 0.1,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.1,
+        "bin_high": 0.2,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.2,
+        "bin_high": 0.30000000000000004,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.3,
+        "bin_high": 0.4,
+        "count": 1,
+        "acc": 0.0,
+        "conf": 0.3908
+      },
+      {
+        "bin_low": 0.4,
+        "bin_high": 0.5,
+        "count": 91,
+        "acc": 0.5495,
+        "conf": 0.4728
+      },
+      {
+        "bin_low": 0.5,
+        "bin_high": 0.6,
+        "count": 224,
+        "acc": 0.7188,
+        "conf": 0.5486
+      },
+      {
+        "bin_low": 0.6,
+        "bin_high": 0.7,
+        "count": 177,
+        "acc": 0.678,
+        "conf": 0.6537
+      },
+      {
+        "bin_low": 0.7,
+        "bin_high": 0.8,
+        "count": 227,
+        "acc": 0.7885,
+        "conf": 0.7489
+      },
+      {
+        "bin_low": 0.8,
+        "bin_high": 0.9,
+        "count": 253,
+        "acc": 0.8458,
+        "conf": 0.8515
+      },
+      {
+        "bin_low": 0.9,
+        "bin_high": 1.0,
+        "count": 362,
+        "acc": 0.9613,
+        "conf": 0.9464
+      }
+    ],
+    "confusion_matrix": [
+      [
+        33,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        37,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        40,
+        0,
+        12,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        8,
+        0,
+        23,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        30,
+        0,
+        0,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        17,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        16,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        87,
+        0,
+        0,
+        680,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        0,
+        6,
+        0,
+        4,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        24,
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        21,
+        0,
+        0,
+        0,
+        7
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        33,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        32,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        26,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        3,
+        0,
+        0,
+        0,
+        30
+      ]
+    ],
+    "classification_report": "                       precision    recall  f1-score   support\n\n             Backdoor     0.7500    0.8250    0.7857        40\n            DDoS_HTTP     0.7255    0.9250    0.8132        40\n            DDoS_ICMP     0.7273    0.6667    0.6957        60\n             DDoS_TCP     0.7667    0.5750    0.6571        40\n             DDoS_UDP     0.2326    0.4167    0.2985        72\n       Fingerprinting     0.8947    0.8095    0.8500        21\n                 MITM     0.7273    0.6667    0.6957        24\n               Normal     0.9551    0.8854    0.9189       768\n             Password     0.6977    0.7500    0.7229        40\n        Port_Scanning     0.7500    0.6000    0.6667        40\n           Ransomware     0.7000    0.7000    0.7000        30\n        SQL_injection     0.7021    0.8250    0.7586        40\n            Uploading     0.8889    0.8000    0.8421        40\nVulnerability_scanner     0.6667    0.6500    0.6582        40\n                  XSS     0.6522    0.7500    0.6977        40\n\n             accuracy                         0.8030      1335\n            macro avg     0.7224    0.7230    0.7174      1335\n         weighted avg     0.8353    0.8030    0.8154      1335\n"
+  },
+  "leakage_audit": {
+    "mode": "honest",
+    "passed": true,
+    "train_rows": 19411,
+    "test_rows": 1335,
+    "exact_cross_split_duplicates": 0,
+    "cross_split_overlap_rate": 0.0,
+    "max_single_feature_stump_acc": 0.577528,
+    "top_single_feature": "mqtt.ver",
+    "flagged_single_features": [],
+    "shuffled_label_acc": 0.570537,
+    "shuffled_macro_f1": 0.050116,
+    "majority_baseline_acc": 0.575281,
+    "shuffled_sanity_passed": true,
+    "top_mi_features": [
+      {
+        "feature": "mqtt.msgtype",
+        "mi": 0.88996
+      },
+      {
+        "feature": "dns.retransmit_request_in",
+        "mi": 0.88883
+      },
+      {
+        "feature": "udp.stream",
+        "mi": 0.88389
+      },
+      {
+        "feature": "http.content_length",
+        "mi": 0.88353
+      },
+      {
+        "feature": "dns.qry.name",
+        "mi": 0.88156
+      },
+      {
+        "feature": "icmp.seq_le",
+        "mi": 0.87242
+      },
+      {
+        "feature": "arp.opcode",
+        "mi": 0.87119
+      },
+      {
+        "feature": "mqtt.len",
+        "mi": 0.87114
+      },
+      {
+        "feature": "mqtt.topic_len",
+        "mi": 0.87099
+      },
+      {
+        "feature": "http.tls_port",
+        "mi": 0.86965
+      },
+      {
+        "feature": "tcp.flags",
+        "mi": 0.86827
+      },
+      {
+        "feature": "tcp.seq",
+        "mi": 0.86646
+      },
+      {
+        "feature": "tcp.checksum",
+        "mi": 0.86518
+      },
+      {
+        "feature": "mbtcp.len",
+        "mi": 0.86506
+      },
+      {
+        "feature": "mqtt.ver",
+        "mi": 0.8629
+      }
+    ],
+    "range_shift_features": [],
+    "findings": [],
+    "resample_before_split_flag": false,
+    "near_duplicate_fraction": 0.0
+  },
+  "history": [
+    {
+      "epoch": 1.0,
+      "loss": 2.072985,
+      "val_acc": 0.724095,
+      "val_macro_f1": 0.345766
+    },
+    {
+      "epoch": 2.0,
+      "loss": 1.202911,
+      "val_acc": 0.72784,
+      "val_macro_f1": 0.565331
+    },
+    {
+      "epoch": 3.0,
+      "loss": 0.935014,
+      "val_acc": 0.769039,
+      "val_macro_f1": 0.63054
+    },
+    {
+      "epoch": 4.0,
+      "loss": 0.814413,
+      "val_acc": 0.740325,
+      "val_macro_f1": 0.660633
+    },
+    {
+      "epoch": 5.0,
+      "loss": 0.744641,
+      "val_acc": 0.775281,
+      "val_macro_f1": 0.673302
+    },
+    {
+      "epoch": 6.0,
+      "loss": 0.700751,
+      "val_acc": 0.716604,
+      "val_macro_f1": 0.664943
+    }
+  ],
+  "artifact_dir": "artifacts\\eval\\edgeiiot\\honest_dnn\\seed_7"
+}

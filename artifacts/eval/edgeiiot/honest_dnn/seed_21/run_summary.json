@@ -1,0 +1,613 @@
+{
+  "experiment": "edgeiiot_honest_dnn",
+  "mode": "honest",
+  "model": "dnn",
+  "profile": "edgeiiot-v1",
+  "seed": 21,
+  "config_hash": "2025bd0b2e3a48dd",
+  "config": {
+    "name": "edgeiiot_honest_dnn",
+    "mode": "honest",
+    "dataset_parquet": "data/processed/edgeiiot-v1/edgeiiot.parquet",
+    "profile": "edgeiiot-v1",
+    "model": "dnn",
+    "seed": 21,
+    "seeds": [
+      42,
+      7,
+      13,
+      21,
+      99
+    ],
+    "split_strategy": "group_dedup",
+    "test_size": 0.2,
+    "val_size": 0.15,
+    "deduplicate_before_split": true,
+    "resample_before_split": false,
+    "smote_in_train_only": true,
+    "smote_max_samples_per_class": 1200,
+    "drop_paper_fields": true,
+    "drop_shortcuts": true,
+    "max_rows": 6000,
+    "epochs": 6,
+    "batch_size": 256,
+    "lr": 0.0005,
+    "class_weight": true,
+    "focal_loss": false,
+    "grad_clip": 1.0,
+    "early_stopping_patience": 4,
+    "clip_z": 10.0,
+    "mixed_precision": true,
+    "mlflow_tracking_uri": "sqlite:///artifacts/mlflow.db",
+    "output_dir": "artifacts\\eval\\edgeiiot\\honest_dnn\\seed_21"
+  },
+  "git_commit": "366f336",
+  "executed_at": "2026-12-07T17:42:37.142768+00:00",
+  "hardware": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "is_synthetic": true,
+  "data_origin": "synthetic / pending real data",
+  "train_rows": 19411,
+  "val_rows": 801,
+  "test_rows": 1335,
+  "train_seconds": 3.543,
+  "best_val_macro_f1": 0.680544,
+  "metrics": {
+    "accuracy": 0.762547,
+    "balanced_accuracy": 0.65725,
+    "macro_precision": 0.642933,
+    "macro_recall": 0.65725,
+    "macro_f1": 0.640055,
+    "weighted_f1": 0.777275,
+    "mcc": 0.658796,
+    "roc_auc_ovr": 0.980807,
+    "pr_auc_ovr": 0.691223,
+    "fpr_at_95_recall": 0.125,
+    "fpr_at_99_recall": 0.417969,
+    "ece": 0.041161,
+    "avg_misclassification_cost": 0.284644,
+    "false_negatives_attack": 27,
+    "false_positives_attack": 110,
+    "per_class": {
+      "Backdoor": {
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "support": 40
+      },
+      "DDoS_HTTP": {
+        "precision": 0.7692,
+        "recall": 0.5,
+        "f1": 0.6061,
+        "support": 40
+      },
+      "DDoS_ICMP": {
+        "precision": 0.6667,
+        "recall": 0.7333,
+        "f1": 0.6984,
+        "support": 60
+      },
+      "DDoS_TCP": {
+        "precision": 0.6122,
+        "recall": 0.75,
+        "f1": 0.6742,
+        "support": 40
+      },
+      "DDoS_UDP": {
+        "precision": 0.2517,
+        "recall": 0.5139,
+        "f1": 0.3379,
+        "support": 72
+      },
+      "Fingerprinting": {
+        "precision": 0.76,
+        "recall": 0.9048,
+        "f1": 0.8261,
+        "support": 21
+      },
+      "MITM": {
+        "precision": 0.6087,
+        "recall": 0.5833,
+        "f1": 0.5957,
+        "support": 24
+      },
+      "Normal": {
+        "precision": 0.9606,
+        "recall": 0.8568,
+        "f1": 0.9057,
+        "support": 768
+      },
+      "Password": {
+        "precision": 0.6087,
+        "recall": 0.7,
+        "f1": 0.6512,
+        "support": 40
+      },
+      "Port_Scanning": {
+        "precision": 0.5556,
+        "recall": 0.375,
+        "f1": 0.4478,
+        "support": 40
+      },
+      "Ransomware": {
+        "precision": 0.6087,
+        "recall": 0.4667,
+        "f1": 0.5283,
+        "support": 30
+      },
+      "SQL_injection": {
+        "precision": 0.6667,
+        "recall": 0.7,
+        "f1": 0.6829,
+        "support": 40
+      },
+      "Uploading": {
+        "precision": 0.6889,
+        "recall": 0.775,
+        "f1": 0.7294,
+        "support": 40
+      },
+      "Vulnerability_scanner": {
+        "precision": 0.6364,
+        "recall": 0.525,
+        "f1": 0.5753,
+        "support": 40
+      },
+      "XSS": {
+        "precision": 0.5,
+        "recall": 0.725,
+        "f1": 0.5918,
+        "support": 40
+      }
+    },
+    "reliability_bins": [
+      {
+        "bin_low": 0.0,
+        "bin_high": 0.1,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.1,
+        "bin_high": 0.2,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.2,
+        "bin_high": 0.30000000000000004,
+        "count": 0,
+        "acc": 0.0,
+        "conf": 0.0
+      },
+      {
+        "bin_low": 0.3,
+        "bin_high": 0.4,
+        "count": 5,
+        "acc": 0.6,
+        "conf": 0.376
+      },
+      {
+        "bin_low": 0.4,
+        "bin_high": 0.5,
+        "count": 115,
+        "acc": 0.5043,
+        "conf": 0.4649
+      },
+      {
+        "bin_low": 0.5,
+        "bin_high": 0.6,
+        "count": 215,
+        "acc": 0.6093,
+        "conf": 0.5495
+      },
+      {
+        "bin_low": 0.6,
+        "bin_high": 0.7,
+        "count": 236,
+        "acc": 0.6441,
+        "conf": 0.6522
+      },
+      {
+        "bin_low": 0.7,
+        "bin_high": 0.8,
+        "count": 245,
+        "acc": 0.7878,
+        "conf": 0.7537
+      },
+      {
+        "bin_low": 0.8,
+        "bin_high": 0.9,
+        "count": 340,
+        "acc": 0.9147,
+        "conf": 0.85
+      },
+      {
+        "bin_low": 0.9,
+        "bin_high": 1.0,
+        "count": 179,
+        "acc": 0.9497,
+        "conf": 0.9263
+      }
+    ],
+    "confusion_matrix": [
+      [
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        20,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        44,
+        0,
+        6,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        30,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        37,
+        0,
+        0,
+        25,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        19,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        14,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        104,
+        0,
+        0,
+        658,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        28,
+        0,
+        0,
+        6,
+        0,
+        6,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0,
+        0,
+        1,
+        0,
+        20
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        9
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        28,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        31,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        21,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        5,
+        0,
+        0,
+        0,
+        29
+      ]
+    ],
+    "classification_report": "                       precision    recall  f1-score   support\n\n             Backdoor     0.7500    0.7500    0.7500        40\n            DDoS_HTTP     0.7692    0.5000    0.6061        40\n            DDoS_ICMP     0.6667    0.7333    0.6984        60\n             DDoS_TCP     0.6122    0.7500    0.6742        40\n             DDoS_UDP     0.2517    0.5139    0.3379        72\n       Fingerprinting     0.7600    0.9048    0.8261        21\n                 MITM     0.6087    0.5833    0.5957        24\n               Normal     0.9606    0.8568    0.9057       768\n             Password     0.6087    0.7000    0.6512        40\n        Port_Scanning     0.5556    0.3750    0.4478        40\n           Ransomware     0.6087    0.4667    0.5283        30\n        SQL_injection     0.6667    0.7000    0.6829        40\n            Uploading     0.6889    0.7750    0.7294        40\nVulnerability_scanner     0.6364    0.5250    0.5753        40\n                  XSS     0.5000    0.7250    0.5918        40\n\n             accuracy                         0.7625      1335\n            macro avg     0.6429    0.6573    0.6401      1335\n         weighted avg     0.8061    0.7625    0.7773      1335\n"
+  },
+  "leakage_audit": {
+    "mode": "honest",
+    "passed": true,
+    "train_rows": 19411,
+    "test_rows": 1335,
+    "exact_cross_split_duplicates": 0,
+    "cross_split_overlap_rate": 0.0,
+    "max_single_feature_stump_acc": 0.586517,
+    "top_single_feature": "arp.hw.size",
+    "flagged_single_features": [],
+    "shuffled_label_acc": 0.569288,
+    "shuffled_macro_f1": 0.048391,
+    "majority_baseline_acc": 0.575281,
+    "shuffled_sanity_passed": true,
+    "top_mi_features": [
+      {
+        "feature": "tcp.checksum",
+        "mi": 0.87792
+      },
+      {
+        "feature": "mqtt.ver",
+        "mi": 0.87589
+      },
+      {
+        "feature": "mqtt.proto_len",
+        "mi": 0.87291
+      },
+      {
+        "feature": "mbtcp.len",
+        "mi": 0.87255
+      },
+      {
+        "feature": "mqtt.hdrflags",
+        "mi": 0.87156
+      },
+      {
+        "feature": "mqtt.len",
+        "mi": 0.86979
+      },
+      {
+        "feature": "tcp.seq",
+        "mi": 0.86796
+      },
+      {
+        "feature": "dns.retransmit_request_in",
+        "mi": 0.86671
+      },
+      {
+        "feature": "arp.opcode",
+        "mi": 0.86571
+      },
+      {
+        "feature": "tcp.ack",
+        "mi": 0.86535
+      },
+      {
+        "feature": "mqtt.conflags",
+        "mi": 0.86485
+      },
+      {
+        "feature": "dns.qry.name",
+        "mi": 0.86319
+      },
+      {
+        "feature": "udp.stream",
+        "mi": 0.86277
+      },
+      {
+        "feature": "icmp.checksum",
+        "mi": 0.85894
+      },
+      {
+        "feature": "http.tls_port",
+        "mi": 0.8582
+      }
+    ],
+    "range_shift_features": [],
+    "findings": [],
+    "resample_before_split_flag": false,
+    "near_duplicate_fraction": 0.0
+  },
+  "history": [
+    {
+      "epoch": 1.0,
+      "loss": 2.079835,
+      "val_acc": 0.734082,
+      "val_macro_f1": 0.447646
+    },
+    {
+      "epoch": 2.0,
+      "loss": 1.232718,
+      "val_acc": 0.750312,
+      "val_macro_f1": 0.54382
+    },
+    {
+      "epoch": 3.0,
+      "loss": 0.972559,
+      "val_acc": 0.761548,
+      "val_macro_f1": 0.576618
+    },
+    {
+      "epoch": 4.0,
+      "loss": 0.85003,
+      "val_acc": 0.769039,
+      "val_macro_f1": 0.677605
+    },
+    {
+      "epoch": 5.0,
+      "loss": 0.76133,
+      "val_acc": 0.787765,
+      "val_macro_f1": 0.680544
+    },
+    {
+      "epoch": 6.0,
+      "loss": 0.706989,
+      "val_acc": 0.756554,
+      "val_macro_f1": 0.670399
+    }
+  ],
+  "artifact_dir": "artifacts\\eval\\edgeiiot\\honest_dnn\\seed_21"
+}

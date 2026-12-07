@@ -1,0 +1,8 @@
+{
+  "model": "random_forest",
+  "classes": [
+    "Benign",
+    "DDOS attack-HOIC",
+    "DDOS attack-LOIC-UDP"
+  ]
+}

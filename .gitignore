@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+.pytest_tmp/
 .mypy_cache/
 .ruff_cache/
 .hypothesis/
@@ -35,6 +36,7 @@ data/
 *.safetensors
 *.pt
 *.pth
+*.npz
 !legacy/artifacts/sf_ids_model.pth
 
 # Runtime databases, logs, secrets

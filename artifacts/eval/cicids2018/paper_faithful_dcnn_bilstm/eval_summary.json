@@ -1,0 +1,509 @@
+{
+  "experiment": "cicids2018_paper_faithful",
+  "mode": "paper_faithful",
+  "model": "dcnn_bilstm",
+  "profile": "cicflow-v1",
+  "seeds": [
+    42,
+    7,
+    13
+  ],
+  "is_synthetic": false,
+  "data_origin": "real download (https://cse-cic-ids2018.s3.amazonaws.com/Processed%20Traffic%20Data%20for%20ML%20Algorithms/Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv)",
+  "accuracy_mean": 0.998839,
+  "accuracy_std": 0.001086,
+  "macro_f1_mean": 0.990662,
+  "macro_f1_std": 0.008722,
+  "mcc_mean": 0.997556,
+  "mcc_std": 0.002287,
+  "ece_mean": 0.037659,
+  "ece_std": 0.027696,
+  "fpr_at_95_recall_mean": 0.0,
+  "roc_auc_ovr_mean": 0.999983,
+  "pr_auc_ovr_mean": 0.999435,
+  "bootstrap_macro_f1_ci": {
+    "mean": 0.978726,
+    "std": 0.008889,
+    "ci95_low": 0.960657,
+    "ci95_high": 0.993617
+  },
+  "leakage_audit": {
+    "mode": "paper_faithful",
+    "passed": false,
+    "train_rows": 5854,
+    "test_rows": 2297,
+    "exact_cross_split_duplicates": 223,
+    "cross_split_overlap_rate": 0.097083,
+    "max_single_feature_stump_acc": 0.978232,
+    "top_single_feature": "TotLen Fwd Pkts",
+    "flagged_single_features": [
+      {
+        "feature": "TotLen Fwd Pkts",
+        "stump_acc": 0.9782
+      },
+      {
+        "feature": "Subflow Fwd Byts",
+        "stump_acc": 0.9782
+      },
+      {
+        "feature": "Tot Fwd Pkts",
+        "stump_acc": 0.9778
+      },
+      {
+        "feature": "Fwd Pkt Len Max",
+        "stump_acc": 0.9778
+      },
+      {
+        "feature": "Fwd Pkt Len Mean",
+        "stump_acc": 0.9778
+      },
+      {
+        "feature": "Fwd Seg Size Avg",
+        "stump_acc": 0.9778
+      },
+      {
+        "feature": "Subflow Fwd Pkts",
+        "stump_acc": 0.9778
+      },
+      {
+        "feature": "Fwd Header Len",
+        "stump_acc": 0.9774
+      },
+      {
+        "feature": "Fwd Pkt Len Std",
+        "stump_acc": 0.9769
+      },
+      {
+        "feature": "Init Bwd Win Byts",
+        "stump_acc": 0.9769
+      },
+      {
+        "feature": "Fwd IAT Min",
+        "stump_acc": 0.9765
+      },
+      {
+        "feature": "Bwd IAT Min",
+        "stump_acc": 0.9761
+      }
+    ],
+    "shuffled_label_acc": 0.641271,
+    "shuffled_macro_f1": 0.261387,
+    "majority_baseline_acc": 0.640836,
+    "shuffled_sanity_passed": true,
+    "top_mi_features": [
+      {
+        "feature": "Fwd IAT Min",
+        "mi": 0.73287
+      },
+      {
+        "feature": "Subflow Fwd Pkts",
+        "mi": 0.73028
+      },
+      {
+        "feature": "Tot Fwd Pkts",
+        "mi": 0.73011
+      },
+      {
+        "feature": "Fwd Pkt Len Mean",
+        "mi": 0.72983
+      },
+      {
+        "feature": "Fwd Seg Size Avg",
+        "mi": 0.72982
+      },
+      {
+        "feature": "Fwd Pkt Len Max",
+        "mi": 0.72907
+      },
+      {
+        "feature": "TotLen Fwd Pkts",
+        "mi": 0.72608
+      },
+      {
+        "feature": "Subflow Fwd Byts",
+        "mi": 0.72605
+      },
+      {
+        "feature": "Fwd Header Len",
+        "mi": 0.72569
+      },
+      {
+        "feature": "Tot Bwd Pkts",
+        "mi": 0.63796
+      },
+      {
+        "feature": "Bwd Header Len",
+        "mi": 0.63785
+      },
+      {
+        "feature": "Init Bwd Win Byts",
+        "mi": 0.63738
+      },
+      {
+        "feature": "Bwd Pkt Len Mean",
+        "mi": 0.63708
+      },
+      {
+        "feature": "Bwd Seg Size Avg",
+        "mi": 0.63671
+      },
+      {
+        "feature": "Fwd Pkt Len Std",
+        "mi": 0.63662
+      }
+    ],
+    "range_shift_features": [],
+    "findings": [
+      "Cross-split duplicate leakage: 223 test rows (9.71%) also appear identically in train.",
+      "12 single feature(s) exceed 95% stump accuracy (top=TotLen Fwd Pkts: 97.82%)."
+    ],
+    "resample_before_split_flag": false,
+    "near_duplicate_fraction": 0.519
+  },
+  "first_run": {
+    "experiment": "cicids2018_paper_faithful",
+    "mode": "paper_faithful",
+    "model": "dcnn_bilstm",
+    "profile": "cicflow-v1",
+    "seed": 42,
+    "config_hash": "48a3b51ee9f4a227",
+    "config": {
+      "name": "cicids2018_paper_faithful",
+      "mode": "paper_faithful",
+      "dataset_parquet": "data/processed/cicflow-v1/cicids2018-ddos.parquet",
+      "profile": "cicflow-v1",
+      "model": "dcnn_bilstm",
+      "seed": 42,
+      "seeds": [
+        42,
+        7,
+        13
+      ],
+      "split_strategy": "stratified",
+      "test_size": 0.25,
+      "val_size": 0.15,
+      "deduplicate_before_split": false,
+      "resample_before_split": false,
+      "smote_in_train_only": false,
+      "smote_max_samples_per_class": 25000,
+      "drop_paper_fields": true,
+      "drop_shortcuts": false,
+      "max_rows": 9000,
+      "epochs": 5,
+      "batch_size": 256,
+      "lr": 0.0005,
+      "class_weight": false,
+      "focal_loss": false,
+      "grad_clip": 1.0,
+      "early_stopping_patience": 4,
+      "clip_z": 10.0,
+      "mixed_precision": true,
+      "mlflow_tracking_uri": "sqlite:///artifacts/mlflow.db",
+      "output_dir": "artifacts\\eval\\cicids2018\\paper_faithful_dcnn_bilstm\\seed_42"
+    },
+    "git_commit": "366f336",
+    "executed_at": "2026-12-07T16:42:35.724276+00:00",
+    "hardware": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "is_synthetic": false,
+    "data_origin": "real download (https://cse-cic-ids2018.s3.amazonaws.com/Processed%20Traffic%20Data%20for%20ML%20Algorithms/Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv)",
+    "train_rows": 5854,
+    "val_rows": 1034,
+    "test_rows": 2297,
+    "train_seconds": 51.866,
+    "best_val_macro_f1": 0.992114,
+    "metrics": {
+      "accuracy": 0.997388,
+      "balanced_accuracy": 0.97871,
+      "macro_precision": 0.979322,
+      "macro_recall": 0.97871,
+      "macro_f1": 0.979014,
+      "weighted_f1": 0.997387,
+      "mcc": 0.9945,
+      "roc_auc_ovr": 0.999961,
+      "pr_auc_ovr": 0.998822,
+      "fpr_at_95_recall": 0.0,
+      "fpr_at_99_recall": 0.00129,
+      "ece": 0.076654,
+      "avg_misclassification_cost": 0.001306,
+      "false_negatives_attack": 0,
+      "false_positives_attack": 3,
+      "per_class": {
+        "Benign": {
+          "precision": 1.0,
+          "recall": 0.9961,
+          "f1": 0.9981,
+          "support": 775
+        },
+        "DDOS attack-HOIC": {
+          "precision": 0.998,
+          "recall": 1.0,
+          "f1": 0.999,
+          "support": 1472
+        },
+        "DDOS attack-LOIC-UDP": {
+          "precision": 0.94,
+          "recall": 0.94,
+          "f1": 0.94,
+          "support": 50
+        }
+      },
+      "reliability_bins": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "count": 0,
+          "acc": 0.0,
+          "conf": 0.0
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 0,
+          "acc": 0.0,
+          "conf": 0.0
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.30000000000000004,
+          "count": 0,
+          "acc": 0.0,
+          "conf": 0.0
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 50,
+          "acc": 0.94,
+          "conf": 0.3635
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 0,
+          "acc": 0.0,
+          "conf": 0.0
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6000000000000001,
+          "count": 0,
+          "acc": 0.0,
+          "conf": 0.0
+        },
+        {
+          "bin_low": 0.6000000000000001,
+          "bin_high": 0.7000000000000001,
+          "count": 0,
+          "acc": 0.0,
+          "conf": 0.0
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "count": 3,
+          "acc": 0.0,
+          "conf": 0.7414
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "count": 0,
+          "acc": 0.0,
+          "conf": 0.0
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "count": 2244,
+          "acc": 1.0,
+          "conf": 0.9354
+        }
+      ],
+      "confusion_matrix": [
+        [
+          772,
+          0,
+          3
+        ],
+        [
+          0,
+          1472,
+          0
+        ],
+        [
+          0,
+          3,
+          47
+        ]
+      ],
+      "classification_report": "                      precision    recall  f1-score   support\n\n              Benign     1.0000    0.9961    0.9981       775\n    DDOS attack-HOIC     0.9980    1.0000    0.9990      1472\nDDOS attack-LOIC-UDP     0.9400    0.9400    0.9400        50\n\n            accuracy                         0.9974      2297\n           macro avg     0.9793    0.9787    0.9790      2297\n        weighted avg     0.9974    0.9974    0.9974      2297\n"
+    },
+    "leakage_audit": {
+      "mode": "paper_faithful",
+      "passed": false,
+      "train_rows": 5854,
+      "test_rows": 2297,
+      "exact_cross_split_duplicates": 223,
+      "cross_split_overlap_rate": 0.097083,
+      "max_single_feature_stump_acc": 0.978232,
+      "top_single_feature": "TotLen Fwd Pkts",
+      "flagged_single_features": [
+        {
+          "feature": "TotLen Fwd Pkts",
+          "stump_acc": 0.9782
+        },
+        {
+          "feature": "Subflow Fwd Byts",
+          "stump_acc": 0.9782
+        },
+        {
+          "feature": "Tot Fwd Pkts",
+          "stump_acc": 0.9778
+        },
+        {
+          "feature": "Fwd Pkt Len Max",
+          "stump_acc": 0.9778
+        },
+        {
+          "feature": "Fwd Pkt Len Mean",
+          "stump_acc": 0.9778
+        },
+        {
+          "feature": "Fwd Seg Size Avg",
+          "stump_acc": 0.9778
+        },
+        {
+          "feature": "Subflow Fwd Pkts",
+          "stump_acc": 0.9778
+        },
+        {
+          "feature": "Fwd Header Len",
+          "stump_acc": 0.9774
+        },
+        {
+          "feature": "Fwd Pkt Len Std",
+          "stump_acc": 0.9769
+        },
+        {
+          "feature": "Init Bwd Win Byts",
+          "stump_acc": 0.9769
+        },
+        {
+          "feature": "Fwd IAT Min",
+          "stump_acc": 0.9765
+        },
+        {
+          "feature": "Bwd IAT Min",
+          "stump_acc": 0.9761
+        }
+      ],
+      "shuffled_label_acc": 0.641271,
+      "shuffled_macro_f1": 0.261387,
+      "majority_baseline_acc": 0.640836,
+      "shuffled_sanity_passed": true,
+      "top_mi_features": [
+        {
+          "feature": "Fwd IAT Min",
+          "mi": 0.73287
+        },
+        {
+          "feature": "Subflow Fwd Pkts",
+          "mi": 0.73028
+        },
+        {
+          "feature": "Tot Fwd Pkts",
+          "mi": 0.73011
+        },
+        {
+          "feature": "Fwd Pkt Len Mean",
+          "mi": 0.72983
+        },
+        {
+          "feature": "Fwd Seg Size Avg",
+          "mi": 0.72982
+        },
+        {
+          "feature": "Fwd Pkt Len Max",
+          "mi": 0.72907
+        },
+        {
+          "feature": "TotLen Fwd Pkts",
+          "mi": 0.72608
+        },
+        {
+          "feature": "Subflow Fwd Byts",
+          "mi": 0.72605
+        },
+        {
+          "feature": "Fwd Header Len",
+          "mi": 0.72569
+        },
+        {
+          "feature": "Tot Bwd Pkts",
+          "mi": 0.63796
+        },
+        {
+          "feature": "Bwd Header Len",
+          "mi": 0.63785
+        },
+        {
+          "feature": "Init Bwd Win Byts",
+          "mi": 0.63738
+        },
+        {
+          "feature": "Bwd Pkt Len Mean",
+          "mi": 0.63708
+        },
+        {
+          "feature": "Bwd Seg Size Avg",
+          "mi": 0.63671
+        },
+        {
+          "feature": "Fwd Pkt Len Std",
+          "mi": 0.63662
+        }
+      ],
+      "range_shift_features": [],
+      "findings": [
+        "Cross-split duplicate leakage: 223 test rows (9.71%) also appear identically in train.",
+        "12 single feature(s) exceed 95% stump accuracy (top=TotLen Fwd Pkts: 97.82%)."
+      ],
+      "resample_before_split_flag": false,
+      "near_duplicate_fraction": 0.519
+    },
+    "history": [
+      {
+        "epoch": 1.0,
+        "loss": 1.118607,
+        "val_acc": 0.021277,
+        "val_macro_f1": 0.013889
+      },
+      {
+        "epoch": 2.0,
+        "loss": 0.935699,
+        "val_acc": 0.977756,
+        "val_macro_f1": 0.660505
+      },
+      {
+        "epoch": 3.0,
+        "loss": 0.362684,
+        "val_acc": 0.999033,
+        "val_macro_f1": 0.992114
+      },
+      {
+        "epoch": 4.0,
+        "loss": 0.040856,
+        "val_acc": 0.999033,
+        "val_macro_f1": 0.992114
+      },
+      {
+        "epoch": 5.0,
+        "loss": 0.015974,
+        "val_acc": 0.999033,
+        "val_macro_f1": 0.992114
+      }
+    ],
+    "artifact_dir": "artifacts\\eval\\cicids2018\\paper_faithful_dcnn_bilstm\\seed_42"
+  },
+  "generated_at": "2026-12-07T16:44:26.118098+00:00"
+}

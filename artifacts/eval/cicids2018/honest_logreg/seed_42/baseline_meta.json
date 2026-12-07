@@ -1,0 +1,8 @@
+{
+  "model": "logistic_regression",
+  "classes": [
+    "Benign",
+    "DDOS attack-HOIC",
+    "DDOS attack-LOIC-UDP"
+  ]
+}
