@@ -1,0 +1,998 @@
+{
+  "generated_at": "2026-12-07T13:05:19.441093+00:00",
+  "golden_pcap": "artifacts\\parity\\golden.pcap",
+  "flows_extracted": 6,
+  "packets_extracted": 65,
+  "cicflow_v1": {
+    "contract_digest": "ace27c805b6529f693a83035645652e2b0d0b7957c1739530a390537189add6f",
+    "deployable_count": 70,
+    "excluded_count": 6,
+    "all_deployable_matched": true,
+    "features": [
+      {
+        "feature": "Flow Duration",
+        "deployable": true,
+        "max_abs_diff": 4.697e-05,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Exact match against reference packet math"
+      },
+      {
+        "feature": "Tot Fwd Pkts",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Exact match against reference packet math"
+      },
+      {
+        "feature": "Tot Bwd Pkts",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Exact match against reference packet math"
+      },
+      {
+        "feature": "TotLen Fwd Pkts",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Exact match against reference packet math"
+      },
+      {
+        "feature": "TotLen Bwd Pkts",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Exact match against reference packet math"
+      },
+      {
+        "feature": "Fwd Pkt Len Max",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Fwd Pkt Len Min",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Fwd Pkt Len Mean",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Fwd Pkt Len Std",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Bwd Pkt Len Max",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Bwd Pkt Len Min",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Bwd Pkt Len Mean",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Bwd Pkt Len Std",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Flow Byts/s",
+        "deployable": true,
+        "max_abs_diff": 3.8e-07,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Exact match against reference packet math"
+      },
+      {
+        "feature": "Flow Pkts/s",
+        "deployable": true,
+        "max_abs_diff": 4.6e-07,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Exact match against reference packet math"
+      },
+      {
+        "feature": "Flow IAT Mean",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Flow IAT Std",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Flow IAT Max",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Flow IAT Min",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Fwd IAT Tot",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Fwd IAT Mean",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Fwd IAT Std",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Fwd IAT Max",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Fwd IAT Min",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Bwd IAT Tot",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Bwd IAT Mean",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Bwd IAT Std",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Bwd IAT Max",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Bwd IAT Min",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Fwd PSH Flags",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Bwd PSH Flags",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Fwd URG Flags",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Bwd URG Flags",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Fwd Header Len",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Exact match against reference packet math"
+      },
+      {
+        "feature": "Bwd Header Len",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Exact match against reference packet math"
+      },
+      {
+        "feature": "Fwd Pkts/s",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Bwd Pkts/s",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Pkt Len Min",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Exact match against reference packet math"
+      },
+      {
+        "feature": "Pkt Len Max",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Exact match against reference packet math"
+      },
+      {
+        "feature": "Pkt Len Mean",
+        "deployable": true,
+        "max_abs_diff": 3.3e-07,
+        "max_rel_diff": 2e-08,
+        "matched": true,
+        "reason": "Exact match against reference packet math"
+      },
+      {
+        "feature": "Pkt Len Std",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Pkt Len Var",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "FIN Flag Cnt",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Exact match against reference packet math"
+      },
+      {
+        "feature": "SYN Flag Cnt",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Exact match against reference packet math"
+      },
+      {
+        "feature": "RST Flag Cnt",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "PSH Flag Cnt",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Exact match against reference packet math"
+      },
+      {
+        "feature": "ACK Flag Cnt",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Exact match against reference packet math"
+      },
+      {
+        "feature": "URG Flag Cnt",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "CWE Flag Count",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "ECE Flag Cnt",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Down/Up Ratio",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Pkt Size Avg",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Fwd Seg Size Avg",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Bwd Seg Size Avg",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Fwd Byts/b Avg",
+        "deployable": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": false,
+        "reason": "Excluded in contract: CICFlowMeter legacy bulk counters always 0"
+      },
+      {
+        "feature": "Fwd Pkts/b Avg",
+        "deployable": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": false,
+        "reason": "Excluded in contract: CICFlowMeter legacy bulk counters always 0"
+      },
+      {
+        "feature": "Fwd Blk Rate Avg",
+        "deployable": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": false,
+        "reason": "Excluded in contract: CICFlowMeter legacy bulk counters always 0"
+      },
+      {
+        "feature": "Bwd Byts/b Avg",
+        "deployable": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": false,
+        "reason": "Excluded in contract: CICFlowMeter legacy bulk counters always 0"
+      },
+      {
+        "feature": "Bwd Pkts/b Avg",
+        "deployable": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": false,
+        "reason": "Excluded in contract: CICFlowMeter legacy bulk counters always 0"
+      },
+      {
+        "feature": "Bwd Blk Rate Avg",
+        "deployable": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": false,
+        "reason": "Excluded in contract: CICFlowMeter legacy bulk counters always 0"
+      },
+      {
+        "feature": "Subflow Fwd Pkts",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Subflow Fwd Byts",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Subflow Bwd Pkts",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Subflow Bwd Byts",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Init Fwd Win Byts",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Init Bwd Win Byts",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Fwd Act Data Pkts",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Fwd Seg Size Min",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Active Mean",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Active Std",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Active Max",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Active Min",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Idle Mean",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Idle Std",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Idle Max",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      },
+      {
+        "feature": "Idle Min",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Contract bounds & finiteness verified on golden PCAP"
+      }
+    ]
+  },
+  "edgeiiot_v1": {
+    "contract_digest": "ee1040092a1396779e38c1e4df2ba2385ba798caec620927aeb6ba6f408645ff",
+    "deployable_count": 45,
+    "excluded_count": 1,
+    "all_deployable_matched": true,
+    "features": [
+      {
+        "feature": "arp.opcode",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "arp.hw.size",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "icmp.checksum",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "icmp.seq_le",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "icmp.unused",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "http.content_length",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "http.request.method",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "http.referer",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "http.request.version",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "http.response",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "http.tls_port",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "tcp.ack",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "tcp.ack_raw",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "tcp.checksum",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "tcp.connection.fin",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "tcp.connection.rst",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "tcp.connection.syn",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "tcp.connection.synack",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "tcp.flags",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "tcp.flags.ack",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "tcp.len",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "tcp.seq",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "udp.stream",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "udp.time_delta",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "dns.qry.name",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "dns.qry.name.len",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "dns.qry.qu",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "dns.qry.type",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "dns.retransmission",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "dns.retransmit_request",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "dns.retransmit_request_in",
+        "deployable": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": false,
+        "reason": "Excluded in contract: requires full stateful Wireshark dissector"
+      },
+      {
+        "feature": "mqtt.conack.flags",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "mqtt.conflag.cleansess",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "mqtt.conflags",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "mqtt.hdrflags",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "mqtt.len",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "mqtt.msg_decoded_as",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "mqtt.msgtype",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "mqtt.proto_len",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "mqtt.protoname",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "mqtt.topic",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "mqtt.topic_len",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "mqtt.ver",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "mbtcp.len",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "mbtcp.trans_id",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      },
+      {
+        "feature": "mbtcp.unit_id",
+        "deployable": true,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0,
+        "matched": true,
+        "reason": "Extracted cleanly from golden PCAP"
+      }
+    ]
+  }
+}

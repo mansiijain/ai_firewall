@@ -1,0 +1,98 @@
+profile: cicflow-v1
+version: "1.0.0"
+dataset: CSE-CIC-IDS2018
+label_column: Label
+classes:
+  - Benign
+  - DDOS attack-HOIC
+  - DDOS attack-LOIC-UDP
+paper_dropped_fields:
+  - Dst Port
+  - Protocol
+  - Timestamp
+shortcut_fields:
+  - Dst Port
+  - Init Fwd Win Byts
+  - Init Bwd Win Byts
+  - Fwd Seg Size Min
+  - Fwd Act Data Pkts
+features:
+  - { name: "Dst Port", aliases: ["Destination Port", "dst_port"], dtype: int64, unit: port, min_value: 0, max_value: 65535, extraction_rule: "5-tuple destination L4 port", deployable: false, leakage_risk: high, paper_dropped: true }
+  - { name: "Protocol", aliases: ["protocol"], dtype: int64, unit: enum, min_value: 0, max_value: 255, extraction_rule: "IP protocol number (6=TCP,17=UDP,1=ICMP)", deployable: true, leakage_risk: low, paper_dropped: true }
+  - { name: "Timestamp", aliases: ["timestamp"], dtype: string, unit: iso_datetime, min_value: null, max_value: null, extraction_rule: "First packet wall-clock timestamp", deployable: false, leakage_risk: identifier, paper_dropped: true }
+  - { name: "Flow Duration", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "(last_ts - first_ts) * 1e6", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Tot Fwd Pkts", aliases: ["Total Fwd Packets"], dtype: float64, unit: count, min_value: 0, max_value: 10000000, extraction_rule: "Count of forward packets", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Tot Bwd Pkts", aliases: ["Total Backward Packets"], dtype: float64, unit: count, min_value: 0, max_value: 10000000, extraction_rule: "Count of backward packets", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "TotLen Fwd Pkts", aliases: ["Total Length of Fwd Packets"], dtype: float64, unit: bytes, min_value: 0, max_value: 1000000000, extraction_rule: "Sum of forward payload bytes", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "TotLen Bwd Pkts", aliases: ["Total Length of Bwd Packets"], dtype: float64, unit: bytes, min_value: 0, max_value: 1000000000, extraction_rule: "Sum of backward payload bytes", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Fwd Pkt Len Max", aliases: ["Fwd Packet Length Max"], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "Max forward payload length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Fwd Pkt Len Min", aliases: ["Fwd Packet Length Min"], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "Min forward payload length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Fwd Pkt Len Mean", aliases: ["Fwd Packet Length Mean"], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "Mean forward payload length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Fwd Pkt Len Std", aliases: ["Fwd Packet Length Std"], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "Std dev forward payload length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Bwd Pkt Len Max", aliases: ["Bwd Packet Length Max"], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "Max backward payload length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Bwd Pkt Len Min", aliases: ["Bwd Packet Length Min"], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "Min backward payload length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Bwd Pkt Len Mean", aliases: ["Bwd Packet Length Mean"], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "Mean backward payload length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Bwd Pkt Len Std", aliases: ["Bwd Packet Length Std"], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "Std dev backward payload length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Flow Byts/s", aliases: ["Flow Bytes/s"], dtype: float64, unit: bytes_per_sec, min_value: 0, max_value: 10000000000, extraction_rule: "(TotLen Fwd + TotLen Bwd) / (Flow Duration * 1e-6)", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Flow Pkts/s", aliases: ["Flow Packets/s"], dtype: float64, unit: pkts_per_sec, min_value: 0, max_value: 100000000, extraction_rule: "(Tot Fwd + Tot Bwd) / (Flow Duration * 1e-6)", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Flow IAT Mean", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Mean inter-arrival time across all packets", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Flow IAT Std", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Std dev inter-arrival time across all packets", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Flow IAT Max", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Max inter-arrival time across all packets", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Flow IAT Min", aliases: [], dtype: float64, unit: microseconds, min_value: -1000, max_value: 120000000, extraction_rule: "Min inter-arrival time across all packets", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Fwd IAT Tot", aliases: ["Fwd IAT Total"], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Sum of forward inter-arrival times", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Fwd IAT Mean", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Mean forward inter-arrival time", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Fwd IAT Std", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Std dev forward inter-arrival time", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Fwd IAT Max", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Max forward inter-arrival time", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Fwd IAT Min", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Min forward inter-arrival time", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Bwd IAT Tot", aliases: ["Bwd IAT Total"], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Sum of backward inter-arrival times", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Bwd IAT Mean", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Mean backward inter-arrival time", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Bwd IAT Std", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Std dev backward inter-arrival time", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Bwd IAT Max", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Max backward inter-arrival time", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Bwd IAT Min", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Min backward inter-arrival time", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Fwd PSH Flags", aliases: [], dtype: float64, unit: count, min_value: 0, max_value: 1000000, extraction_rule: "Count of forward PSH flags", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Bwd PSH Flags", aliases: [], dtype: float64, unit: count, min_value: 0, max_value: 1000000, extraction_rule: "Count of backward PSH flags", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Fwd URG Flags", aliases: [], dtype: float64, unit: count, min_value: 0, max_value: 1000000, extraction_rule: "Count of forward URG flags", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Bwd URG Flags", aliases: [], dtype: float64, unit: count, min_value: 0, max_value: 1000000, extraction_rule: "Count of backward URG flags", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Fwd Header Len", aliases: ["Fwd Header Length"], dtype: float64, unit: bytes, min_value: 0, max_value: 100000000, extraction_rule: "Sum of forward transport header bytes", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Bwd Header Len", aliases: ["Bwd Header Length"], dtype: float64, unit: bytes, min_value: 0, max_value: 100000000, extraction_rule: "Sum of backward transport header bytes", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Fwd Pkts/s", aliases: ["Fwd Packets/s"], dtype: float64, unit: pkts_per_sec, min_value: 0, max_value: 100000000, extraction_rule: "Tot Fwd Pkts / (Flow Duration * 1e-6)", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Bwd Pkts/s", aliases: ["Bwd Packets/s"], dtype: float64, unit: pkts_per_sec, min_value: 0, max_value: 100000000, extraction_rule: "Tot Bwd Pkts / (Flow Duration * 1e-6)", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Pkt Len Min", aliases: ["Min Packet Length"], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "Minimum packet payload length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Pkt Len Max", aliases: ["Max Packet Length"], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "Maximum packet payload length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Pkt Len Mean", aliases: ["Packet Length Mean"], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "Mean packet payload length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Pkt Len Std", aliases: ["Packet Length Std"], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "Std dev packet payload length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Pkt Len Var", aliases: ["Packet Length Variance"], dtype: float64, unit: bytes2, min_value: 0, max_value: 5000000000, extraction_rule: "Variance of packet payload length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "FIN Flag Cnt", aliases: ["FIN Flag Count"], dtype: float64, unit: count, min_value: 0, max_value: 1000000, extraction_rule: "Packets with TCP FIN flag", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "SYN Flag Cnt", aliases: ["SYN Flag Count"], dtype: float64, unit: count, min_value: 0, max_value: 1000000, extraction_rule: "Packets with TCP SYN flag", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "RST Flag Cnt", aliases: ["RST Flag Count"], dtype: float64, unit: count, min_value: 0, max_value: 1000000, extraction_rule: "Packets with TCP RST flag", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "PSH Flag Cnt", aliases: ["PSH Flag Count"], dtype: float64, unit: count, min_value: 0, max_value: 1000000, extraction_rule: "Packets with TCP PSH flag", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "ACK Flag Cnt", aliases: ["ACK Flag Count"], dtype: float64, unit: count, min_value: 0, max_value: 1000000, extraction_rule: "Packets with TCP ACK flag", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "URG Flag Cnt", aliases: ["URG Flag Count"], dtype: float64, unit: count, min_value: 0, max_value: 1000000, extraction_rule: "Packets with TCP URG flag", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "CWE Flag Count", aliases: ["CWR Flag Count"], dtype: float64, unit: count, min_value: 0, max_value: 1000000, extraction_rule: "Packets with TCP CWR/CWE flag", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "ECE Flag Cnt", aliases: ["ECE Flag Count"], dtype: float64, unit: count, min_value: 0, max_value: 1000000, extraction_rule: "Packets with TCP ECE flag", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Down/Up Ratio", aliases: [], dtype: float64, unit: ratio, min_value: 0, max_value: 10000, extraction_rule: "floor(Tot Bwd Pkts / Tot Fwd Pkts)", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Pkt Size Avg", aliases: ["Average Packet Size"], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "(TotLen Fwd + TotLen Bwd) / (Tot Fwd + Tot Bwd)", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Fwd Seg Size Avg", aliases: ["Avg Fwd Segment Size"], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "TotLen Fwd Pkts / Tot Fwd Pkts", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Bwd Seg Size Avg", aliases: ["Avg Bwd Segment Size"], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "TotLen Bwd Pkts / Tot Bwd Pkts", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Fwd Byts/b Avg", aliases: ["Fwd Avg Bytes/Bulk"], dtype: float64, unit: bytes, min_value: 0, max_value: 10000000, extraction_rule: "Average forward bulk bytes (CICFlowMeter legacy)", deployable: false, leakage_risk: low, paper_dropped: false }
+  - { name: "Fwd Pkts/b Avg", aliases: ["Fwd Avg Packets/Bulk"], dtype: float64, unit: count, min_value: 0, max_value: 1000000, extraction_rule: "Average forward bulk packets (CICFlowMeter legacy)", deployable: false, leakage_risk: low, paper_dropped: false }
+  - { name: "Fwd Blk Rate Avg", aliases: ["Fwd Avg Bulk Rate"], dtype: float64, unit: bytes_per_sec, min_value: 0, max_value: 1000000000, extraction_rule: "Average forward bulk rate (CICFlowMeter legacy)", deployable: false, leakage_risk: low, paper_dropped: false }
+  - { name: "Bwd Byts/b Avg", aliases: ["Bwd Avg Bytes/Bulk"], dtype: float64, unit: bytes, min_value: 0, max_value: 10000000, extraction_rule: "Average backward bulk bytes (CICFlowMeter legacy)", deployable: false, leakage_risk: low, paper_dropped: false }
+  - { name: "Bwd Pkts/b Avg", aliases: ["Bwd Avg Packets/Bulk"], dtype: float64, unit: count, min_value: 0, max_value: 1000000, extraction_rule: "Average backward bulk packets (CICFlowMeter legacy)", deployable: false, leakage_risk: low, paper_dropped: false }
+  - { name: "Bwd Blk Rate Avg", aliases: ["Bwd Avg Bulk Rate"], dtype: float64, unit: bytes_per_sec, min_value: 0, max_value: 1000000000, extraction_rule: "Average backward bulk rate (CICFlowMeter legacy)", deployable: false, leakage_risk: low, paper_dropped: false }
+  - { name: "Subflow Fwd Pkts", aliases: ["Subflow Fwd Packets"], dtype: float64, unit: count, min_value: 0, max_value: 10000000, extraction_rule: "Forward packets per subflow", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Subflow Fwd Byts", aliases: ["Subflow Fwd Bytes"], dtype: float64, unit: bytes, min_value: 0, max_value: 1000000000, extraction_rule: "Forward bytes per subflow", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Subflow Bwd Pkts", aliases: ["Subflow Bwd Packets"], dtype: float64, unit: count, min_value: 0, max_value: 10000000, extraction_rule: "Backward packets per subflow", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Subflow Bwd Byts", aliases: ["Subflow Bwd Bytes"], dtype: float64, unit: bytes, min_value: 0, max_value: 1000000000, extraction_rule: "Backward bytes per subflow", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Init Fwd Win Byts", aliases: ["Init_Win_bytes_forward"], dtype: float64, unit: bytes, min_value: -1, max_value: 65535, extraction_rule: "Initial TCP window size in forward SYN/packet", deployable: true, leakage_risk: high, paper_dropped: false }
+  - { name: "Init Bwd Win Byts", aliases: ["Init_Win_bytes_backward"], dtype: float64, unit: bytes, min_value: -1, max_value: 65535, extraction_rule: "Initial TCP window size in backward SYN-ACK/packet", deployable: true, leakage_risk: high, paper_dropped: false }
+  - { name: "Fwd Act Data Pkts", aliases: ["act_data_pkt_fwd"], dtype: float64, unit: count, min_value: 0, max_value: 10000000, extraction_rule: "Forward packets with payload > 0", deployable: true, leakage_risk: high, paper_dropped: false }
+  - { name: "Fwd Seg Size Min", aliases: ["min_seg_size_forward"], dtype: float64, unit: bytes, min_value: -1, max_value: 65535, extraction_rule: "Minimum forward TCP header size", deployable: true, leakage_risk: high, paper_dropped: false }
+  - { name: "Active Mean", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Mean active burst duration before idle gap", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Active Std", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Std dev active burst duration", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Active Max", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Max active burst duration", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Active Min", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Min active burst duration", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Idle Mean", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Mean idle gap duration (>1s)", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Idle Std", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Std dev idle gap duration", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Idle Max", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Max idle gap duration", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "Idle Min", aliases: [], dtype: float64, unit: microseconds, min_value: 0, max_value: 120000000, extraction_rule: "Min idle gap duration", deployable: true, leakage_risk: none, paper_dropped: false }

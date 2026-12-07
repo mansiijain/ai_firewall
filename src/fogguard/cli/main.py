@@ -17,6 +17,7 @@ from rich.console import Console
 from rich.table import Table
 
 from fogguard import __version__
+from fogguard.cli.data_cmd import data_app
 
 app = typer.Typer(
     name="fogguard",
@@ -206,7 +207,7 @@ def _register_group(name: str, help_text: str) -> typer.Typer:
     return sub
 
 
-data_app = _register_group("data", "Download, validate, and profile IDS datasets.")
+app.add_typer(data_app, name="data")
 train_app = _register_group("train", "Train IDS models and run Optuna sweeps.")
 eval_app = _register_group("eval", "Run honest evaluation, leakage audits, and comparisons.")
 export_app = _register_group("export", "Export ONNX, int8 quantization, and benchmarks.")

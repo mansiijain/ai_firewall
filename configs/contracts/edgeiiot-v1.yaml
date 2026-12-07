@@ -1,0 +1,105 @@
+profile: edgeiiot-v1
+version: "1.0.0"
+dataset: Edge-IIoTset
+label_column: Attack_type
+classes:
+  - Normal
+  - DDoS_UDP
+  - DDoS_ICMP
+  - SQL_injection
+  - Password
+  - Vulnerability_scanner
+  - DDoS_TCP
+  - DDoS_HTTP
+  - Uploading
+  - Backdoor
+  - Port_Scanning
+  - XSS
+  - Ransomware
+  - MITM
+  - Fingerprinting
+paper_dropped_fields:
+  - frame.time
+  - ip.src_host
+  - ip.dst_host
+  - arp.src.proto_ipv4
+  - arp.dst.proto_ipv4
+  - http.request.full_uri
+  - icmp.transmit_timestamp
+  - http.request.uri.query
+  - tcp.options
+  - tcp.payload
+  - tcp.srcport
+  - tcp.dstport
+  - udp.port
+  - mqtt.msg
+  - http.file_data
+shortcut_fields:
+  - frame.time
+  - ip.src_host
+  - ip.dst_host
+  - tcp.srcport
+  - tcp.dstport
+  - udp.port
+features:
+  - { name: "frame.time", aliases: [], dtype: string, unit: timestamp, min_value: null, max_value: null, extraction_rule: "Packet capture timestamp", deployable: false, leakage_risk: identifier, paper_dropped: true }
+  - { name: "ip.src_host", aliases: [], dtype: string, unit: ipv4, min_value: null, max_value: null, extraction_rule: "IPv4 source host address", deployable: false, leakage_risk: identifier, paper_dropped: true }
+  - { name: "ip.dst_host", aliases: [], dtype: string, unit: ipv4, min_value: null, max_value: null, extraction_rule: "IPv4 destination host address", deployable: false, leakage_risk: identifier, paper_dropped: true }
+  - { name: "arp.dst.proto_ipv4", aliases: [], dtype: string, unit: ipv4, min_value: null, max_value: null, extraction_rule: "ARP target protocol IPv4", deployable: false, leakage_risk: identifier, paper_dropped: true }
+  - { name: "arp.opcode", aliases: [], dtype: float64, unit: enum, min_value: 0, max_value: 10, extraction_rule: "ARP operation code (1=request,2=reply)", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "arp.hw.size", aliases: [], dtype: float64, unit: bytes, min_value: 0, max_value: 64, extraction_rule: "ARP hardware address size", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "arp.src.proto_ipv4", aliases: [], dtype: string, unit: ipv4, min_value: null, max_value: null, extraction_rule: "ARP sender protocol IPv4", deployable: false, leakage_risk: identifier, paper_dropped: true }
+  - { name: "icmp.checksum", aliases: [], dtype: float64, unit: uint16, min_value: 0, max_value: 65535, extraction_rule: "ICMP header checksum", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "icmp.seq_le", aliases: [], dtype: float64, unit: uint16, min_value: 0, max_value: 65535, extraction_rule: "ICMP little-endian sequence number", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "icmp.transmit_timestamp", aliases: [], dtype: float64, unit: ms, min_value: 0, max_value: 4294967295, extraction_rule: "ICMP timestamp transmit value", deployable: false, leakage_risk: identifier, paper_dropped: true }
+  - { name: "icmp.unused", aliases: [], dtype: float64, unit: bytes, min_value: 0, max_value: 4294967295, extraction_rule: "ICMP unused 4-byte field", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "http.file_data", aliases: [], dtype: string, unit: payload, min_value: null, max_value: null, extraction_rule: "HTTP entity body", deployable: false, leakage_risk: high, paper_dropped: true }
+  - { name: "http.content_length", aliases: [], dtype: float64, unit: bytes, min_value: 0, max_value: 100000000, extraction_rule: "Parsed HTTP Content-Length header", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "http.request.uri.query", aliases: [], dtype: string, unit: uri, min_value: null, max_value: null, extraction_rule: "HTTP URI query string", deployable: false, leakage_risk: high, paper_dropped: true }
+  - { name: "http.request.method", aliases: [], dtype: string, unit: enum, min_value: null, max_value: null, extraction_rule: "HTTP method (GET/POST/HEAD/PUT/OTHER)", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "http.referer", aliases: [], dtype: string, unit: uri, min_value: null, max_value: null, extraction_rule: "HTTP Referer header presence/category", deployable: true, leakage_risk: low, paper_dropped: false }
+  - { name: "http.request.full_uri", aliases: [], dtype: string, unit: uri, min_value: null, max_value: null, extraction_rule: "HTTP full URI", deployable: false, leakage_risk: high, paper_dropped: true }
+  - { name: "http.request.version", aliases: [], dtype: string, unit: enum, min_value: null, max_value: null, extraction_rule: "HTTP version string", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "http.response", aliases: [], dtype: float64, unit: flag, min_value: 0, max_value: 1, extraction_rule: "1 if HTTP response else 0", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "http.tls_port", aliases: [], dtype: float64, unit: port, min_value: 0, max_value: 65535, extraction_rule: "HTTPS/TLS port indicator", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "tcp.ack", aliases: [], dtype: float64, unit: uint32, min_value: 0, max_value: 4294967295, extraction_rule: "Relative or raw TCP acknowledgment number", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "tcp.ack_raw", aliases: [], dtype: float64, unit: uint32, min_value: 0, max_value: 4294967295, extraction_rule: "Raw 32-bit TCP ack number", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "tcp.checksum", aliases: [], dtype: float64, unit: uint16, min_value: 0, max_value: 65535, extraction_rule: "TCP header checksum", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "tcp.connection.fin", aliases: [], dtype: float64, unit: flag, min_value: 0, max_value: 1, extraction_rule: "TCP FIN flag", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "tcp.connection.rst", aliases: [], dtype: float64, unit: flag, min_value: 0, max_value: 1, extraction_rule: "TCP RST flag", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "tcp.connection.syn", aliases: [], dtype: float64, unit: flag, min_value: 0, max_value: 1, extraction_rule: "TCP SYN flag", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "tcp.connection.synack", aliases: [], dtype: float64, unit: flag, min_value: 0, max_value: 1, extraction_rule: "TCP SYN+ACK combination flag", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "tcp.dstport", aliases: [], dtype: float64, unit: port, min_value: 0, max_value: 65535, extraction_rule: "TCP destination port", deployable: false, leakage_risk: high, paper_dropped: true }
+  - { name: "tcp.flags", aliases: [], dtype: float64, unit: bitmask, min_value: 0, max_value: 255, extraction_rule: "TCP flags byte", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "tcp.flags.ack", aliases: [], dtype: float64, unit: flag, min_value: 0, max_value: 1, extraction_rule: "TCP ACK flag", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "tcp.len", aliases: [], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "TCP payload length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "tcp.options", aliases: [], dtype: string, unit: hex, min_value: null, max_value: null, extraction_rule: "Raw TCP options bytes", deployable: false, leakage_risk: low, paper_dropped: true }
+  - { name: "tcp.payload", aliases: [], dtype: string, unit: hex, min_value: null, max_value: null, extraction_rule: "Raw TCP payload bytes", deployable: false, leakage_risk: high, paper_dropped: true }
+  - { name: "tcp.seq", aliases: [], dtype: float64, unit: uint32, min_value: 0, max_value: 4294967295, extraction_rule: "TCP sequence number", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "tcp.srcport", aliases: [], dtype: float64, unit: port, min_value: 0, max_value: 65535, extraction_rule: "TCP source port", deployable: false, leakage_risk: high, paper_dropped: true }
+  - { name: "udp.port", aliases: [], dtype: float64, unit: port, min_value: 0, max_value: 65535, extraction_rule: "UDP source/dest port", deployable: false, leakage_risk: high, paper_dropped: true }
+  - { name: "udp.stream", aliases: [], dtype: float64, unit: index, min_value: 0, max_value: 100000000, extraction_rule: "UDP stream index", deployable: true, leakage_risk: low, paper_dropped: false }
+  - { name: "udp.time_delta", aliases: [], dtype: float64, unit: seconds, min_value: 0, max_value: 3600, extraction_rule: "Inter-packet delta within UDP stream", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "dns.qry.name", aliases: [], dtype: float64, unit: hash_or_count, min_value: 0, max_value: 1000000, extraction_rule: "DNS query name numeric encoding", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "dns.qry.name.len", aliases: [], dtype: string, unit: chars, min_value: null, max_value: null, extraction_rule: "DNS query name length/category", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "dns.qry.qu", aliases: [], dtype: float64, unit: flag, min_value: 0, max_value: 1, extraction_rule: "DNS unicast response bit", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "dns.qry.type", aliases: [], dtype: float64, unit: enum, min_value: 0, max_value: 65535, extraction_rule: "DNS RR type (1=A,28=AAAA,12=PTR)", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "dns.retransmission", aliases: [], dtype: float64, unit: flag, min_value: 0, max_value: 1, extraction_rule: "DNS retransmission flag", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "dns.retransmit_request", aliases: [], dtype: float64, unit: flag, min_value: 0, max_value: 1, extraction_rule: "DNS request retransmission flag", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "dns.retransmit_request_in", aliases: [], dtype: float64, unit: count, min_value: 0, max_value: 1000000, extraction_rule: "DNS retransmission frame reference", deployable: false, leakage_risk: low, paper_dropped: false }
+  - { name: "mqtt.conack.flags", aliases: [], dtype: string, unit: hex, min_value: null, max_value: null, extraction_rule: "MQTT CONNACK acknowledge flags", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "mqtt.conflag.cleansess", aliases: [], dtype: float64, unit: flag, min_value: 0, max_value: 1, extraction_rule: "MQTT clean session flag", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "mqtt.conflags", aliases: [], dtype: float64, unit: bitmask, min_value: 0, max_value: 255, extraction_rule: "MQTT connect flags byte", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "mqtt.hdrflags", aliases: [], dtype: float64, unit: bitmask, min_value: 0, max_value: 255, extraction_rule: "MQTT fixed header flags", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "mqtt.len", aliases: [], dtype: float64, unit: bytes, min_value: 0, max_value: 268435455, extraction_rule: "MQTT remaining length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "mqtt.msg_decoded_as", aliases: [], dtype: float64, unit: enum, min_value: 0, max_value: 255, extraction_rule: "MQTT payload decode type", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "mqtt.msg", aliases: [], dtype: string, unit: payload, min_value: null, max_value: null, extraction_rule: "MQTT message body", deployable: false, leakage_risk: high, paper_dropped: true }
+  - { name: "mqtt.msgtype", aliases: [], dtype: float64, unit: enum, min_value: 0, max_value: 15, extraction_rule: "MQTT control packet type (1=CONNECT,3=PUBLISH)", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "mqtt.proto_len", aliases: [], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "MQTT protocol name length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "mqtt.protoname", aliases: [], dtype: string, unit: enum, min_value: null, max_value: null, extraction_rule: "MQTT protocol name (MQTT/MQIsdp)", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "mqtt.topic", aliases: [], dtype: string, unit: topic, min_value: null, max_value: null, extraction_rule: "MQTT topic string", deployable: true, leakage_risk: low, paper_dropped: false }
+  - { name: "mqtt.topic_len", aliases: [], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "MQTT topic byte length", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "mqtt.ver", aliases: [], dtype: float64, unit: enum, min_value: 0, max_value: 10, extraction_rule: "MQTT protocol level (3, 4, 5)", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "mbtcp.len", aliases: [], dtype: float64, unit: bytes, min_value: 0, max_value: 65535, extraction_rule: "Modbus TCP length field", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "mbtcp.trans_id", aliases: [], dtype: float64, unit: uint16, min_value: 0, max_value: 65535, extraction_rule: "Modbus TCP transaction ID", deployable: true, leakage_risk: none, paper_dropped: false }
+  - { name: "mbtcp.unit_id", aliases: [], dtype: float64, unit: uint8, min_value: 0, max_value: 255, extraction_rule: "Modbus TCP unit ID", deployable: true, leakage_risk: none, paper_dropped: false }
