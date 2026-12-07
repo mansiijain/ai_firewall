@@ -1,0 +1,15 @@
+{
+  "manifest": {
+    "schema": "fogguard-sig/v1",
+    "signer_id": "fogguard-local-root",
+    "signed_at": "2026-12-07T17:58:54.253714+00:00",
+    "files": {
+      "model.onnx": "0900727c9ad409e250e8ae497c4bd7aca029cb5a953e07136ed9f43f2623ebcb",
+      "model_card.md": "af912d1a20c2cb417a439f26b143927504192e0903c8180b556fb1cd020062cb",
+      "model_int8.onnx": "c68519033878eaa72e5b2b0c1a2c9f18d011dc89600b5ce31cdfef3426fb3482",
+      "preprocessor.json": "e1c97adf91516f81865d70759df77c547c87beca5acac471105e1d328e887a8b"
+    }
+  },
+  "signature_b64": "kqlMUOJn7roxel10SZqgSsNAjIaU4nfYXtA1cpxSPQgVkzFMqO4XNyAynnBQF9pgDhS45NDQimsM++A4UcQxDA==",
+  "public_key_pem_b64": "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUNvd0JRWURLMlZ3QXlFQWUwc2VSeGZXMkpiU2hVUHZWdzliTXpBSkt3TjBrR2d6VHB1bFpkQzZ6ZHc9Ci0tLS0tRU5EIFBVQkxJQyBLRVktLS0tLQo="
+}

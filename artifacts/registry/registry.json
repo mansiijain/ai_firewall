@@ -1,0 +1,89 @@
+{
+  "models": {
+    "dcnn-bilstm-flagship": {
+      "model_id": "dcnn-bilstm-flagship",
+      "version": "1.0.0",
+      "model_type": "dcnn_bilstm",
+      "profile": "cicflow-v1",
+      "stage": "production",
+      "bundle_dir": "artifacts\\runs\\cicids2018_honest_flagship",
+      "macro_f1": 0.996473,
+      "ece": 0.001778,
+      "audit_passed": true,
+      "signature_verified": true,
+      "is_synthetic": false,
+      "canary_percent": 100,
+      "registered_at": "2026-12-07T17:59:02.147821+00:00",
+      "updated_at": "2026-12-07T17:59:09.968910+00:00",
+      "previous_stage": "staging"
+    },
+    "dcnn-bilstm-lite": {
+      "model_id": "dcnn-bilstm-lite",
+      "version": "1.0.0",
+      "model_type": "dcnn_bilstm_lite",
+      "profile": "cicflow-v1",
+      "stage": "canary",
+      "bundle_dir": "artifacts\\runs\\cicids2018_honest_lite",
+      "macro_f1": 0.998222,
+      "ece": 0.004894,
+      "audit_passed": true,
+      "signature_verified": true,
+      "is_synthetic": false,
+      "canary_percent": 20,
+      "registered_at": "2026-12-07T17:59:18.238408+00:00",
+      "updated_at": "2026-12-07T17:59:26.198460+00:00",
+      "previous_stage": "staging"
+    },
+    "dnn-fast": {
+      "model_id": "dnn-fast",
+      "version": "1.0.0",
+      "model_type": "dnn",
+      "profile": "cicflow-v1",
+      "stage": "staging",
+      "bundle_dir": "artifacts\\runs\\cicids2018_honest_dnn",
+      "macro_f1": 0.996507,
+      "ece": 0.000531,
+      "audit_passed": false,
+      "signature_verified": true,
+      "is_synthetic": false,
+      "canary_percent": 0,
+      "registered_at": "2026-12-07T17:59:34.059906+00:00",
+      "updated_at": "2026-12-07T17:59:34.059906+00:00",
+      "previous_stage": null
+    }
+  },
+  "history": [
+    {
+      "ts": "2026-12-07T17:59:02.147821+00:00",
+      "action": "register",
+      "model_id": "dcnn-bilstm-flagship",
+      "stage": "staging"
+    },
+    {
+      "ts": "2026-12-07T17:59:09.968910+00:00",
+      "action": "promote",
+      "model_id": "dcnn-bilstm-flagship",
+      "from_stage": "staging",
+      "to_stage": "production"
+    },
+    {
+      "ts": "2026-12-07T17:59:18.238408+00:00",
+      "action": "register",
+      "model_id": "dcnn-bilstm-lite",
+      "stage": "staging"
+    },
+    {
+      "ts": "2026-12-07T17:59:26.198460+00:00",
+      "action": "promote",
+      "model_id": "dcnn-bilstm-lite",
+      "from_stage": "staging",
+      "to_stage": "canary"
+    },
+    {
+      "ts": "2026-12-07T17:59:34.059906+00:00",
+      "action": "register",
+      "model_id": "dnn-fast",
+      "stage": "staging"
+    }
+  ]
+}

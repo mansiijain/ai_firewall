@@ -1,0 +1,16 @@
+{
+  "fp32_path": "artifacts\\runs\\cicids2018_honest_dnn\\model.onnx",
+  "int8_path": "artifacts\\runs\\cicids2018_honest_dnn\\model_int8.onnx",
+  "fp32_size_bytes": 303727,
+  "int8_size_bytes": 82785,
+  "size_reduction_pct": 72.74,
+  "fp32_accuracy": 0.996997,
+  "int8_accuracy": 0.996997,
+  "accuracy_delta": 0.0,
+  "fp32_macro_f1": 0.996997,
+  "int8_macro_f1": 0.996997,
+  "macro_f1_delta": 0.0,
+  "gate_passed": true,
+  "max_allowed_delta": 0.02,
+  "eval_samples": 999
+}

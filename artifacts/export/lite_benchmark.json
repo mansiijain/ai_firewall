@@ -1,0 +1,43 @@
+{
+  "executed_at": "2026-12-07T17:58:46.330186+00:00",
+  "hardware": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel (8 logical cores)",
+  "onnxruntime_version": "1.32.0",
+  "torch_version": "2.15.0+cpu",
+  "num_features": 72,
+  "batch_size_throughput": 64,
+  "targets": {
+    "p95_under_50ms": true,
+    "best_p95_ms": 0.465,
+    "throughput_ge_2000_fps": true,
+    "best_throughput_fps": 13682.2
+  },
+  "runtimes": [
+    {
+      "runtime": "pytorch_fp32 (dcnn_bilstm_lite)",
+      "size_kb": 150.47,
+      "p50_ms": 2.171,
+      "p95_ms": 2.633,
+      "p99_ms": 2.843,
+      "throughput_flows_per_sec": 8878.3,
+      "peak_traced_kb": 6.2
+    },
+    {
+      "runtime": "onnx_fp32 (dcnn_bilstm_lite)",
+      "size_kb": 155.01,
+      "p50_ms": 0.376,
+      "p95_ms": 0.504,
+      "p99_ms": 0.858,
+      "throughput_flows_per_sec": 13682.2,
+      "peak_traced_kb": 16.92
+    },
+    {
+      "runtime": "onnx_int8 (dcnn_bilstm_lite)",
+      "size_kb": 142.61,
+      "p50_ms": 0.377,
+      "p95_ms": 0.465,
+      "p99_ms": 0.564,
+      "throughput_flows_per_sec": 9882.5,
+      "peak_traced_kb": 6.79
+    }
+  ]
+}

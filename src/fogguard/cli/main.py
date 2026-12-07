@@ -19,6 +19,8 @@ from rich.table import Table
 from fogguard import __version__
 from fogguard.cli.data_cmd import data_app
 from fogguard.cli.eval_cmd import eval_app
+from fogguard.cli.export_cmd import export_app
+from fogguard.cli.model_cmd import model_app
 from fogguard.cli.train_cmd import train_app
 
 app = typer.Typer(
@@ -212,7 +214,7 @@ def _register_group(name: str, help_text: str) -> typer.Typer:
 app.add_typer(data_app, name="data")
 app.add_typer(train_app, name="train")
 app.add_typer(eval_app, name="eval")
-export_app = _register_group("export", "Export ONNX, int8 quantization, and benchmarks.")
+app.add_typer(export_app, name="export")
 workflow_app = _register_group("workflow", "Lint, compile, sign, and deploy FaaS workflows.")
 sim_app = _register_group("sim", "Run Fog placement discrete-event simulations.")
 policy_app = _register_group("policy", "Inspect, test, and apply firewall policy bundles.")
@@ -220,7 +222,7 @@ enforcement_app = _register_group(
     "enforcement", "Manage guarded enforcement agent status and kill switch."
 )
 audit_app = _register_group("audit", "Inspect and verify hash-chained audit logs.")
-model_app = _register_group("model", "List, promote, and roll back registered models.")
+app.add_typer(model_app, name="model")
 deploy_app = _register_group("deploy", "Manage local Compose and k3s/OpenFaaS deployments.")
 redteam_app = _register_group("redteam", "Run isolated-lab adversarial and chaos suites.")
 report_app = _register_group("report", "Assemble research reports from stored artifacts.")
