@@ -121,3 +121,15 @@
 - **Evidence**:
   - `make check`: `ruff` + `mypy` across 84 source files + 127/127 `pytest` cases passed (validating all 15 skills against live CLI probes, all 4 subagent definitions, and all 7 MCP tools including `MCPServer.list_tools()`, async `call_tool()`, confirmation phrase denial, and sliding-window rate limit rejection).
 - **Next**: Phase 12 — Isolated-lab red-team hardening (`src/fogguard/redteam/`, `fogguard redteam run|load|chaos|adversarial`) covering API/ONNX load throughput & p50/p95/p99, chaos fault injection, bounded feature-space PGD/FGSM adversarial perturbations & distribution shift, and `>= 80%` code coverage audit.
+
+## Phase 12 — Isolated-Lab Hardening, Chaos, Adversarial, & Code Coverage
+- **Status**: Complete
+- **Actions**:
+  - Built isolated-lab hardening engine (`src/fogguard/redteam/suite.py`) and CLI (`src/fogguard/cli/redteam_cmd.py` -> `fogguard redteam run|load|chaos|adversarial`) wired cleanly into `src/fogguard/cli/main.py` and `.github/workflows/nightly.yml`.
+- **Evidence**:
+  - `make check`: `ruff` + `mypy` across 87 source files + 129/129 `pytest` cases passed (`83%` statement coverage across 7,494 statements in `src/fogguard`, recorded in `artifacts/eval/coverage.json`).
+  - `fogguard redteam run --output-dir artifacts/redteam` PASS (`artifacts/redteam/redteam_report.md`):
+    - API+Workflow load (`n=80`): `14.57 RPS`, `0` errors, `p50=65.635 ms`, `p95=73.015 ms`, `0.0 ms` coordinator wait double-billed.
+    - Chaos fault injection: DLQ captured injected bus failures (`1`), `0.98` cloud-disconnect compliance (`0.0` trust/privacy violations), crash-recovery orphan-rule flush, and deterministic audit tamper rejection.
+    - Invariant-bounded adversarial & shift (`real-cicids2018`, `n=120`): clean `1.0`, bounded FGSM `eps=0.15` `1.0`, bounded PGD-5 `eps=0.25` `0.9917` (`0.9917` transfer to `model_int8.onnx`), distribution shift (`sigma=0.25`) `1.0` accuracy & stability.
+- **Next**: Phase 13 — Artifact-driven research report builder (`fogguard report build` -> `docs/report/research-report.md`), `docs/paper-traceability.md`, `docs/architecture.md`, operator runbooks under `docs/runbooks/`, final `README.md` & `CHANGELOG.md`, full multi-reviewer verification (`doc-writer`, `ml-reviewer`, `security-reviewer`, `infra-reviewer`), and `v1.0.0` tag.

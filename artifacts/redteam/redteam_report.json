@@ -1,0 +1,45 @@
+{
+  "schema": "fogguard-redteam/v1",
+  "executed_at": "2026-12-07T23:17:13.467667+00:00",
+  "git_commit": "73c7371",
+  "config_hash": "65a2a616a429184a",
+  "seed": 42,
+  "passed": true,
+  "load": {
+    "requests": 80,
+    "errors": 0,
+    "throughput_rps": 14.57,
+    "total_duration_sec": 5.491,
+    "p50_ms": 65.635,
+    "p95_ms": 73.015,
+    "p99_ms": 164.057,
+    "coordinator_wait_double_billed_ms": 0.0,
+    "observe_default_enforced": false
+  },
+  "chaos": {
+    "dlq_captured_faults": 1,
+    "orchestrator_recovery_label": "INTERNAL",
+    "cloud_disconnect_placed_rate": 0.98,
+    "cloud_disconnect_security_compliance": 0.98,
+    "cloud_disconnect_trust_violation_rate": 0.0,
+    "cloud_disconnect_privacy_violation_rate": 0.0,
+    "cloud_disconnect_p95_ms": 121.38,
+    "enforcer_startup_reaped_orphans": true,
+    "kill_switch_flushed_commands": true,
+    "audit_valid_before_tamper": true,
+    "audit_tamper_detected": true
+  },
+  "adversarial_and_shift": {
+    "bundle_dir": "artifacts\\runs\\cicids2018_honest_flagship",
+    "model": "dcnn_bilstm",
+    "data_origin": "real-cicids2018",
+    "samples_evaluated": 120,
+    "clean_accuracy": 1.0,
+    "fgsm_eps015_accuracy": 1.0,
+    "pgd5_eps025_accuracy": 0.9917,
+    "int8_onnx_pgd_transfer_accuracy": 0.9917,
+    "distribution_shift_accuracy": 1.0,
+    "distribution_shift_stability": 1.0,
+    "invariant_l_inf_norm_max": 0.25
+  }
+}

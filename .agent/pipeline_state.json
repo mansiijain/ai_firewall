@@ -1,6 +1,6 @@
 {
   "project": "FogGuard AI Firewall",
-  "current_phase": 12,
+  "current_phase": 13,
   "phases": {
     "0": { "name": "Audit and scaffolding", "status": "done" },
     "1": { "name": "Data and feature contracts", "status": "done" },
@@ -101,6 +101,16 @@
         "skills": 15,
         "agents": 4,
         "mcp_tools": 7
+      }
+    },
+    "12": {
+      "name": "Isolated-lab hardening, chaos, adversarial, and coverage",
+      "status": "done",
+      "evidence": {
+        "make_check": "ruff + mypy + 129/129 pytest passed",
+        "coverage_percent": 83,
+        "redteam_report": "artifacts/redteam/redteam_report.json",
+        "coverage_report": "artifacts/eval/coverage.json"
       }
     }
   }

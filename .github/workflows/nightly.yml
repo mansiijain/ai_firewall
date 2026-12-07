@@ -18,6 +18,8 @@ jobs:
           python-version: "3.11"
       - name: Sync environment
         run: uv sync --all-groups
+      - name: Run full isolated-lab red-team hardening suite
+        run: uv run fogguard redteam run --output-dir artifacts/redteam
       - name: Generate runtime audit ledger via in-process smoke replay
         run: uv run fogguard deploy local --in-process --smoke --count 10
       - name: Verify hash-chained & Ed25519-signed audit ledger
@@ -31,9 +33,10 @@ jobs:
             tests/unit/test_security_controls.py \
             tests/unit/test_policy_and_enforcement.py \
             tests/unit/test_runtime_orchestrator.py \
-            tests/unit/test_deploy_and_manifests.py
-      - name: Upload nightly smoke and hardening report
+            tests/unit/test_deploy_and_manifests.py \
+            tests/unit/test_redteam_hardening.py
+      - name: Upload nightly red-team and hardening artifacts
         uses: actions/upload-artifact@v4
         with:
           name: nightly-hardening-report
-          path: artifacts/deploy/
+          path: artifacts/redteam/

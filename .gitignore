@@ -56,5 +56,8 @@ artifacts/runs/
 artifacts/mlruns/
 artifacts/runtime_api/
 artifacts/runtime_mcp/
+artifacts/redteam/load_rt/
+artifacts/redteam/chaos_rt/
+artifacts/redteam/adv_rt/
 mlruns/
 personal_traffic.csv
