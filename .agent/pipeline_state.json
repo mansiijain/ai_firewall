@@ -1,6 +1,6 @@
 {
   "project": "FogGuard AI Firewall",
-  "current_phase": 4,
+  "current_phase": 5,
   "phases": {
     "0": { "name": "Audit and scaffolding", "status": "done" },
     "1": { "name": "Data and feature contracts", "status": "done" },
@@ -22,6 +22,16 @@
         "edge_benchmark": "artifacts/export/edge_benchmark.json",
         "dnn_benchmark": "artifacts/export/dnn_benchmark.json",
         "registry": "artifacts/registry/registry.json"
+      }
+    },
+    "4": {
+      "name": "Workflow DSL and static analyzer",
+      "status": "done",
+      "reviewer_signoff": "APPROVED (security-reviewer)",
+      "evidence": {
+        "make_check": "ruff + mypy + 100/100 pytest passed",
+        "compiled_plan": "artifacts/workflows/detect-and-respond.plan.json",
+        "sarif": "artifacts/workflows/detect-and-respond.sarif"
       }
     }
   }

@@ -22,7 +22,7 @@ test:
 check: lint typecheck test
 
 workflow-lint:
-	$(UV) run fogguard workflow lint workflows/ --sarif artifacts/workflow.sarif
+	$(UV) run fogguard workflow lint workflows/detect-and-respond.yaml --sarif artifacts/workflows/detect-and-respond.sarif
 
 demo:
 	$(UV) run fogguard deploy local

@@ -29,3 +29,17 @@
   - `artifacts/export/edge_benchmark.json`: `dcnn_bilstm` ONNX FP32 `p95=1.474 ms` (`3692.0 flows/s`, `1378.03 KB`), ONNX INT8 `p95=1.423 ms` (`3519.9 flows/s`, `1329.64 KB`); `dcnn_bilstm_lite` ONNX INT8 `p95=0.424 ms` (`15476.8 flows/s`, `142.61 KB`, `-8.0%` size); both `0.0` accuracy delta across 999 real CSE-CIC-IDS2018 holdout flows.
   - `artifacts/export/dnn_benchmark.json`: `dnn` ONNX INT8 `p95=0.067 ms` (`566710.2 flows/s`, `80.84 KB`, `-72.74%` size); registry (`artifacts/registry/registry.json`) promoted `dcnn-bilstm-flagship` -> `production`, `dcnn-bilstm-lite` -> `canary` (20%), and honestly blocked `dnn-fast` at `staging` (`audit_passed=False` due to shuffled-label sanity probe `0.693` vs `0.586`).
 - **Next**: Phase 4 — Security-annotated workflow DSL (`fogguard-workflow/v1`), type & lattice IFC static analyzer, DAG compiler, SARIF output, and `security-reviewer` gate.
+
+## Phase 4 — Workflow DSL & Static Analyzer
+- **Status**: Complete (`Security Reviewer` Approved)
+- **Actions**:
+  - Built `fogguard-workflow/v1` Pydantic schema + bounded size/slug/level validators (`src/fogguard/workflow/schema.py`) and line-tracking strict `yaml.SafeLoader` parser rejecting duplicate keys (`src/fogguard/workflow/parser.py`).
+  - Implemented Anzer-inspired `Maybe[T]` + structural domain subtyping checker with anchored positive unwrap predicates and strict `coalesce`/`for_each`/`recurse` rules (`src/fogguard/workflow/typecheck.py`).
+  - Implemented lattice IFC propagation across unified resolved edges (`spec.resolved_edges()`), catching explicit/implicit branch taint flows, external sink leaks, integrity violations, and isolated `kind: declassify` gates (`src/fogguard/workflow/ifc.py`).
+  - Implemented graph reachability, bounded back-edge cycle verification, worst-case loop-weighted latency budget checking, Serverless Trilemma double-billing warnings (`src/fogguard/workflow/analyzer.py`), SARIF v2.1.0 serializer (`src/fogguard/workflow/sarif.py`), DAG compiler & fail-closed Ed25519 plan verification (`src/fogguard/workflow/compiler.py`), and hardened `src/fogguard/export/signing.py` (atomic `0o600` keygen, path-traversal checks, fail-closed verification).
+  - Authored `workflows/detect-and-respond.yaml` (flagship zero-error/zero-warning pipeline) plus `workflows/bad-ifc-leak.yaml` & `workflows/bad-trilemma-sync.yaml`, and wired `fogguard workflow lint|compile|sign`.
+- **Evidence**:
+  - `make check`: `ruff` + `mypy` across 55 files + 100/100 `pytest` cases passing (including 45+ valid/invalid/mutation workflows & security regression tests).
+  - `make workflow-lint`: `fogguard-detect-and-respond` PASS (`errors=0, warnings=0, notes=0, critical_path=104.0ms`); compiled & signed `artifacts/workflows/detect-and-respond.plan.json` (`plan_sha256=79dab38c...`).
+  - `Security Reviewer` subagent sign-off: `APPROVED`.
+- **Next**: Phase 5 — Serverless runtime orchestrator (`LocalRuntime` & `OpenFaaSRuntime` adapter), Event-Condition-Action triggers, NATS JetStream / in-memory pubsub bus, tail-call elision, osmotic `lite`/`full` degradation, stateless function handlers, and Hypothesis trilemma property tests.

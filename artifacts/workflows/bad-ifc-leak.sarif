@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "fogguard-workflow-analyzer",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "ERR_IFC_CLEARANCE_VIOLATION",
+              "shortDescription": {
+                "text": "Err Ifc Clearance Violation"
+              },
+              "help": {
+                "text": "Raise 'public_webhook.max_clearance' to 'SECRET' or insert a `declassify` gate upstream."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "ERR_IFC_EXTERNAL_SINK_LEAK",
+              "shortDescription": {
+                "text": "Err Ifc External Sink Leak"
+              },
+              "help": {
+                "text": "Insert an authorized `declassify` gate stripping raw flow/payload fields."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "ERR_INTEGRITY_VIOLATION",
+              "shortDescription": {
+                "text": "Err Integrity Violation"
+              },
+              "help": {
+                "text": "Route traffic through a schema validation or attested verifier node first."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "ERR_IFC_CLEARANCE_VIOLATION",
+          "level": "error",
+          "message": {
+            "text": "Explicit IFC violation at 'public_webhook': incoming SECRET data exceeds node max_clearance=PUBLIC."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "workflows/bad-ifc-leak.yaml"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "fix_hint": "Raise 'public_webhook.max_clearance' to 'SECRET' or insert a `declassify` gate upstream.",
+            "node_id": "public_webhook"
+          }
+        },
+        {
+          "ruleId": "ERR_IFC_EXTERNAL_SINK_LEAK",
+          "level": "error",
+          "message": {
+            "text": "External sink 'public_webhook' receives SECRET data without declassification."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "workflows/bad-ifc-leak.yaml"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "fix_hint": "Insert an authorized `declassify` gate stripping raw flow/payload fields.",
+            "node_id": "public_webhook"
+          }
+        },
+        {
+          "ruleId": "ERR_INTEGRITY_VIOLATION",
+          "level": "error",
+          "message": {
+            "text": "Integrity violation at 'public_webhook': incoming provenance UNTRUSTED < required integrity_in=TRUSTED."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "workflows/bad-ifc-leak.yaml"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "fix_hint": "Route traffic through a schema validation or attested verifier node first.",
+            "node_id": "public_webhook"
+          }
+        }
+      ]
+    }
+  ]
+}

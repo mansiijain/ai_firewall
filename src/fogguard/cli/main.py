@@ -22,6 +22,7 @@ from fogguard.cli.eval_cmd import eval_app
 from fogguard.cli.export_cmd import export_app
 from fogguard.cli.model_cmd import model_app
 from fogguard.cli.train_cmd import train_app
+from fogguard.cli.workflow_cmd import workflow_app
 
 app = typer.Typer(
     name="fogguard",
@@ -215,7 +216,7 @@ app.add_typer(data_app, name="data")
 app.add_typer(train_app, name="train")
 app.add_typer(eval_app, name="eval")
 app.add_typer(export_app, name="export")
-workflow_app = _register_group("workflow", "Lint, compile, sign, and deploy FaaS workflows.")
+app.add_typer(workflow_app, name="workflow")
 sim_app = _register_group("sim", "Run Fog placement discrete-event simulations.")
 policy_app = _register_group("policy", "Inspect, test, and apply firewall policy bundles.")
 enforcement_app = _register_group(

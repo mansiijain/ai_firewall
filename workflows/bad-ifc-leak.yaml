@@ -1,0 +1,46 @@
+apiVersion: fogguard-workflow/v1
+kind: Workflow
+metadata:
+  name: bad-ifc-leak-demo
+  version: 0.1.0
+  description: Deliberate example violating lattice IFC and integrity checks.
+  owner: secops
+  compliance_profile: fog-ids-strict
+
+triggers:
+  - id: trig_raw
+    mode: pubsub
+    event: packet.window.ready
+    topic: fogguard.ingest.packets
+    action: capture_edge
+
+nodes:
+  - id: capture_edge
+    function: capture
+    input_type: PacketBytes
+    output_type: FeatureVector76
+    confidentiality: SECRET
+    max_clearance: SECRET
+    integrity_in: UNTRUSTED
+    integrity_out: UNTRUSTED
+    target_tier: iot
+    privacy_zone: iot-sensor
+
+  - id: public_webhook
+    function: audit
+    kind: sink
+    input_type: JsonObject
+    output_type: AuditReceipt
+    confidentiality: PUBLIC
+    max_clearance: PUBLIC
+    integrity_in: TRUSTED
+    integrity_out: TRUSTED
+    is_external_sink: true
+    target_tier: cloud
+    privacy_zone: cloud-audit
+
+edges:
+  - from: capture_edge
+    to: public_webhook
+    mode: pubsub
+    topic: fogguard.leak.attempt
