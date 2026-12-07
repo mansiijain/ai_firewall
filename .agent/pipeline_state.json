@@ -1,6 +1,6 @@
 {
   "project": "FogGuard AI Firewall",
-  "current_phase": 11,
+  "current_phase": 12,
   "phases": {
     "0": { "name": "Audit and scaffolding", "status": "done" },
     "1": { "name": "Data and feature contracts", "status": "done" },
@@ -91,6 +91,16 @@
         "make_check": "ruff + mypy + 125/125 pytest passed",
         "deploy_validate": "artifacts/deploy/validation_report.json",
         "in_process_smoke": "artifacts/deploy/local_demo_summary.json"
+      }
+    },
+    "11": {
+      "name": "Skills, subagents, settings, and guarded MCP server",
+      "status": "done",
+      "evidence": {
+        "make_check": "ruff + mypy + 127/127 pytest passed",
+        "skills": 15,
+        "agents": 4,
+        "mcp_tools": 7
       }
     }
   }

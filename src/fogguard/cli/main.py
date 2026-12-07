@@ -252,10 +252,27 @@ def serve(
 
 
 @app.command()
-def mcp() -> None:
-    """Start the FogGuard MCP server (implemented in Phase 11)."""
-    typer.echo("MCP server will be activated in Phase 11.", err=True)
-    raise typer.Exit(code=2)
+def mcp(
+    transport: str = typer.Option(
+        "stdio",
+        "--transport",
+        help="MCP transport mode: stdio, sse, or streamable-http.",
+    ),
+) -> None:
+    """Start the FogGuard Model Context Protocol (MCP) server."""
+    from typing import cast
+
+    from fogguard.mcp.server import build_mcp_server
+
+    allowed = {"stdio", "sse", "streamable-http"}
+    if transport not in allowed:
+        typer.echo(
+            f"Unsupported MCP transport {transport!r}. Choose one of {sorted(allowed)}", err=True
+        )
+        raise typer.Exit(code=2)
+
+    server, _toolkit = build_mcp_server()
+    server.run(transport=cast(Any, transport))
 
 
 if __name__ == "__main__":

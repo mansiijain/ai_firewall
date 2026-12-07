@@ -112,3 +112,12 @@
   - `make check`: `ruff` + `mypy` across 83 source files + 125/125 `pytest` cases passed.
   - `Infra Reviewer` subagent sign-off: `APPROVED`.
 - **Next**: Phase 11 — Author 15 project skills in `.claude/skills/`, 4 subagents in `.claude/agents/`, `.claude/settings.json`, and real `fogguard mcp` stdio MCP server (`src/fogguard/mcp/server.py`) with 7 tools.
+
+## Phase 11 — Claude Code Skills, Subagents, & Guarded MCP Server
+- **Status**: Complete
+- **Actions**:
+  - Authored all 15 invocable project skills under `.claude/skills/<name>/SKILL.md`, 4 specialized review/doc subagents under `.claude/agents/`, and allowlist/deny-rule + lint hook configuration in `.claude/settings.json`.
+  - Implemented `src/fogguard/mcp/server.py` using `mcp 2.x` `MCPServer` exposing 7 FogGuard tools (`inspect_system_health`, `analyze_workflow_dsl`, `simulate_placement`, async `score_traffic_sample`, `query_alerts_and_models`, `verify_audit_ledger`, and guarded `toggle_enforcement_kill_switch` with explicit phrase confirmation, sliding-window rate limiter, path-containment validation, and signed audit logging) and activated `fogguard mcp` (`stdio`/`sse`/`streamable-http`).
+- **Evidence**:
+  - `make check`: `ruff` + `mypy` across 84 source files + 127/127 `pytest` cases passed (validating all 15 skills against live CLI probes, all 4 subagent definitions, and all 7 MCP tools including `MCPServer.list_tools()`, async `call_tool()`, confirmation phrase denial, and sliding-window rate limit rejection).
+- **Next**: Phase 12 — Isolated-lab red-team hardening (`src/fogguard/redteam/`, `fogguard redteam run|load|chaos|adversarial`) covering API/ONNX load throughput & p50/p95/p99, chaos fault injection, bounded feature-space PGD/FGSM adversarial perturbations & distribution shift, and `>= 80%` code coverage audit.

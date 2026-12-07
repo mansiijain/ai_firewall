@@ -55,5 +55,6 @@ dashboard/dist/
 artifacts/runs/
 artifacts/mlruns/
 artifacts/runtime_api/
+artifacts/runtime_mcp/
 mlruns/
 personal_traffic.csv
