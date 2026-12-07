@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 
 from main import app
 
-ARTIFACTS_DIR = Path(__file__).resolve().parent.parent / "artifacts"
+ARTIFACTS_DIR = Path(__file__).resolve().parents[2] / "legacy" / "artifacts"
 
 
 @pytest.fixture()

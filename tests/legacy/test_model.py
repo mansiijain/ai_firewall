@@ -7,7 +7,7 @@ import torch
 
 from model import DCNNBiLSTM
 
-ARTIFACTS_DIR = Path(__file__).resolve().parent.parent / "artifacts"
+ARTIFACTS_DIR = Path(__file__).resolve().parents[2] / "legacy" / "artifacts"
 
 
 def test_forward_pass_shape():

@@ -1,0 +1,1 @@
+"""FogGuard models package."""

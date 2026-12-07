@@ -1,0 +1,21 @@
+{
+  "project": "FogGuard AI Firewall",
+  "current_phase": 1,
+  "phases": {
+    "0": {
+      "name": "Audit and scaffolding",
+      "status": "done",
+      "personas": {
+        "architect": "done",
+        "builder": "done",
+        "tester": "done",
+        "critic": "done",
+        "integrator": "done"
+      },
+      "evidence": {
+        "make_doctor": "healthy=True, 0 failures",
+        "make_check": "ruff + mypy + 25/25 pytest passed"
+      }
+    }
+  }
+}

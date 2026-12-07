@@ -1,31 +1,54 @@
 # Python
 __pycache__/
 *.py[cod]
+*$py.class
 .pytest_cache/
-.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
 
-# Virtual environment
+# Virtual environments
 venv/
 .venv/
 env/
 
-# OS / editor
+# OS / Editor
 .DS_Store
+Thumbs.db
 .idea/
 .vscode/
 
-# Datasets (large, download separately)
+# Node / Dashboard
+dashboard/node_modules/
+dashboard/dist/
+
+# Datasets & large models (never commit >50MB or raw data)
 data/
-
-# Large generated artifacts & runtime telemetry DBs
-artifacts/dataset.pt
-artifacts/*.db
-artifacts/*.jsonl
-
-# Personal captured traffic
-personal_traffic.csv
 *.pcap
 *.pcapng
+*.onnx
+*.safetensors
+*.pt
+*.pth
+!legacy/artifacts/sf_ids_model.pth
 
-# Secrets
+# Runtime databases, logs, secrets
+*.db
+*.sqlite
+*.jsonl
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Artifacts (keep small summary JSON/MD & .gitkeep; ignore heavy scratch/runs)
+artifacts/runs/
+artifacts/mlruns/
+mlruns/
+personal_traffic.csv

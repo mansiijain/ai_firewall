@@ -1,0 +1,28 @@
+name: FogGuard CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          python-version: "3.11"
+      - name: Bootstrap environment
+        run: uv sync --all-groups
+      - name: Doctor health check
+        run: uv run fogguard doctor
+      - name: Ruff lint and format
+        run: |
+          uv run ruff check src tests
+          uv run ruff format --check src tests
+      - name: Mypy type check
+        run: uv run mypy src
+      - name: Pytest suite
+        run: uv run pytest -v

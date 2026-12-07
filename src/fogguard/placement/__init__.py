@@ -1,0 +1,1 @@
+"""FogGuard placement package."""

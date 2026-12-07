@@ -6,7 +6,7 @@ import pytest
 
 from firewall import FirewallConfig, FirewallEngine
 
-ARTIFACTS_DIR = Path(__file__).resolve().parent.parent / "artifacts"
+ARTIFACTS_DIR = Path(__file__).resolve().parents[2] / "legacy" / "artifacts"
 
 
 def _load_demo_rows():

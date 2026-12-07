@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+title: "FogGuard AI Firewall: Secure Serverless-Orchestrated Deep Learning Intrusion Detection and Prevention for Cloud-IoT Environments"
+message: "If you use FogGuard AI Firewall in research or production, please cite this project and the foundational papers below."
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/mansiijain/ai_firewall"
+version: "0.1.0"
+authors:
+  - name: "FogGuard Contributors"
+references:
+  - type: article
+    title: "Secure FaaS orchestration in the fog: how far are we?"
+    authors:
+      - family-names: Bocci
+        given-names: Alessandro
+      - family-names: Forti
+        given-names: Stefano
+      - family-names: Ferrari
+        given-names: Gian-Luigi
+      - family-names: Brogi
+        given-names: Antonio
+    journal: "Computing"
+    year: 2021
+    volume: 103
+    start: 1025
+    end: 1056
+    doi: "10.1007/s00607-021-00924-y"
+    license: CC-BY-4.0
+  - type: article
+    title: "DCNNBiLSTM: An Efficient Hybrid Deep Learning-Based Intrusion Detection System"
+    authors:
+      - family-names: Hnamte
+        given-names: Vanlalruata
+      - family-names: Hussain
+        given-names: Jamal
+    journal: "Telematics and Informatics Reports"
+    year: 2023
+    volume: 10
+    pages: "100053"
+    doi: "10.1016/j.teler.2023.100053"
+    license: CC-BY-4.0
