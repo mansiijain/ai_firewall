@@ -17,6 +17,7 @@ from rich.console import Console
 from rich.table import Table
 
 from fogguard import __version__
+from fogguard.cli.audit_cmd import audit_app
 from fogguard.cli.data_cmd import data_app
 from fogguard.cli.eval_cmd import eval_app
 from fogguard.cli.export_cmd import export_app
@@ -223,7 +224,7 @@ policy_app = _register_group("policy", "Inspect, test, and apply firewall policy
 enforcement_app = _register_group(
     "enforcement", "Manage guarded enforcement agent status and kill switch."
 )
-audit_app = _register_group("audit", "Inspect and verify hash-chained audit logs.")
+app.add_typer(audit_app, name="audit")
 app.add_typer(model_app, name="model")
 deploy_app = _register_group("deploy", "Manage local Compose and k3s/OpenFaaS deployments.")
 redteam_app = _register_group("redteam", "Run isolated-lab adversarial and chaos suites.")

@@ -63,3 +63,16 @@
   - `make check`: `ruff` + `mypy` across 64 files + 109/109 `pytest` cases passed (including 200-node mesh scale check and MAPE cloud-disconnect/SLA-breach test).
   - `artifacts/sim/placement_comparison.md`: across 30 nodes / 300 flows with node failures and cloud disconnect, `static` hit `p95=172.70 ms`, performance-only strategies suffered `0.000–0.500` security compliance (`auction_based` `0.0`, `least_impedance` `0.317`, `multi_criteria` `0.360`), while `security_aware` achieved `p95=125.83 ms` (`<= 150 ms` SLA) with `1.000` (`100%`) trust & privacy compliance.
 - **Next**: Phase 7 — Runtime defense-in-depth security controls (Valve runtime IFC sidecar + post-invocation cleanups, Trapeze faceted store, `wasmtime` WASM sandbox, attestation & Clemmys chain envelopes, S-FaaS signed execution receipts & reconciliation, hash-chained append-only tamper-evident audit log + `fogguard audit verify`, mTLS/SPIFFE & SOPS configs, multi-tenancy/RBAC, STRIDE threat model `docs/threat-model.md`, and `Security Reviewer` sign-off).
+
+## Phase 7 — Defense-in-Depth Runtime Security & Audit Trail
+- **Status**: Complete (`Security Reviewer` Approved)
+- **Actions**:
+  - Built fail-closed `ValveSidecar` (`src/fogguard/security/valve_ifc.py`: learning/enforcing modes, deny-by-default topics/egress/FS writes, symlink-safe post-invoke scratch wipe) and explicit-caller `FacetedStore` (`src/fogguard/security/trapeze.py`).
+  - Built isolated `wasmtime` WebAssembly sandbox (`src/fogguard/security/wasm_sandbox.py`: zero host imports, fuel metering, memory/table caps, clean `Trap` handling).
+  - Built honest 4-tier `AttestationProvider` abstraction (`src/fogguard/security/attestation.py`: `none`, `signed-digest`, `tpm`, `sgx-gramine` with cryptographically signed `hardware_simulated` + `allow_simulated=False` fail-closed default per ADR 0005).
+  - Built Clemmys chained hop envelopes with cross-tenant continuity & bounded FIFO replay protection (`src/fogguard/security/clemmys.py`) and S-FaaS Ed25519 signed execution receipts (`src/fogguard/security/receipts.py`).
+  - Built thread-safe `TamperEvidentAuditLog` requiring signed checkpoints by default (`src/fogguard/security/audit_log.py` + `fogguard audit verify|tail`), constant-time SHA-256 RBAC & local SPIFFE X.509 mTLS bundle generator (`src/fogguard/security/rbac.py`), `.sops.yaml`, and 1:1 STRIDE `docs/threat-model.md`.
+- **Evidence**:
+  - `make check`: `ruff` + `mypy` across 73 files + 117/117 `pytest` cases passed.
+  - `Security Reviewer` subagent sign-off: `APPROVED`.
+- **Next**: Phase 8 — Declarative YAML policy engine (`observe-only`, `balanced`, `strict`, OPA/Rego bridge), guarded enforcement agent (`nftables`/`iptables`/virtual, safe `observe` default, CIDR allowlists, blast-radius caps, TTL expiry, approval queue, kill switch & startup rollback), and `Security Reviewer` safety check.

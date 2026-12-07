@@ -1,0 +1,7 @@
+# SOPS encryption rules for FogGuard secrets (dev local age key or production KMS)
+# Usage: sops -e -i deploy/secrets.enc.yaml
+creation_rules:
+  - path_regex: deploy/.*\.enc\.(yaml|json|env)$
+    # Replace with operator KMS / Age public key before encrypting production secrets
+    encrypted_regex: (?i)^.*(token|secret|password|signing_key|private_key|credential).*$
+    age: age1fogguard0000000000000000000000000000000000000000000000000000

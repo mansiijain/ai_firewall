@@ -1,6 +1,6 @@
 {
   "project": "FogGuard AI Firewall",
-  "current_phase": 7,
+  "current_phase": 8,
   "phases": {
     "0": { "name": "Audit and scaffolding", "status": "done" },
     "1": { "name": "Data and feature contracts", "status": "done" },
@@ -49,6 +49,16 @@
         "make_check": "ruff + mypy + 109/109 pytest passed",
         "comparison_report": "artifacts/sim/placement_comparison.md",
         "comparison_json": "artifacts/sim/placement_comparison.json"
+      }
+    },
+    "7": {
+      "name": "Defense-in-depth runtime security and audit ledger",
+      "status": "done",
+      "reviewer_signoff": "APPROVED (security-reviewer)",
+      "evidence": {
+        "make_check": "ruff + mypy + 117/117 pytest passed",
+        "threat_model": "docs/threat-model.md",
+        "sops_config": ".sops.yaml"
       }
     }
   }
