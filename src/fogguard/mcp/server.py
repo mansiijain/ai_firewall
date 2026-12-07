@@ -289,12 +289,16 @@ class FogGuardMcpToolkit:
             )
 
         drv: EnforcementDriver
-        if driver == "nftables":
+        if driver == "virtual":
+            drv = NoopVirtualDriver()
+        elif driver == "nftables":
             drv = NftablesDriver(execute=execute)
         elif driver == "iptables":
             drv = IptablesDriver(execute=execute)
         else:
-            drv = NoopVirtualDriver()
+            raise ValueError(
+                f"Unknown driver {driver!r}. Allowed: 'virtual', 'nftables', 'iptables'."
+            )
 
         bundle = load_policy_bundle(self.repo_root / "policies/observe-only.yaml")
         enforcer = GuardedEnforcer(

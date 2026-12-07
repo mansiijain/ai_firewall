@@ -64,11 +64,12 @@ class TamperEvidentAuditLog:
         if not lines:
             return 0, GENESIS_HASH
         # Fail closed on restart if existing tail hash/sequence/signature is inconsistent
+        has_ckpt = self.checkpoint_path.exists()
         res = verify_audit_log(
             self.log_path,
             trusted_pub_key_path=self.public_key_path,
-            checkpoint_path=self.checkpoint_path,
-            require_checkpoint=self.checkpoint_path.exists(),
+            checkpoint_path=self.checkpoint_path if has_ckpt else None,
+            require_checkpoint=has_ckpt,
         )
         if not res.ok:
             raise ValueError(f"Refusing to append to unverified/tampered audit log: {res.reason}")

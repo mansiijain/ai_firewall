@@ -26,6 +26,7 @@ from fogguard.cli.export_cmd import export_app
 from fogguard.cli.model_cmd import model_app
 from fogguard.cli.policy_cmd import policy_app
 from fogguard.cli.redteam_cmd import redteam_app
+from fogguard.cli.report_cmd import report_app
 from fogguard.cli.sim_cmd import sim_app
 from fogguard.cli.train_cmd import train_app
 from fogguard.cli.workflow_cmd import workflow_app
@@ -230,7 +231,7 @@ app.add_typer(audit_app, name="audit")
 app.add_typer(model_app, name="model")
 app.add_typer(deploy_app, name="deploy")
 app.add_typer(redteam_app, name="redteam")
-report_app = _register_group("report", "Assemble research reports from stored artifacts.")
+app.add_typer(report_app, name="report")
 
 
 @app.command()

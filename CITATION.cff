@@ -4,7 +4,7 @@ message: "If you use FogGuard AI Firewall in research or production, please cite
 type: software
 license: Apache-2.0
 repository-code: "https://github.com/mansiijain/ai_firewall"
-version: "0.1.0"
+version: "1.0.0"
 authors:
   - name: "FogGuard Contributors"
 references:

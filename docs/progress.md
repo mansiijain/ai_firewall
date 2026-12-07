@@ -133,3 +133,13 @@
     - Chaos fault injection: DLQ captured injected bus failures (`1`), `0.98` cloud-disconnect compliance (`0.0` trust/privacy violations), crash-recovery orphan-rule flush, and deterministic audit tamper rejection.
     - Invariant-bounded adversarial & shift (`real-cicids2018`, `n=120`): clean `1.0`, bounded FGSM `eps=0.15` `1.0`, bounded PGD-5 `eps=0.25` `0.9917` (`0.9917` transfer to `model_int8.onnx`), distribution shift (`sigma=0.25`) `1.0` accuracy & stability.
 - **Next**: Phase 13 — Artifact-driven research report builder (`fogguard report build` -> `docs/report/research-report.md`), `docs/paper-traceability.md`, `docs/architecture.md`, operator runbooks under `docs/runbooks/`, final `README.md` & `CHANGELOG.md`, full multi-reviewer verification (`doc-writer`, `ml-reviewer`, `security-reviewer`, `infra-reviewer`), and `v1.0.0` tag.
+
+## Phase 13 — Final Reports, Paper Traceability, Runbooks & `v1.0.0` Release
+- **Status**: Complete
+- **Actions**:
+  - Built pure artifact-driven research report generator (`src/fogguard/cli/report_cmd.py`, `fogguard report build`) compiling 9 verified JSON artifacts into `docs/report/research-report.md` and `artifacts/report/report_manifest.json` (`tests/unit/test_report_builder.py`).
+  - Authored `docs/paper-traceability.md` (1:1 Paper A P1/P2/P3 & Paper B matrix), `docs/architecture.md` (Mermaid continuum, sequence, and defense-in-depth diagrams), 4 incident runbooks (`docs/runbooks/{incident-kill-switch,model-rollback,cloud-disconnect,audit-tamper}.md`), updated verbatim Apache-2.0 `LICENSE`, `CITATION.cff` `1.0.0`, `README.md`, and `CHANGELOG.md`.
+- **Evidence**:
+  - `make check`: `ruff` + `mypy` across 88 source files + `130/130` `pytest` cases passed (`83.01%` statement coverage across `6316/7609` statements in `src/fogguard`).
+  - `make doctor` (`healthy=True`, `0` required failures), `make workflow-lint` (`PASS`), `fogguard deploy validate` (`PASS` across all 6 groups), `fogguard redteam run` (`PASS`, `13.9 RPS`, `0.9917` bounded PGD accuracy), and `fogguard report build` (`9/9` JSON sources ingested).
+  - Multi-reviewer release gates (`Infra Reviewer`, `ML Reviewer`, `Security Reviewer`, `Doc Writer`): signed off cleanly.

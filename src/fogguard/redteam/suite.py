@@ -94,6 +94,7 @@ def run_load_benchmark(
             else:
                 body = resp.json()
                 wait_double_bill_total += float(body.get("trilemma_wait_billed_ms", 0.0))
+        api_app.state.container.refresh_audit_checkpoint()
 
     total_sec = max(1e-6, time.perf_counter() - t_start)
     return {
@@ -165,11 +166,11 @@ def run_chaos_fault_injection(
                     "203.0.113.99/32": {
                         "target_cidr": "203.0.113.99/32",
                         "action": "block",
-                        "expires_at": time.time() - 60.0,
+                        "expires_at_epoch": time.time() - 60.0,
                     }
                 },
                 "kill_switch_active": False,
-                "used_nonces": [],
+                "seen_command_ids": [],
             }
         ),
         encoding="utf-8",
@@ -181,6 +182,7 @@ def run_chaos_fault_injection(
         enforce_enabled=False,
         state_path=enf_state,
     )
+    flushed_orphans = recovered.recover_or_rollback(actor="chaos-startup-recovery")
     recovered_snap = recovered.status_snapshot()
     ks_cmds = recovered.kill_switch(actor="chaos-test", reason="Isolated crash-recovery probe")
 
@@ -224,7 +226,10 @@ def run_chaos_fault_injection(
         "cloud_disconnect_trust_violation_rate": round(sim.trust_violation_rate, 4),
         "cloud_disconnect_privacy_violation_rate": round(sim.privacy_violation_rate, 4),
         "cloud_disconnect_p95_ms": round(sim.p95_latency_ms, 3),
-        "enforcer_startup_reaped_orphans": recovered_snap["active_rules_count"] == 0,
+        "enforcer_flushed_orphan_count": flushed_orphans,
+        "enforcer_startup_reaped_orphans": (
+            flushed_orphans == 1 and recovered_snap["active_rules_count"] == 0
+        ),
         "kill_switch_flushed_commands": len(ks_cmds) >= 1,
         "audit_valid_before_tamper": before_tamper.ok,
         "audit_tamper_detected": not after_tamper.ok,
@@ -248,7 +253,12 @@ def _load_sample_matrix(
     class_to_idx = {c: i for i, c in enumerate(classes)}
 
     real_pq = Path("data/processed/cicflow-v1/cicids2018-ddos.parquet")
+    meta_pq = real_pq.with_suffix(".meta.json")
     if real_pq.exists():
+        meta_synth = False
+        if meta_pq.exists():
+            meta_obj = json.loads(meta_pq.read_text(encoding="utf-8"))
+            meta_synth = bool(meta_obj.get("is_synthetic", False))
         df = pd.read_parquet(real_pq)
         parts: list[pd.DataFrame] = []
         per_cls = max(10, sample_limit // max(1, len(classes)))
@@ -257,7 +267,7 @@ def _load_sample_matrix(
             if len(sub) > 0:
                 parts.append(sub.sample(n=min(len(sub), per_cls), random_state=seed))
         sample_df = pd.concat(parts, ignore_index=True).head(sample_limit)
-        data_origin = "real-cicids2018"
+        data_origin = "synthetic / pending real data" if meta_synth else "real-cicids2018"
     else:
         syn_csv = work_dir / "adversarial_fallback_cicids2018.csv"
         generate_synthetic_cicids2018(syn_csv, n_rows=max(sample_limit * 2, 300), seed=seed)

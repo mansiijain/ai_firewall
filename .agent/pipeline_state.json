@@ -1,6 +1,8 @@
 {
   "project": "FogGuard AI Firewall",
   "current_phase": 13,
+  "version": "1.0.0",
+  "status": "complete",
   "phases": {
     "0": { "name": "Audit and scaffolding", "status": "done" },
     "1": { "name": "Data and feature contracts", "status": "done" },
@@ -107,10 +109,21 @@
       "name": "Isolated-lab hardening, chaos, adversarial, and coverage",
       "status": "done",
       "evidence": {
-        "make_check": "ruff + mypy + 129/129 pytest passed",
-        "coverage_percent": 83,
+        "make_check": "ruff + mypy + 130/130 pytest passed",
+        "coverage_percent": 83.01,
         "redteam_report": "artifacts/redteam/redteam_report.json",
         "coverage_report": "artifacts/eval/coverage.json"
+      }
+    },
+    "13": {
+      "name": "Research report, traceability, runbooks, and v1.0.0 release",
+      "status": "done",
+      "evidence": {
+        "make_check": "ruff + mypy + 130/130 pytest passed",
+        "research_report": "docs/report/research-report.md",
+        "report_manifest": "artifacts/report/report_manifest.json",
+        "paper_traceability": "docs/paper-traceability.md",
+        "architecture": "docs/architecture.md"
       }
     }
   }

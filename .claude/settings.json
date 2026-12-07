@@ -11,10 +11,15 @@
       "Read(**/*.pem)",
       "Read(**/*.key)",
       "Read(**/.env)",
+      "Read(**/.env.*)",
       "Bash(rm -rf *)",
       "Bash(git push --force*)",
       "Bash(nft add *)",
-      "Bash(iptables -A *)"
+      "Bash(nft flush *)",
+      "Bash(nft delete *)",
+      "Bash(iptables -A *)",
+      "Bash(iptables -F *)",
+      "Bash(iptables -D *)"
     ]
   },
   "hooks": {

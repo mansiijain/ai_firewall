@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-07T23:34:19.652399+00:00",
+  "output_path": "D:/projects/ai_firewall/.pytest_tmp/test_report_build_handles_miss0/real_report.md",
+  "sources_ingested": {
+    "artifacts/eval/cicids2018/comparison_report.json": "4fafde56645cfe45",
+    "artifacts/eval/edgeiiot/comparison_report.json": "a74b838ad396c4e0",
+    "artifacts/export/edge_benchmark.json": "54aaa01b37643e18",
+    "artifacts/registry/registry.json": "60373ec3c0943709",
+    "artifacts/sim/placement_comparison.json": "ea521fe9124640a3",
+    "artifacts/redteam/redteam_report.json": "f020b486427ade88",
+    "artifacts/eval/coverage.json": "1c7c3adc606bb9a7",
+    "artifacts/deploy/validation_report.json": "46295eecbbdaced5",
+    "artifacts/workflows/detect-and-respond.plan.json": "3a440dcdf419564f"
+  },
+  "missing_sources": []
+}

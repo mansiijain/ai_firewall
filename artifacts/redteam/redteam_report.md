@@ -1,13 +1,13 @@
 # FogGuard Isolated-Lab Red-Team & Hardening Report
 
-- Executed: `2026-12-07T23:17:13.467667+00:00` | Commit: `73c7371` | Config hash: `65a2a616a429184a` | Seed: `42`
+- Executed: `2026-12-07T23:28:54.178509+00:00` | Commit: `bfd0e27` | Config hash: `65a2a616a429184a` | Seed: `42`
 - Overall Status: **PASS**
 - Data Provenance: `real-cicids2018` (`n=120`)
 
 ## 1. Load & Trilemma Accounting Benchmark
 - Requests: `80` | Errors: `0`
-- Throughput: `14.57 RPS`
-- Latency: `p50=65.635 ms`, `p95=73.015 ms`, `p99=164.057 ms`
+- Throughput: `13.9 RPS`
+- Latency: `p50=65.517 ms`, `p95=89.811 ms`, `p99=167.453 ms`
 - Coordinator Wait Double-Billed: `0.0 ms`
 
 ## 2. Chaos Fault Injection

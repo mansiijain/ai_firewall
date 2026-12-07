@@ -24,6 +24,7 @@ def test_redteam_load_chaos_and_adversarial_suite(tmp_path: Path) -> None:
 
     chaos_res = run_chaos_fault_injection(work_dir=tmp_path / "chaos", seed=42)
     assert chaos_res["dlq_captured_faults"] >= 1
+    assert chaos_res["enforcer_flushed_orphan_count"] == 1
     assert chaos_res["enforcer_startup_reaped_orphans"] is True
     assert chaos_res["kill_switch_flushed_commands"] is True
     assert chaos_res["audit_valid_before_tamper"] is True
