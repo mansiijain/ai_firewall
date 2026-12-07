@@ -29,6 +29,7 @@ class InvocationContext:
     integrity_level: str = "UNTRUSTED"
     osmotic_variant: OsmoticVariant = "full"
     dry_run: bool = True
+    tenant_id: str = "default"
     declassify_spec: dict[str, Any] | None = None
     unwrap_default: Any = None
     recursion_depth: int = 0
@@ -268,21 +269,52 @@ async def fn_decide(payload: dict[str, Any], ctx: InvocationContext) -> dict[str
 
 
 async def fn_enforce(payload: dict[str, Any], ctx: InvocationContext) -> dict[str, Any]:
-    """Guarded dry-run/observe enforcer placeholder (full driver added in Phase 8)."""
+    """Fail-closed enforcement handler: dry_run always observes; never enforces without enforcer."""
+    if ctx.dry_run:
+        return {
+            "flow_id": payload.get("flow_id", ctx.correlation_id[:12]),
+            "enforced": False,
+            "mode": "observe",
+            "status": "observe",
+            "action": "observe",
+            "recommended": payload.get("recommended_action", "allow"),
+        }
+    enforcer = ctx.model_cache.get("enforcer")
+    if enforcer is None:
+        return {
+            "flow_id": payload.get("flow_id", ctx.correlation_id[:12]),
+            "enforced": False,
+            "mode": "observe",
+            "status": "denied_no_enforcer",
+            "action": "observe",
+            "recommended": payload.get("recommended_action", "allow"),
+        }
+    if not (payload.get("target_ip") or payload.get("src_ip")):
+        return {
+            "flow_id": payload.get("flow_id", ctx.correlation_id[:12]),
+            "enforced": False,
+            "mode": "observe",
+            "status": "denied_missing_target",
+            "action": "observe",
+            "recommended": payload.get("recommended_action", "allow"),
+        }
+    res = enforcer.apply(payload)
     return {
         "flow_id": payload.get("flow_id", ctx.correlation_id[:12]),
-        "enforced": False if ctx.dry_run else True,
-        "mode": "observe" if ctx.dry_run else "enforce",
-        "action": payload.get("effective_action", "observe"),
+        "enforced": res.status == "enforced",
+        "mode": "enforce" if res.status == "enforced" else "observe",
+        "action": res.action,
+        "status": res.status,
         "recommended": payload.get("recommended_action", "allow"),
     }
 
 
 async def fn_audit(payload: dict[str, Any], ctx: InvocationContext) -> dict[str, Any]:
-    """Emit structured execution audit record without mutating raw sensitive fields."""
-    return {
+    """Emit structured audit record and optionally append to TamperEvidentAuditLog."""
+    record = {
         "flow_id": payload.get("flow_id", ctx.correlation_id[:12]),
         "correlation_id": ctx.correlation_id,
+        "tenant_id": ctx.tenant_id,
         "security_label": ctx.security_label,
         "recorded_at": datetime.now(UTC).isoformat(),
         "summary": {
@@ -292,6 +324,16 @@ async def fn_audit(payload: dict[str, Any], ctx: InvocationContext) -> dict[str,
             "dry_run": ctx.dry_run,
         },
     }
+    audit_log = ctx.model_cache.get("audit_log")
+    if audit_log is not None:
+        audit_log.append(
+            tenant=ctx.tenant_id,
+            event_type="workflow.audit",
+            actor="fn_audit",
+            payload_summary=record["summary"],
+            receipt_id=ctx.correlation_id,
+        )
+    return record
 
 
 async def fn_passthrough(payload: dict[str, Any], _ctx: InvocationContext) -> dict[str, Any]:

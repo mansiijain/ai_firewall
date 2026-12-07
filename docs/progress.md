@@ -76,3 +76,14 @@
   - `make check`: `ruff` + `mypy` across 73 files + 117/117 `pytest` cases passed.
   - `Security Reviewer` subagent sign-off: `APPROVED`.
 - **Next**: Phase 8 — Declarative YAML policy engine (`observe-only`, `balanced`, `strict`, OPA/Rego bridge), guarded enforcement agent (`nftables`/`iptables`/virtual, safe `observe` default, CIDR allowlists, blast-radius caps, TTL expiry, approval queue, kill switch & startup rollback), and `Security Reviewer` safety check.
+
+## Phase 8 — Policy Engine & Guarded Enforcement Agent
+- **Status**: Complete (`Security Reviewer` Approved)
+- **Actions**:
+  - Built declarative `fogguard-policy/v1` schema & strict YAML loader with monotonic threshold checks, `::ffff:0:0/96` IPv4-mapped IPv6 overlap normalization, and `net.cidr_intersects` OPA/Rego export (`src/fogguard/enforcement/policy.py`, `policies/{observe-only,balanced,strict}.yaml`).
+  - Built strictly scoped netfilter drivers (`NoopVirtualDriver`, `NftablesDriver` `inet fogguard_guard` with IPv4+IPv6 timeout sets, `IptablesDriver` `FOGGUARD_GUARD` with exact `-D` cleanup and trusted system path resolution in `src/fogguard/enforcement/drivers.py`).
+  - Built thread-safe `GuardedEnforcer` (`src/fogguard/enforcement/agent.py`) featuring safe `observe` default, Ed25519 signed enforcement commands with timestamp & persistent anti-replay protection, blast-radius rate/total caps, TTL reaping, persistent operator approval queue, persistent kill switch, startup crash-recovery rollback, fail-closed `fn_enforce` wiring, and `fogguard policy|enforcement` CLIs.
+- **Evidence**:
+  - `make check`: `ruff` + `mypy` across 78 files + 121/121 `pytest` cases passed.
+  - `Security Reviewer` subagent sign-off: `APPROVED`.
+- **Next**: Phase 9 — FastAPI REST + WebSocket API (`fogguard.api`, RBAC, OpenAPI, `/metrics`, `/healthz`, `/ready`), React+TS+Vite live dashboard (`dashboard/`), and Prometheus/Grafana/OpenTelemetry observability configs.

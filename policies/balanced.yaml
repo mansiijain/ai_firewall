@@ -1,0 +1,27 @@
+apiVersion: fogguard-policy/v1
+kind: PolicyBundle
+metadata:
+  name: balanced-guard
+  version: 1.0.0
+  description: Balanced mode allowing TTL rate limits while gating full blocks behind approval queue.
+  owner: secops
+profile: balanced
+default_mode: enforce
+allowlist:
+  - 127.0.0.1/32
+  - ::1/128
+  - 10.0.0.0/24
+  - 172.16.0.1/32
+thresholds:
+  alert_attack_prob: 0.50
+  rate_limit_attack_prob: 0.70
+  block_attack_prob: 0.88
+  min_confidence: 0.65
+  require_signed_model: true
+guardrails:
+  max_actions_per_minute: 25
+  max_total_active_blocks: 150
+  default_ttl_seconds: 300
+  require_approval_for_cidr: true
+  require_approval_for_block: true
+  kill_switch_enabled: false

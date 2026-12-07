@@ -1,0 +1,26 @@
+apiVersion: fogguard-policy/v1
+kind: PolicyBundle
+metadata:
+  name: strict-guard
+  version: 1.0.0
+  description: Automated TTL-bounded single-IP enforcement under tight blast-radius & allowlist caps.
+  owner: secops
+profile: strict
+default_mode: enforce
+allowlist:
+  - 127.0.0.1/32
+  - ::1/128
+  - 10.0.0.1/32
+thresholds:
+  alert_attack_prob: 0.45
+  rate_limit_attack_prob: 0.65
+  block_attack_prob: 0.85
+  min_confidence: 0.70
+  require_signed_model: true
+guardrails:
+  max_actions_per_minute: 30
+  max_total_active_blocks: 100
+  default_ttl_seconds: 180
+  require_approval_for_cidr: true
+  require_approval_for_block: false
+  kill_switch_enabled: false

@@ -1,0 +1,27 @@
+apiVersion: fogguard-policy/v1
+kind: PolicyBundle
+metadata:
+  name: observe-only-default
+  version: 1.0.0
+  description: Safe default policy logging alerts & risk scores with zero active packet drops.
+  owner: secops
+profile: observe-only
+default_mode: observe
+allowlist:
+  - 127.0.0.1/32
+  - ::1/128
+  - 10.0.0.1/32
+  - 192.168.0.1/32
+thresholds:
+  alert_attack_prob: 0.50
+  rate_limit_attack_prob: 0.70
+  block_attack_prob: 0.88
+  min_confidence: 0.60
+  require_signed_model: true
+guardrails:
+  max_actions_per_minute: 20
+  max_total_active_blocks: 200
+  default_ttl_seconds: 300
+  require_approval_for_cidr: true
+  require_approval_for_block: true
+  kill_switch_enabled: false

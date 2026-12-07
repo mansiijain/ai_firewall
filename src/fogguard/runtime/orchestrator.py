@@ -156,14 +156,23 @@ class WorkflowOrchestrator:
         osmotic_mode: OsmoticMode = "auto",
         osmotic_queue_threshold: int = 4,
         dry_run: bool = True,
+        valve_sidecar: Any | None = None,
+        enforcer: Any | None = None,
+        audit_log: Any | None = None,
     ) -> None:
         self.runtime: RuntimeBackend = runtime if runtime is not None else LocalRuntime()
         self.bus: MessageBus = bus if bus is not None else InMemoryBus()
         self.osmotic_mode: OsmoticMode = osmotic_mode
         self.osmotic_queue_threshold = osmotic_queue_threshold
         self.dry_run = dry_run
+        self.valve_sidecar = valve_sidecar
         self._inflight = 0
         self._idempotency_results: dict[str, ExecutionResult] = {}
+        if hasattr(self.runtime, "model_cache"):
+            if enforcer is not None:
+                self.runtime.model_cache["enforcer"] = enforcer
+            if audit_log is not None:
+                self.runtime.model_cache["audit_log"] = audit_log
 
     def _select_osmotic_variant(self, event: dict[str, Any]) -> tuple[OsmoticVariant, bool]:
         if self.osmotic_mode == "lite":
@@ -205,6 +214,7 @@ class WorkflowOrchestrator:
         correlation_id: str,
         sec_label: str,
         variant: OsmoticVariant,
+        tenant_id: str = "default",
         recursion_depth: int = 0,
     ) -> tuple[dict[str, Any], float, int]:
         retries = int(stage.get("retries", 0))
@@ -219,6 +229,7 @@ class WorkflowOrchestrator:
                 integrity_level=str(stage.get("integrity_out", "UNTRUSTED")),
                 osmotic_variant=variant,
                 dry_run=self.dry_run,
+                tenant_id=tenant_id,
                 declassify_spec=stage.get("declassify"),
                 unwrap_default=stage.get("unwrap_default"),
                 recursion_depth=recursion_depth,
@@ -226,6 +237,12 @@ class WorkflowOrchestrator:
             )
             t0 = time.perf_counter()
             try:
+                if self.valve_sidecar is not None:
+                    self.valve_sidecar.pre_invoke(
+                        stage_id=str(stage["id"]),
+                        function_name=str(stage["function"]),
+                        incoming_label=sec_label,
+                    )
                 timeout_s = max(0.05, float(stage.get("timeout_ms", 1000)) / 1000.0)
                 out = await asyncio.wait_for(
                     self.runtime.invoke_stage(stage, payload, ctx), timeout=timeout_s
@@ -236,6 +253,9 @@ class WorkflowOrchestrator:
                 last_exc = exc
                 if attempt <= retries:
                     await asyncio.sleep(0.002 * (2 ** (attempt - 1)))
+            finally:
+                if self.valve_sidecar is not None:
+                    self.valve_sidecar.post_invoke_cleanup()
         assert last_exc is not None
         if isinstance(self.bus, InMemoryBus):
             self.bus.dlq.append(
@@ -304,6 +324,7 @@ class WorkflowOrchestrator:
             )
 
         variant, switched = self._select_osmotic_variant(event)
+        tenant_id = str(plan.get("tenant", "default"))
         accounting = TrilemmaAccounting()
         traces: list[StageTrace] = []
         stage_outputs: dict[str, dict[str, Any]] = {}
@@ -338,6 +359,7 @@ class WorkflowOrchestrator:
                         correlation_id=correlation_id,
                         sec_label=eff_sec,
                         variant=variant,
+                        tenant_id=tenant_id,
                         recursion_depth=depth,
                     )
                     accounting.leaf_compute_ms += dur_ms
@@ -373,6 +395,7 @@ class WorkflowOrchestrator:
                         correlation_id=correlation_id,
                         sec_label=eff_sec,
                         variant=variant,
+                        tenant_id=tenant_id,
                         recursion_depth=idx,
                     )
                     accounting.leaf_compute_ms += dur_ms
@@ -386,6 +409,7 @@ class WorkflowOrchestrator:
                     correlation_id=correlation_id,
                     sec_label=eff_sec,
                     variant=variant,
+                    tenant_id=tenant_id,
                 )
                 accounting.leaf_compute_ms += dur_ms
                 accounting.invocations += 1

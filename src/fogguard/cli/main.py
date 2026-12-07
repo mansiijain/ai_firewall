@@ -19,9 +19,11 @@ from rich.table import Table
 from fogguard import __version__
 from fogguard.cli.audit_cmd import audit_app
 from fogguard.cli.data_cmd import data_app
+from fogguard.cli.enforce_cmd import enforcement_app
 from fogguard.cli.eval_cmd import eval_app
 from fogguard.cli.export_cmd import export_app
 from fogguard.cli.model_cmd import model_app
+from fogguard.cli.policy_cmd import policy_app
 from fogguard.cli.sim_cmd import sim_app
 from fogguard.cli.train_cmd import train_app
 from fogguard.cli.workflow_cmd import workflow_app
@@ -220,10 +222,8 @@ app.add_typer(eval_app, name="eval")
 app.add_typer(export_app, name="export")
 app.add_typer(workflow_app, name="workflow")
 app.add_typer(sim_app, name="sim")
-policy_app = _register_group("policy", "Inspect, test, and apply firewall policy bundles.")
-enforcement_app = _register_group(
-    "enforcement", "Manage guarded enforcement agent status and kill switch."
-)
+app.add_typer(policy_app, name="policy")
+app.add_typer(enforcement_app, name="enforcement")
 app.add_typer(audit_app, name="audit")
 app.add_typer(model_app, name="model")
 deploy_app = _register_group("deploy", "Manage local Compose and k3s/OpenFaaS deployments.")
