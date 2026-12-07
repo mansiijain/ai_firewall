@@ -52,3 +52,14 @@
 - **Evidence**:
   - `make check`: `ruff` + `mypy` across 59 files + 105/105 `pytest` cases passed (including Hypothesis property tests verifying Serverless Trilemma & substitution principle across arbitrary chains and bounded tail-call recursion depths).
 - **Next**: Phase 6 — Cloud-IoT continuum discrete-event placement simulator, all 8 placement strategies (Paper A P2 + Security-Aware two-stage), failure & 24h cloud-disconnect fallback, MAPE self-adaptation loop, and `fogguard sim run|compare`.
+
+## Phase 6 — Fog Placement Simulator & MAPE Self-Adaptation
+- **Status**: Complete
+- **Actions**:
+  - Built continuum graph topology model (`FogNode`, `NetworkLink`, Dijkstra `shortest_path`, failure/partition injectors, `build_synthetic_topology(n_nodes=6..500)` in `src/fogguard/placement/topology.py`).
+  - Implemented all 8 Paper A P2 placement strategies (`Static`, `LeastImpedance`, `RandomProportional`, `RoundRobin`, `MultiCriteria`/Skippy, `LatencyGreedyUCB`/Pinto with forced edge fallback, `AuctionBased`/Bermbach, and two-stage `SecurityAware` with per-candidate rejection explanations in `src/fogguard/placement/strategies.py`).
+  - Built discrete-event placement simulator (`src/fogguard/placement/simulator.py`), autonomous `MapeController` loop (`src/fogguard/placement/mape.py`), and `fogguard sim run|compare` CLI commands (`src/fogguard/cli/sim_cmd.py`).
+- **Evidence**:
+  - `make check`: `ruff` + `mypy` across 64 files + 109/109 `pytest` cases passed (including 200-node mesh scale check and MAPE cloud-disconnect/SLA-breach test).
+  - `artifacts/sim/placement_comparison.md`: across 30 nodes / 300 flows with node failures and cloud disconnect, `static` hit `p95=172.70 ms`, performance-only strategies suffered `0.000–0.500` security compliance (`auction_based` `0.0`, `least_impedance` `0.317`, `multi_criteria` `0.360`), while `security_aware` achieved `p95=125.83 ms` (`<= 150 ms` SLA) with `1.000` (`100%`) trust & privacy compliance.
+- **Next**: Phase 7 — Runtime defense-in-depth security controls (Valve runtime IFC sidecar + post-invocation cleanups, Trapeze faceted store, `wasmtime` WASM sandbox, attestation & Clemmys chain envelopes, S-FaaS signed execution receipts & reconciliation, hash-chained append-only tamper-evident audit log + `fogguard audit verify`, mTLS/SPIFFE & SOPS configs, multi-tenancy/RBAC, STRIDE threat model `docs/threat-model.md`, and `Security Reviewer` sign-off).

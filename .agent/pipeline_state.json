@@ -1,6 +1,6 @@
 {
   "project": "FogGuard AI Firewall",
-  "current_phase": 6,
+  "current_phase": 7,
   "phases": {
     "0": { "name": "Audit and scaffolding", "status": "done" },
     "1": { "name": "Data and feature contracts", "status": "done" },
@@ -40,6 +40,15 @@
       "evidence": {
         "make_check": "ruff + mypy + 105/105 pytest passed",
         "compiled_plan": "artifacts/workflows/detect-and-respond.plan.json"
+      }
+    },
+    "6": {
+      "name": "Placement simulator and MAPE self-adaptation",
+      "status": "done",
+      "evidence": {
+        "make_check": "ruff + mypy + 109/109 pytest passed",
+        "comparison_report": "artifacts/sim/placement_comparison.md",
+        "comparison_json": "artifacts/sim/placement_comparison.json"
       }
     }
   }

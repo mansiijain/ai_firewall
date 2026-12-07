@@ -21,6 +21,7 @@ from fogguard.cli.data_cmd import data_app
 from fogguard.cli.eval_cmd import eval_app
 from fogguard.cli.export_cmd import export_app
 from fogguard.cli.model_cmd import model_app
+from fogguard.cli.sim_cmd import sim_app
 from fogguard.cli.train_cmd import train_app
 from fogguard.cli.workflow_cmd import workflow_app
 
@@ -217,7 +218,7 @@ app.add_typer(train_app, name="train")
 app.add_typer(eval_app, name="eval")
 app.add_typer(export_app, name="export")
 app.add_typer(workflow_app, name="workflow")
-sim_app = _register_group("sim", "Run Fog placement discrete-event simulations.")
+app.add_typer(sim_app, name="sim")
 policy_app = _register_group("policy", "Inspect, test, and apply firewall policy bundles.")
 enforcement_app = _register_group(
     "enforcement", "Manage guarded enforcement agent status and kill switch."
