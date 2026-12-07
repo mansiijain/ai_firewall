@@ -27,6 +27,7 @@ Thumbs.db
 # Node / Dashboard
 dashboard/node_modules/
 dashboard/dist/
+.npm_cache/
 
 # Datasets & large models (never commit >50MB or raw data)
 data/

@@ -1,6 +1,6 @@
 {
   "project": "FogGuard AI Firewall",
-  "current_phase": 9,
+  "current_phase": 10,
   "phases": {
     "0": { "name": "Audit and scaffolding", "status": "done" },
     "1": { "name": "Data and feature contracts", "status": "done" },
@@ -72,6 +72,15 @@
           "policies/balanced.yaml",
           "policies/strict.yaml"
         ]
+      }
+    },
+    "9": {
+      "name": "FastAPI backend, React dashboard, and observability",
+      "status": "done",
+      "evidence": {
+        "make_check": "ruff + mypy + 122/122 pytest passed",
+        "dashboard_build": "tsc && vite build succeeded (29 modules)",
+        "observability": "deploy/observability/"
       }
     }
   }

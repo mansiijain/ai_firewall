@@ -1,0 +1,38 @@
+groups:
+  - name: fogguard_alerts
+    rules:
+      - alert: FogGuardHighAttackRate
+        expr: rate(fogguard_flows_scored_total{predicted_class!="Benign"}[2m]) > 5
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Sustained attack flow rate detected by FogGuard IDS"
+          description: "Attack flow detections exceeded 5 flows/sec over the last 2 minutes."
+
+      - alert: FogGuardLatencyBudgetBreach
+        expr: histogram_quantile(0.95, sum(rate(fogguard_inference_latency_ms_bucket[5m])) by (le)) > 50
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "FogGuard p95 inference latency above 50ms edge target"
+          description: "MAPE controller should trigger osmotic switch to dcnn_bilstm_lite."
+
+      - alert: FogGuardModelDriftPSI
+        expr: fogguard_drift_psi > 0.25
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Feature distribution drift PSI exceeded 0.25"
+          description: "Retraining or calibration review recommended on recent traffic slice."
+
+      - alert: FogGuardKillSwitchEngaged
+        expr: fogguard_kill_switch_active == 1
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "FogGuard emergency kill switch is engaged"
+          description: "All active packet-filter blocks have been flushed; running in observe mode."

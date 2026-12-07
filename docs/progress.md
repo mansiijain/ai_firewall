@@ -87,3 +87,14 @@
   - `make check`: `ruff` + `mypy` across 78 files + 121/121 `pytest` cases passed.
   - `Security Reviewer` subagent sign-off: `APPROVED`.
 - **Next**: Phase 9 — FastAPI REST + WebSocket API (`fogguard.api`, RBAC, OpenAPI, `/metrics`, `/healthz`, `/ready`), React+TS+Vite live dashboard (`dashboard/`), and Prometheus/Grafana/OpenTelemetry observability configs.
+
+## Phase 9 — API, React Dashboard & Observability
+- **Status**: Complete
+- **Actions**:
+  - Built FastAPI REST + WebSocket service (`src/fogguard/api/{app,metrics,telemetry}.py`) with Prometheus `/metrics` (`fogguard_flows_scored_total`, `fogguard_inference_latency_ms`, `fogguard_active_blocks`, `fogguard_kill_switch_active`, `fogguard_drift_psi`, `fogguard_audit_entries_total`), `/healthz`, `/ready`, `X-Correlation-Id` middleware, RBAC bearer guards on policy/enforcement mutations (preserving safe-by-default `enforce_opt_in=False`), live flow replay, WebSocket `/ws/stream`, and SPA static serving (`fogguard serve`).
+  - Built interactive 6-view dark-mode React 19 + TypeScript SecOps console (`dashboard/` — Live Triage, Policy/Enforcement/Kill-Switch, Cloud-IoT Topology + 8-strategy simulation, Models/ONNX benchmarks, Security/Audit Ledger, Executive Summary Report) and compiled via `tsc && vite build`.
+  - Authored Prometheus scrape & alert rules (`deploy/observability/{prometheus.yml,alert_rules.yml}`), OpenTelemetry collector (`deploy/observability/otel-collector.yaml`), and Grafana dashboard JSON (`deploy/observability/grafana-dashboard.json`).
+- **Evidence**:
+  - `npm run build` (`tsc && vite build`): 29 modules bundled in 873ms (`dist/index.html`, CSS/JS verified).
+  - `make check`: `ruff` + `mypy` across 81 files + 122/122 `pytest` cases passing (including `TestClient` API, RBAC, replay, Prometheus exposition, built SPA serving, and WebSocket stream verification).
+- **Next**: Phase 10 — Multi-stage non-root Dockerfiles (`deploy/docker/`), full laptop Docker Compose stack (`deploy/compose/`), Helm chart (`deploy/helm/fogguard/`), k3s + OpenFaaS provisioning & failover scripts (`deploy/k3s/`), GitHub Actions CI/CD + nightly workflow, `fogguard deploy local|k3s|down`, and `Infra Reviewer` sign-off.

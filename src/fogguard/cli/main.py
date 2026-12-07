@@ -232,6 +232,25 @@ report_app = _register_group("report", "Assemble research reports from stored ar
 
 
 @app.command()
+def serve(
+    host: str = typer.Option("127.0.0.1", "--host"),
+    port: int = typer.Option(8000, "--port"),
+) -> None:
+    """Start the FogGuard FastAPI + WebSocket + Dashboard web server."""
+    import uvicorn
+
+    from fogguard.api.app import create_app
+
+    api_app = create_app()
+    c = api_app.state.container
+    console.print(
+        f"[cyan]FogGuard API[/cyan] http://{host}:{port} | "
+        f"SecOps Token: [bold]{c.tokens['secops']}[/bold]"
+    )
+    uvicorn.run(api_app, host=host, port=port, log_level="info")
+
+
+@app.command()
 def mcp() -> None:
     """Start the FogGuard MCP server (implemented in Phase 11)."""
     typer.echo("MCP server will be activated in Phase 11.", err=True)

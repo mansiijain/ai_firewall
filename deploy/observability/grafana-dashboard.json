@@ -1,0 +1,61 @@
+{
+  "title": "FogGuard AI Firewall — Cloud-IoT SecOps & FaaS Overview",
+  "uid": "fogguard-overview-v1",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Flows Scored / sec (By Class & Osmotic Variant)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum by (predicted_class, osmotic_variant) (rate(fogguard_flows_scored_total[1m]))",
+          "legendFormat": "{{predicted_class}} ({{osmotic_variant}})"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "End-to-End Inference p95 Latency (ms)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(fogguard_inference_latency_ms_bucket[2m])) by (le))",
+          "legendFormat": "p95 latency (ms)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Active Enforcement Blocks",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 8 },
+      "targets": [{ "expr": "fogguard_active_blocks" }]
+    },
+    {
+      "id": 4,
+      "title": "Kill Switch Engaged (1=Halted)",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 8 },
+      "targets": [{ "expr": "fogguard_kill_switch_active" }]
+    },
+    {
+      "id": 5,
+      "title": "Feature Drift PSI",
+      "type": "gauge",
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 8 },
+      "targets": [{ "expr": "fogguard_drift_psi" }]
+    },
+    {
+      "id": 6,
+      "title": "Verified Hash-Chained Audit Entries",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 6, "x": 18, "y": 8 },
+      "targets": [{ "expr": "fogguard_audit_entries_total" }]
+    }
+  ]
+}
