@@ -1,0 +1,39 @@
+name: FogGuard Nightly Hardening
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nightly-hardening-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          python-version: "3.11"
+      - name: Sync environment
+        run: uv sync --all-groups
+      - name: Generate runtime audit ledger via in-process smoke replay
+        run: uv run fogguard deploy local --in-process --smoke --count 10
+      - name: Verify hash-chained & Ed25519-signed audit ledger
+        run: |
+          uv run fogguard audit verify artifacts/runtime_api/audit.jsonl \
+            --pub-key artifacts/runtime_api/keys/fogguard_ed25519.pub.pem \
+            --checkpoint artifacts/runtime_api/audit.checkpoint.json
+      - name: Run security, trilemma, and policy-safety regression tests
+        run: |
+          uv run pytest -v \
+            tests/unit/test_security_controls.py \
+            tests/unit/test_policy_and_enforcement.py \
+            tests/unit/test_runtime_orchestrator.py \
+            tests/unit/test_deploy_and_manifests.py
+      - name: Upload nightly smoke and hardening report
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-hardening-report
+          path: artifacts/deploy/

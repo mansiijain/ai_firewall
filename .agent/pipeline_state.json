@@ -1,6 +1,6 @@
 {
   "project": "FogGuard AI Firewall",
-  "current_phase": 10,
+  "current_phase": 11,
   "phases": {
     "0": { "name": "Audit and scaffolding", "status": "done" },
     "1": { "name": "Data and feature contracts", "status": "done" },
@@ -81,6 +81,16 @@
         "make_check": "ruff + mypy + 122/122 pytest passed",
         "dashboard_build": "tsc && vite build succeeded (29 modules)",
         "observability": "deploy/observability/"
+      }
+    },
+    "10": {
+      "name": "Containers, Compose, Helm, k3s, Terraform, CI/CD",
+      "status": "done",
+      "reviewer_signoff": "APPROVED (infra-reviewer)",
+      "evidence": {
+        "make_check": "ruff + mypy + 125/125 pytest passed",
+        "deploy_validate": "artifacts/deploy/validation_report.json",
+        "in_process_smoke": "artifacts/deploy/local_demo_summary.json"
       }
     }
   }

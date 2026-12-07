@@ -98,3 +98,17 @@
   - `npm run build` (`tsc && vite build`): 29 modules bundled in 873ms (`dist/index.html`, CSS/JS verified).
   - `make check`: `ruff` + `mypy` across 81 files + 122/122 `pytest` cases passing (including `TestClient` API, RBAC, replay, Prometheus exposition, built SPA serving, and WebSocket stream verification).
 - **Next**: Phase 10 — Multi-stage non-root Dockerfiles (`deploy/docker/`), full laptop Docker Compose stack (`deploy/compose/`), Helm chart (`deploy/helm/fogguard/`), k3s + OpenFaaS provisioning & failover scripts (`deploy/k3s/`), GitHub Actions CI/CD + nightly workflow, `fogguard deploy local|k3s|down`, and `Infra Reviewer` sign-off.
+
+## Phase 10 — Packaging, Compose, Helm, k3s, Terraform & CI/CD
+- **Status**: Complete (`Infra Reviewer` Approved)
+- **Actions**:
+  - Built hardened multi-stage non-root Dockerfiles (`deploy/docker/{Dockerfile.api,Dockerfile.edge-worker,Dockerfile.enforcer}` UID 10001/10002 with `HEALTHCHECK`, wheel contract bundling via `pyproject.toml`, and `src/fogguard/data/contracts.py` contract-dir fallbacks), plus comprehensive `.dockerignore`.
+  - Built long-lived runtime entrypoints: OpenFaaS-compatible HTTP/ASGI FaaS worker (`src/fogguard/functions/handler.py` + `fogguard workflow worker`) and signal-safe TTL-pruning agent daemon (`fogguard enforcement serve`).
+  - Built dual-network hardened Compose stack (`deploy/compose/{docker-compose.yml,.env.example}`, `read_only: true`, `cap_drop: [ALL]`, `no-new-privileges:true`, named runtime volume, Grafana auto-provisioning under `deploy/observability/grafana-provisioning/`).
+  - Built Helm chart (`deploy/helm/fogguard/` with restricted defaults, opt-in `NET_ADMIN` + `hostNetwork` enforcer gating, split `NetworkPolicy`, liveness/readiness probes), k3s/OpenFaaS scripts (`deploy/k3s/`), Terraform deployment (`deploy/terraform/`), GitHub Actions CI/CD & nightly workflows (`.github/workflows/{ci,nightly}.yml` with Trivy scans, SPDX SBOMs, Cosign OIDC release signing), and `fogguard deploy validate|local|k3s|down`.
+- **Evidence**:
+  - `fogguard deploy validate`: all 6 manifest/CI validation groups PASS (`artifacts/deploy/validation_report.json`); Docker/Helm/Terraform host CLIs transparently recorded as skipped on Windows host lacking those binaries.
+  - `fogguard deploy local --in-process --smoke`: HTTP 200 across `/healthz`, `/ready`, `/metrics`, `/`, live replay, and verified audit ledger (`artifacts/deploy/local_demo_summary.json`).
+  - `make check`: `ruff` + `mypy` across 83 source files + 125/125 `pytest` cases passed.
+  - `Infra Reviewer` subagent sign-off: `APPROVED`.
+- **Next**: Phase 11 — Author 15 project skills in `.claude/skills/`, 4 subagents in `.claude/agents/`, `.claude/settings.json`, and real `fogguard mcp` stdio MCP server (`src/fogguard/mcp/server.py`) with 7 tools.

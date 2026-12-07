@@ -1,0 +1,258 @@
+{
+  "mode": "in_process_smoke",
+  "healthz": {
+    "status": "ok",
+    "version": "0.1.0",
+    "mode": "observe"
+  },
+  "ready": {
+    "ready": true,
+    "stages": 13
+  },
+  "replay_status_code": 200,
+  "replay": {
+    "replayed": 4,
+    "source": "real-cicids2018",
+    "items": [
+      {
+        "correlation_id": "c2103efe73664a72a8dbe7b3245ec0dc",
+        "flow_id": "replay-0000",
+        "target_cidr": "10.0.0.1/32",
+        "predicted_class": "DDOS attack-HOIC",
+        "attack_prob": 0.999095,
+        "confidence": 0.996487,
+        "model_id": "dcnn_bilstm (full)",
+        "osmotic_variant": "full",
+        "declassified_to": "INTERNAL",
+        "enforcement_status": "allowlist_protected",
+        "enforcement_action": "allow",
+        "latency_ms": 91.034,
+        "trilemma_wait_billed_ms": 0.0,
+        "ground_truth": "Benign"
+      },
+      {
+        "correlation_id": "da12e965eea64b0c9729e7938c1c999d",
+        "flow_id": "replay-0001",
+        "target_cidr": "10.0.0.1/32",
+        "predicted_class": "Benign",
+        "attack_prob": 0.596927,
+        "confidence": 0.403073,
+        "model_id": "dcnn_bilstm (full)",
+        "osmotic_variant": "full",
+        "declassified_to": "INTERNAL",
+        "enforcement_status": "allowlist_protected",
+        "enforcement_action": "allow",
+        "latency_ms": 76.988,
+        "trilemma_wait_billed_ms": 0.0,
+        "ground_truth": "Benign"
+      },
+      {
+        "correlation_id": "47fa490f01e645339c4deda9273456f6",
+        "flow_id": "replay-0002",
+        "target_cidr": "203.0.113.12/32",
+        "predicted_class": "DDOS attack-LOIC-UDP",
+        "attack_prob": 0.999645,
+        "confidence": 0.999317,
+        "model_id": "dcnn_bilstm (full)",
+        "osmotic_variant": "full",
+        "declassified_to": "INTERNAL",
+        "enforcement_status": "observe",
+        "enforcement_action": "observe",
+        "latency_ms": 81.117,
+        "trilemma_wait_billed_ms": 0.0,
+        "ground_truth": "DDOS attack-LOIC-UDP"
+      },
+      {
+        "correlation_id": "f709059002d44b3497bcd419838f1607",
+        "flow_id": "replay-0003",
+        "target_cidr": "203.0.113.13/32",
+        "predicted_class": "DDOS attack-LOIC-UDP",
+        "attack_prob": 0.999645,
+        "confidence": 0.999317,
+        "model_id": "dcnn_bilstm (full)",
+        "osmotic_variant": "full",
+        "declassified_to": "INTERNAL",
+        "enforcement_status": "observe",
+        "enforcement_action": "observe",
+        "latency_ms": 77.942,
+        "trilemma_wait_billed_ms": 0.0,
+        "ground_truth": "DDOS attack-LOIC-UDP"
+      }
+    ]
+  },
+  "alerts_count": 4,
+  "enforcement": {
+    "status": {
+      "profile": "observe-only",
+      "default_mode": "observe",
+      "enforce_enabled": false,
+      "kill_switch_active": false,
+      "driver": "virtual",
+      "active_rules_count": 0,
+      "pending_approvals_count": 0,
+      "active_targets": []
+    },
+    "pending_approvals": []
+  },
+  "security_posture": {
+    "audit_log": {
+      "ok": true,
+      "entries_checked": 12,
+      "checkpoint_verified": true,
+      "root_hash": "afdfe77f5a3da6aca564170f2998159413521519a782c18491f8d27e959f459e",
+      "reason": "Verified 12 hash-chained entries cleanly"
+    },
+    "controls": {
+      "zero_pickle_models": true,
+      "static_ifc_passed": true,
+      "wasmtime_sandbox_enabled": true,
+      "signed_artifacts_enforced": true,
+      "default_enforcement_mode": "observe",
+      "attestation_ci_simulated_honest": true
+    },
+    "recent_audit_tail": [
+      {
+        "seq": 4,
+        "ts": "2026-12-07T19:00:26.970951+00:00",
+        "tenant": "campus-edge",
+        "event_type": "workflow.audit",
+        "actor": "fn_audit",
+        "payload_summary": {
+          "predicted_class": null,
+          "attack_prob": null,
+          "action": "observe",
+          "dry_run": true
+        },
+        "receipt_id": "47fa490f01e645339c4deda9273456f6",
+        "prev_hash": "4385e7f32cc43a93dd297527185d4ce19f06bab0f9a9e3d5660677a245c3289a",
+        "signer_id": "fogguard-api",
+        "entry_hash": "efb6b8bd61ce2b619276564b37bd1967c9ba602a685d580c8fd80d262d08930f",
+        "signature_b64": "iH74jNjA+6ftqIcMZ0KMEGKL4pAxcrHYuaNlCbmtzbLdpZiGRIu456Xp3PNKwMt7IOhI0cGsAwiEZ+kzn8dgBw=="
+      },
+      {
+        "seq": 5,
+        "ts": "2026-12-07T19:00:26.971952+00:00",
+        "tenant": "campus-edge",
+        "event_type": "workflow.audit",
+        "actor": "fn_audit",
+        "payload_summary": {
+          "predicted_class": null,
+          "attack_prob": null,
+          "action": "observe",
+          "dry_run": true
+        },
+        "receipt_id": "47fa490f01e645339c4deda9273456f6",
+        "prev_hash": "efb6b8bd61ce2b619276564b37bd1967c9ba602a685d580c8fd80d262d08930f",
+        "signer_id": "fogguard-api",
+        "entry_hash": "8001c9b02db7684514e51ac796067c175bf6439231445848894c638ec1c8305b",
+        "signature_b64": "lnc3RFP0LwYfk8DPmH5ig5Di6u0quSCjXGpEQQ4f7ohwkCTnBrklIDRNiqSZs93tC0dcpmjEPfPq+TxOtzlLBA=="
+      },
+      {
+        "seq": 6,
+        "ts": "2026-12-07T19:00:26.972949+00:00",
+        "tenant": "campus-edge",
+        "event_type": "workflow.audit",
+        "actor": "fn_audit",
+        "payload_summary": {
+          "predicted_class": null,
+          "attack_prob": null,
+          "action": "observe",
+          "dry_run": true
+        },
+        "receipt_id": "47fa490f01e645339c4deda9273456f6",
+        "prev_hash": "8001c9b02db7684514e51ac796067c175bf6439231445848894c638ec1c8305b",
+        "signer_id": "fogguard-api",
+        "entry_hash": "0cdbf8ea6f47802b5f4b98affb822da71d86bef163d70f68c1b8c4ff3c653fb7",
+        "signature_b64": "tIbl57XzW6oz83tPFJc8Xa8rkm0kU76vpctoEHAiCKsX2OFyb7yB5Y0Zif9lkfFl8wv8nihqPgDQX41V4oEuAQ=="
+      },
+      {
+        "seq": 7,
+        "ts": "2026-12-07T19:00:26.973950+00:00",
+        "tenant": "campus-edge",
+        "event_type": "enforcement.observe",
+        "actor": "api-pipeline",
+        "payload_summary": {
+          "target_cidr": "203.0.113.12/32",
+          "recommended": "block"
+        },
+        "receipt_id": null,
+        "prev_hash": "0cdbf8ea6f47802b5f4b98affb822da71d86bef163d70f68c1b8c4ff3c653fb7",
+        "signer_id": "fogguard-api",
+        "entry_hash": "9d936a2cf72041009cded886bbddea65c586fe1ab8c966a73d2ab2237638ef12",
+        "signature_b64": "blGOG4cnMfYlqJcNIfOi1RVByIX8RxAjyiG52/zm6gTayfwd1L4W1CtjBq/a9IC3D/UCovkevzzHX2YeVms6AQ=="
+      },
+      {
+        "seq": 8,
+        "ts": "2026-12-07T19:00:27.049497+00:00",
+        "tenant": "campus-edge",
+        "event_type": "workflow.audit",
+        "actor": "fn_audit",
+        "payload_summary": {
+          "predicted_class": null,
+          "attack_prob": null,
+          "action": "observe",
+          "dry_run": true
+        },
+        "receipt_id": "f709059002d44b3497bcd419838f1607",
+        "prev_hash": "9d936a2cf72041009cded886bbddea65c586fe1ab8c966a73d2ab2237638ef12",
+        "signer_id": "fogguard-api",
+        "entry_hash": "c0146a130824f97791ec299b7afec8804d1d56757a24f7f11afc2b3db07052ff",
+        "signature_b64": "47d7/gIC0EymV2QrEXskuCWwt7jX2oCGK+72UAD/d2LjRT927TaA/91aHnxg/BcnFsv0CjzkBJRGs/oL5LJpCA=="
+      },
+      {
+        "seq": 9,
+        "ts": "2026-12-07T19:00:27.050495+00:00",
+        "tenant": "campus-edge",
+        "event_type": "workflow.audit",
+        "actor": "fn_audit",
+        "payload_summary": {
+          "predicted_class": null,
+          "attack_prob": null,
+          "action": "observe",
+          "dry_run": true
+        },
+        "receipt_id": "f709059002d44b3497bcd419838f1607",
+        "prev_hash": "c0146a130824f97791ec299b7afec8804d1d56757a24f7f11afc2b3db07052ff",
+        "signer_id": "fogguard-api",
+        "entry_hash": "62dcef654a42d14b55c37d5edb51ad7a84d792ce8e626773c0deac3c76189a96",
+        "signature_b64": "qcmqyhk5mOwGWVc3nn/e/2/uCFr09tHp8Se9y2CF5bs2hWA7dykp22epSLBDRtwIRgv6Hl8o/c8VWPLSiVlECg=="
+      },
+      {
+        "seq": 10,
+        "ts": "2026-12-07T19:00:27.050495+00:00",
+        "tenant": "campus-edge",
+        "event_type": "workflow.audit",
+        "actor": "fn_audit",
+        "payload_summary": {
+          "predicted_class": null,
+          "attack_prob": null,
+          "action": "observe",
+          "dry_run": true
+        },
+        "receipt_id": "f709059002d44b3497bcd419838f1607",
+        "prev_hash": "62dcef654a42d14b55c37d5edb51ad7a84d792ce8e626773c0deac3c76189a96",
+        "signer_id": "fogguard-api",
+        "entry_hash": "bd8af89f3adc6ec5fb992f1efc78798dde27a0b6d6aab13827fc7924e33b36b0",
+        "signature_b64": "zkQxYSirWv5+kp+IxmEXwOrrAFwVAvdtC6XJ6983CSVZlH/5EMaZy/AU7YYGBtpgi1nZodzEGMZlSQkpU2+LDg=="
+      },
+      {
+        "seq": 11,
+        "ts": "2026-12-07T19:00:27.051494+00:00",
+        "tenant": "campus-edge",
+        "event_type": "enforcement.observe",
+        "actor": "api-pipeline",
+        "payload_summary": {
+          "target_cidr": "203.0.113.13/32",
+          "recommended": "block"
+        },
+        "receipt_id": null,
+        "prev_hash": "bd8af89f3adc6ec5fb992f1efc78798dde27a0b6d6aab13827fc7924e33b36b0",
+        "signer_id": "fogguard-api",
+        "entry_hash": "afdfe77f5a3da6aca564170f2998159413521519a782c18491f8d27e959f459e",
+        "signature_b64": "O2WkGGh2XGoZQKu3woq2RHM1A/TdWJz9BzFtgPtVauvahroxUTEBMcGZ1ktqchhWk8Sm6dqY3jmLiSTEMqZ2Bg=="
+      }
+    ]
+  },
+  "metrics_status_code": 200,
+  "dashboard_root_status_code": 200
+}

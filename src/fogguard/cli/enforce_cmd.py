@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
+import signal
+import time
 from pathlib import Path
 from typing import Literal
 
@@ -136,3 +139,39 @@ def enforcement_dry_run_cmd(
             f"[yellow]DRY-RUN[/yellow] {res.target_cidr}: status={res.status} "
             f"(recommended={outcome.recommended_action})"
         )
+
+
+@enforcement_app.command("serve")
+def enforcement_serve_cmd(
+    state_file: Path = typer.Option(Path("artifacts/enforcement/state.json"), "--state"),
+    bundle_file: Path | None = typer.Option(None, "--policy"),
+    interval: float = typer.Option(5.0, "--interval", min=0.05),
+    max_cycles: int = typer.Option(0, "--max-cycles", min=0),
+) -> None:
+    """Run long-lived guarded enforcement daemon (periodic TTL pruning & state sync)."""
+    active_env = os.environ.get("FOGGUARD_ENFORCE_ENABLED", "false").lower() == "true"
+    bundle = _load_active_policy(bundle_file)
+    # Fail closed: observe mode unless policy defaults to enforce AND explicit opt-in env is true
+    enforce_enabled = active_env and bundle.default_mode == "enforce"
+    enforcer = GuardedEnforcer(bundle, enforce_enabled=enforce_enabled, state_path=state_file)
+    stopping = False
+
+    def _handle_signal(_sig: int, _frame: object) -> None:
+        nonlocal stopping
+        stopping = True
+
+    signal.signal(signal.SIGINT, _handle_signal)
+    if hasattr(signal, "SIGTERM"):
+        signal.signal(signal.SIGTERM, _handle_signal)
+
+    console.print(
+        f"[cyan]FogGuard Enforcer[/cyan] serving (profile={bundle.profile}, "
+        f"enforce_enabled={enforcer.enforce_enabled}, kill_switch={enforcer.kill_switch_active})"
+    )
+    cycles = 0
+    while not stopping:
+        enforcer.prune_expired()
+        cycles += 1
+        if max_cycles > 0 and cycles >= max_cycles:
+            break
+        time.sleep(interval)

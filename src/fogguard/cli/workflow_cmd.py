@@ -169,3 +169,18 @@ def workflow_run_cmd(
             f"label={res.effective_security_label} billed={res.trilemma.total_billed_ms:.2f}ms "
             f"(wait_double_bill={res.trilemma.coordinator_wait_billed_ms:.2f}ms)"
         )
+
+
+@workflow_app.command("worker")
+def workflow_worker_cmd(
+    stage: str | None = typer.Option(None, "--stage"),
+    host: str = typer.Option("127.0.0.1", "--host"),
+    port: int = typer.Option(8080, "--port"),
+) -> None:
+    """Run an OpenFaaS-compatible HTTP FaaS worker for FogGuard functions."""
+    import uvicorn
+
+    from fogguard.functions.handler import create_worker_app
+
+    worker_app = create_worker_app(default_stage=stage)
+    uvicorn.run(worker_app, host=host, port=port, log_level="info")

@@ -30,7 +30,7 @@ dashboard/dist/
 .npm_cache/
 
 # Datasets & large models (never commit >50MB or raw data)
-data/
+/data/
 *.pcap
 *.pcapng
 *.onnx
@@ -47,11 +47,13 @@ data/
 .env
 .env.*
 !.env.example
+!deploy/compose/.env.example
 *.pem
 *.key
 
-# Artifacts (keep small summary JSON/MD & .gitkeep; ignore heavy scratch/runs)
+# Artifacts (keep small summary JSON/MD & .gitkeep; ignore heavy scratch/runs/runtime state)
 artifacts/runs/
 artifacts/mlruns/
+artifacts/runtime_api/
 mlruns/
 personal_traffic.csv

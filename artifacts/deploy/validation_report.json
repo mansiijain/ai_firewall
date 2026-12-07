@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "artifact": "deploy/docker/Dockerfile.api",
+      "passed": true
+    },
+    {
+      "artifact": "deploy/docker/Dockerfile.edge-worker",
+      "passed": true
+    },
+    {
+      "artifact": "deploy/docker/Dockerfile.enforcer",
+      "passed": true
+    },
+    {
+      "artifact": "deploy/compose/docker-compose.yml",
+      "passed": true
+    },
+    {
+      "artifact": "deploy/helm/fogguard",
+      "passed": true
+    },
+    {
+      "artifact": "deploy/k3s + terraform + observability + ci",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "skipped_external_tools": [
+    "docker (not on PATH)",
+    "helm (not on PATH)",
+    "terraform (not on PATH)"
+  ]
+}

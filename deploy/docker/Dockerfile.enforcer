@@ -1,0 +1,24 @@
+# Isolated Guarded Enforcement Agent image (minimal surface, observe-mode default)
+FROM python:3.11.11-slim AS py-builder
+WORKDIR /app
+RUN pip install --no-cache-dir uv==0.5.14
+COPY pyproject.toml README.md ./
+COPY configs/contracts ./configs/contracts
+COPY src ./src
+RUN uv venv /app/.venv \
+    && uv pip install --python /app/.venv/bin/python --no-cache-dir .
+
+FROM python:3.11.11-slim AS runtime
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends nftables \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10002 enforcer \
+    && useradd --uid 10002 --gid 10002 --no-create-home --shell /usr/sbin/nologin enforcer
+COPY --from=py-builder /app/.venv /app/.venv
+COPY policies ./policies
+RUN mkdir -p /app/artifacts/enforcement && chown -R 10002:10002 /app
+ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1 FOGGUARD_DEFAULT_MODE=observe FOGGUARD_ENFORCE_ENABLED=false
+USER 10002:10002
+HEALTHCHECK --interval=20s --timeout=5s --retries=3 \
+    CMD ["fogguard", "enforcement", "status", "--json"]
+ENTRYPOINT ["fogguard", "enforcement", "serve", "--interval", "5.0"]

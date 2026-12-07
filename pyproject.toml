@@ -75,6 +75,9 @@ fogguard = "fogguard.cli.main:app"
 [tool.hatch.build.targets.wheel]
 packages = ["src/fogguard"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"configs/contracts" = "fogguard/configs/contracts"
+
 [tool.ruff]
 line-length = 100
 target-version = "py311"

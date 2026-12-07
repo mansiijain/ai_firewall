@@ -1,0 +1,134 @@
+services:
+  nats:
+    image: nats:2.10.22-alpine
+    command: ["-js", "-m", "8222", "-sd", "/tmp/nats"]
+    ports:
+      - "127.0.0.1:4222:4222"
+      - "127.0.0.1:8222:8222"
+    read_only: true
+    tmpfs:
+      - /tmp/nats:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - fogguard-internal
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8222/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  fogguard-api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.api
+    image: fogguard-api:1.0.0
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      FOGGUARD_NATS_URL: nats://nats:4222
+      FOGGUARD_ADMIN_TOKEN: ${FOGGUARD_ADMIN_TOKEN:-}
+      FOGGUARD_SECOPS_TOKEN: ${FOGGUARD_SECOPS_TOKEN:-}
+      FOGGUARD_VIEWER_TOKEN: ${FOGGUARD_VIEWER_TOKEN:-}
+      FOGGUARD_DEFAULT_MODE: observe
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    volumes:
+      - fogguard_runtime_api:/app/artifacts/runtime_api
+      - ../../policies:/app/policies:ro
+      - ../../workflows:/app/workflows:ro
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      nats:
+        condition: service_healthy
+    networks:
+      - fogguard-edge
+      - fogguard-internal
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.114.0
+    command: ["--config=/etc/otel/otel-collector.yaml"]
+    volumes:
+      - ../observability/otel-collector.yaml:/etc/otel/otel-collector.yaml:ro
+    ports:
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+      - "127.0.0.1:8889:8889"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - fogguard-internal
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=24h"
+      - "--storage.tsdb.path=/prometheus"
+    volumes:
+      - ../observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../observability/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    read_only: true
+    tmpfs:
+      - /prometheus:rw,noexec,nosuid,size=128m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - fogguard-internal
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Set GRAFANA_PASSWORD in deploy/compose/.env before compose up}
+    volumes:
+      - ../observability/grafana-dashboard.json:/var/lib/grafana/dashboards-ro/fogguard.json:ro
+      - ../observability/grafana-provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ../observability/grafana-provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+    read_only: true
+    tmpfs:
+      - /var/lib/grafana:rw,noexec,nosuid,size=64m,uid=472,gid=472
+      - /var/log/grafana:rw,noexec,nosuid,size=16m,uid=472,gid=472
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - prometheus
+    networks:
+      - fogguard-edge
+      - fogguard-internal
+
+volumes:
+  fogguard_runtime_api:
+
+networks:
+  fogguard-edge:
+    driver: bridge
+  fogguard-internal:
+    driver: bridge
+    internal: true

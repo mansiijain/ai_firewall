@@ -1,0 +1,55 @@
+replicaCount: 1
+nameOverride: ""
+fullnameOverride: ""
+
+image:
+  repository: ghcr.io/mansiijain/fogguard-api
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+enforcerImage:
+  repository: ghcr.io/mansiijain/fogguard-enforcer
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  create: true
+  automountServiceAccountToken: false
+
+service:
+  type: ClusterIP
+  port: 8000
+
+enforcement:
+  # Safe by default: never enable active firewall rules or NET_ADMIN without explicit opt-in.
+  activeMode: false
+  profile: observe-only
+
+osmotic:
+  mode: auto
+
+nats:
+  url: nats://fogguard-nats:4222
+
+resources:
+  api:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+  enforcer:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+networkPolicy:
+  enabled: true
+  allowedIngressCidr: 10.0.0.0/8
+  ingressNamespaceLabelKey: fogguard.io/ingress
+  ingressNamespaceLabelValue: allowed
+  openfaasNamespace: openfaas

@@ -1,0 +1,16 @@
+apiVersion: v2
+name: fogguard
+description: FogGuard AI Firewall control plane, serverless orchestrator, and guarded enforcement agent
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - ids
+  - fog-computing
+  - faas
+  - security
+  - firewall
+sources:
+  - https://github.com/mansiijain/ai_firewall
+maintainers:
+  - name: FogGuard Maintainers

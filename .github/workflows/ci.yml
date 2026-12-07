@@ -3,12 +3,19 @@ name: FogGuard CI
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
     branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   quality-and-tests:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
@@ -24,5 +31,163 @@ jobs:
           uv run ruff format --check src tests
       - name: Mypy type check
         run: uv run mypy src
-      - name: Pytest suite
-        run: uv run pytest -v
+      - name: Static workflow DSL lint and SARIF export
+        run: |
+          mkdir -p artifacts/workflows
+          uv run fogguard workflow lint workflows/detect-and-respond.yaml --sarif artifacts/workflows/detect-and-respond.sarif
+      - name: Validate deployment manifests
+        run: uv run fogguard deploy validate
+      - name: Pytest suite with coverage
+        run: uv run pytest -v --cov=fogguard --cov-report=xml:artifacts/coverage.xml
+      - name: Upload workflow SARIF diagnostics
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: artifacts/workflows/detect-and-respond.sarif
+          category: fogguard-workflow-ifc
+
+  dashboard-build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - name: Install and build React SPA
+        working-directory: dashboard
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+
+  security-sbom-and-containers:
+    needs: [quality-and-tests, dashboard-build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      packages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Trivy filesystem vulnerability scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          format: sarif
+          output: trivy-fs.sarif
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "0"
+      - name: Upload Trivy filesystem SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: trivy-fs.sarif
+          category: trivy-fs
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build fogguard-api image (local)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/docker/Dockerfile.api
+          push: false
+          load: true
+          tags: ghcr.io/${{ github.repository_owner }}/fogguard-api:1.0.0
+      - name: Build fogguard-edge-worker image (local)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/docker/Dockerfile.edge-worker
+          push: false
+          load: true
+          tags: ghcr.io/${{ github.repository_owner }}/fogguard-edge-worker:1.0.0
+      - name: Build fogguard-enforcer image (local)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/docker/Dockerfile.enforcer
+          push: false
+          load: true
+          tags: ghcr.io/${{ github.repository_owner }}/fogguard-enforcer:1.0.0
+      - name: Scan built container images with Trivy
+        run: |
+          for img in fogguard-api:1.0.0 fogguard-edge-worker:1.0.0 fogguard-enforcer:1.0.0; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+              aquasec/trivy:0.57.1 image --severity CRITICAL,HIGH --exit-code 0 \
+              "ghcr.io/${{ github.repository_owner }}/${img}"
+          done
+      - name: Prepare SBOM output directory
+        run: mkdir -p sboms
+      - name: Generate SPDX SBOM for fogguard-api
+        uses: anchore/sbom-action@v0.17.8
+        with:
+          image: ghcr.io/${{ github.repository_owner }}/fogguard-api:1.0.0
+          format: spdx-json
+          output-file: sboms/fogguard-api.spdx.json
+      - name: Generate SPDX SBOM for fogguard-edge-worker
+        uses: anchore/sbom-action@v0.17.8
+        with:
+          image: ghcr.io/${{ github.repository_owner }}/fogguard-edge-worker:1.0.0
+          format: spdx-json
+          output-file: sboms/fogguard-edge-worker.spdx.json
+      - name: Generate SPDX SBOM for fogguard-enforcer
+        uses: anchore/sbom-action@v0.17.8
+        with:
+          image: ghcr.io/${{ github.repository_owner }}/fogguard-enforcer:1.0.0
+          format: spdx-json
+          output-file: sboms/fogguard-enforcer.spdx.json
+      - name: Upload SPDX SBOM bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: fogguard-sboms
+          path: sboms/
+      - name: Log in to GHCR on tagged releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push fogguard-api image on release tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        id: build-api
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/docker/Dockerfile.api
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/fogguard-api:1.0.0
+      - name: Push fogguard-edge-worker image on release tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        id: build-worker
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/docker/Dockerfile.edge-worker
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/fogguard-edge-worker:1.0.0
+      - name: Push fogguard-enforcer image on release tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        id: build-enforcer
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/docker/Dockerfile.enforcer
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/fogguard-enforcer:1.0.0
+      - name: Install Cosign
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: sigstore/cosign-installer@v3.7.0
+      - name: Keyless OIDC sign published images
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          cosign sign --yes \
+            "ghcr.io/${{ github.repository_owner }}/fogguard-api@${{ steps.build-api.outputs.digest }}" \
+            "ghcr.io/${{ github.repository_owner }}/fogguard-edge-worker@${{ steps.build-worker.outputs.digest }}" \
+            "ghcr.io/${{ github.repository_owner }}/fogguard-enforcer@${{ steps.build-enforcer.outputs.digest }}"

@@ -1,0 +1,6 @@
+.DS_Store
+.git/
+.pytest_tmp/
+*.swp
+*.bak
+*.tmp

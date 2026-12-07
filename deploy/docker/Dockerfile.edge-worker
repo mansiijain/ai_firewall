@@ -1,0 +1,29 @@
+# Lightweight non-root Edge/Fog ONNX + OpenFaaS HTTP FaaS worker container
+FROM python:3.11.11-slim AS py-builder
+WORKDIR /app
+RUN pip install --no-cache-dir uv==0.5.14
+COPY pyproject.toml README.md ./
+COPY configs/contracts ./configs/contracts
+COPY src ./src
+RUN uv venv /app/.venv \
+    && uv pip install --python /app/.venv/bin/python --no-cache-dir .
+
+FROM python:3.11.11-slim AS runtime
+WORKDIR /app
+RUN groupadd --gid 10001 fogguard \
+    && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin fogguard
+COPY --from=py-builder /app/.venv /app/.venv
+COPY pyproject.toml README.md ./
+COPY configs ./configs
+COPY workflows ./workflows
+COPY policies ./policies
+COPY artifacts/workflows ./artifacts/workflows
+COPY artifacts/export ./artifacts/export
+COPY artifacts/registry ./artifacts/registry
+RUN mkdir -p /app/artifacts && chown -R 10001:10001 /app
+ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1 FOGGUARD_CONTRACTS_DIR=/app/configs/contracts FOGGUARD_STAGE=infer
+USER 10001:10001
+EXPOSE 8080
+HEALTHCHECK --interval=20s --timeout=5s --start-period=10s --retries=3 \
+    CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"]
+ENTRYPOINT ["fogguard", "workflow", "worker", "--host", "0.0.0.0", "--port", "8080"]

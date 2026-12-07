@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "fogguard.fullname" . }}-enforcer
+  labels:
+    {{- include "fogguard.labels" . | nindent 4 }}
+    app.kubernetes.io/component: enforcer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: enforcer
+  template:
+    metadata:
+      labels:
+        {{- include "fogguard.labels" . | nindent 8 }}
+        app.kubernetes.io/component: enforcer
+    spec:
+      serviceAccountName: {{ include "fogguard.fullname" . }}
+      automountServiceAccountToken: false
+      {{- if .Values.enforcement.activeMode }}
+      hostNetwork: true
+      securityContext:
+        runAsNonRoot: false
+        runAsUser: 0
+        runAsGroup: 0
+        fsGroup: 10002
+      {{- else }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10002
+        runAsGroup: 10002
+        fsGroup: 10002
+        seccompProfile:
+          type: RuntimeDefault
+      {{- end }}
+      containers:
+        - name: fogguard-enforcer
+          image: "{{ .Values.enforcerImage.repository }}:{{ .Values.enforcerImage.tag }}"
+          imagePullPolicy: {{ .Values.enforcerImage.pullPolicy }}
+          env:
+            - name: FOGGUARD_ENFORCE_ENABLED
+              value: {{ .Values.enforcement.activeMode | quote }}
+            - name: FOGGUARD_POLICY_PROFILE
+              value: {{ .Values.enforcement.profile | quote }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+              {{- if .Values.enforcement.activeMode }}
+              add:
+                - NET_ADMIN
+              {{- end }}
+          livenessProbe:
+            exec:
+              command:
+                - fogguard
+                - enforcement
+                - status
+                - --json
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          readinessProbe:
+            exec:
+              command:
+                - fogguard
+                - enforcement
+                - status
+                - --json
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            {{- toYaml .Values.resources.enforcer | nindent 12 }}
+          volumeMounts:
+            - name: tmp-dir
+              mountPath: /tmp
+            - name: enforcer-state
+              mountPath: /app/artifacts/enforcement
+      volumes:
+        - name: tmp-dir
+          emptyDir: {}
+        - name: enforcer-state
+          emptyDir: {}

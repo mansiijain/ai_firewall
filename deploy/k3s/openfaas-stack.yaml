@@ -1,0 +1,30 @@
+version: 1.0
+provider:
+  name: openfaas
+  gateway: http://127.0.0.1:8080
+
+functions:
+  fogguard-infer:
+    lang: python3-http
+    handler: ./src/fogguard/functions
+    image: ghcr.io/mansiijain/fogguard-edge-worker:1.0.0
+    environment:
+      FOGGUARD_STAGE: infer
+      FOGGUARD_OSMOTIC_MODE: auto
+    annotations:
+      topic: fogguard.flow.features.validated
+    labels:
+      fogguard.tier: edge
+      fogguard.trust_min: "2"
+
+  fogguard-decide:
+    lang: python3-http
+    handler: ./src/fogguard/functions
+    image: ghcr.io/mansiijain/fogguard-edge-worker:1.0.0
+    environment:
+      FOGGUARD_STAGE: decide
+    annotations:
+      topic: fogguard.flow.declassified
+    labels:
+      fogguard.tier: edge
+      fogguard.trust_min: "2"
