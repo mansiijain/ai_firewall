@@ -40,6 +40,16 @@ def test_redteam_load_chaos_and_adversarial_suite(tmp_path: Path) -> None:
     assert 0.0 <= adv_res["pgd5_eps025_accuracy"] <= 1.0
     assert adv_res["invariant_l_inf_norm_max"] <= 0.251
 
+    # Fresh-clone fallback (when artifacts/runs/ is absent in CI) builds & evaluates cleanly
+    fb_res = run_adversarial_and_shift_benchmark(
+        bundle_dir=tmp_path / "missing_bundle",
+        work_dir=tmp_path / "adv_fb",
+        sample_limit=24,
+        seed=42,
+    )
+    assert fb_res["is_fallback_weights"] is True
+    assert fb_res["samples_evaluated"] > 0
+
     full = run_full_redteam_suite(
         output_dir=tmp_path / "full_rt",
         load_count=10,

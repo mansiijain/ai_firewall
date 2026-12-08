@@ -18,12 +18,14 @@ import pandas as pd
 import torch
 from fastapi.testclient import TestClient
 from safetensors.torch import load_file as load_safetensors
+from safetensors.torch import save_file as save_safetensors
 
 from fogguard.data.contracts import load_contract
 from fogguard.data.synthetic import generate_synthetic_cicids2018
 from fogguard.enforcement.agent import GuardedEnforcer
 from fogguard.enforcement.drivers import NoopVirtualDriver
 from fogguard.enforcement.policy import load_policy_bundle
+from fogguard.export.onnx_export import export_run_to_onnx
 from fogguard.export.signing import ensure_signing_keypair
 from fogguard.models.neural import build_neural_model
 from fogguard.placement.simulator import run_placement_simulation
@@ -307,6 +309,51 @@ def _apply_invariant_clip(
     return np.asarray((raw_val - mean) / scale, dtype=np.float32)
 
 
+def ensure_fallback_onnx_bundle(
+    dest_dir: Path,
+    *,
+    model_name: str = "dcnn_bilstm",
+    seed: int = 42,
+) -> Path:
+    """Create a deterministic lightweight ONNX + safetensors bundle for fresh-clone tests."""
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    if (dest_dir / "preprocessor.json").exists() and (dest_dir / "model.onnx").exists():
+        return dest_dir
+
+    contract = load_contract("cicflow-v1")
+    fnames = contract.feature_names(numeric_only=True)
+    num_features = len(fnames)
+    num_classes = len(contract.classes)
+
+    torch.manual_seed(seed)
+    model = build_neural_model(model_name, num_features=num_features, num_classes=num_classes)
+    save_safetensors(model.state_dict(), os.fspath(dest_dir / "model.safetensors"))
+    prep_obj = {
+        "model": model_name,
+        "profile": "cicflow-v1",
+        "num_features": num_features,
+        "num_classes": num_classes,
+        "feature_names": fnames,
+        "classes": contract.classes,
+        "mean": [0.0] * num_features,
+        "scale": [1.0] * num_features,
+        "clip_z": 10.0,
+    }
+    (dest_dir / "preprocessor.json").write_text(json.dumps(prep_obj, indent=2), encoding="utf-8")
+    export_run_to_onnx(dest_dir)
+    return dest_dir
+
+
+def _ensure_adversarial_bundle(bundle_dir: Path, work_dir: Path, seed: int) -> tuple[Path, bool]:
+    """Return existing flagship bundle or create a deterministic lightweight fallback."""
+    if (bundle_dir / "preprocessor.json").exists() and (bundle_dir / "model.safetensors").exists():
+        return bundle_dir, False
+    fb_dir = ensure_fallback_onnx_bundle(
+        work_dir / "fallback_bundle", model_name="dcnn_bilstm", seed=seed
+    )
+    return fb_dir, True
+
+
 def run_adversarial_and_shift_benchmark(
     *,
     bundle_dir: Path = Path("artifacts/runs/cicids2018_honest_flagship"),
@@ -316,10 +363,9 @@ def run_adversarial_and_shift_benchmark(
 ) -> dict[str, Any]:
     """Run defensive invariant-bounded FGSM/PGD + distribution-shift tests against own model."""
     work_dir.mkdir(parents=True, exist_ok=True)
-    prep_path = bundle_dir / "preprocessor.json"
-    weights_path = bundle_dir / "model.safetensors"
-    if not prep_path.exists() or not weights_path.exists():
-        raise FileNotFoundError(f"Expected flagship safetensors bundle at {bundle_dir}")
+    resolved_dir, is_fallback_weights = _ensure_adversarial_bundle(bundle_dir, work_dir, seed)
+    prep_path = resolved_dir / "preprocessor.json"
+    weights_path = resolved_dir / "model.safetensors"
 
     prep: dict[str, Any] = json.loads(prep_path.read_text(encoding="utf-8"))
     feat_names = list(prep["feature_names"])
@@ -405,11 +451,14 @@ def run_adversarial_and_shift_benchmark(
             np.mean(np.argmax(model(torch.from_numpy(x_pgd)).numpy(), axis=1) == y_true)
         )
 
-    # Check INT8 ONNX transfer if model_int8.onnx exists
-    int8_path = bundle_dir / "model_int8.onnx"
+    # Check INT8/FP32 ONNX transfer if exported ONNX model exists
+    int8_path = resolved_dir / "model_int8.onnx"
+    onnx_transfer_path = int8_path if int8_path.exists() else (resolved_dir / "model.onnx")
     onnx_pgd_transfer_acc: float | None = None
-    if int8_path.exists():
-        sess = ort.InferenceSession(os.fspath(int8_path), providers=["CPUExecutionProvider"])
+    if onnx_transfer_path.exists():
+        sess = ort.InferenceSession(
+            os.fspath(onnx_transfer_path), providers=["CPUExecutionProvider"]
+        )
         onnx_logits = np.asarray(sess.run(["logits"], {"features": x_pgd})[0])
         onnx_pgd_transfer_acc = float(np.mean(np.argmax(onnx_logits, axis=1) == y_true))
 
@@ -423,8 +472,9 @@ def run_adversarial_and_shift_benchmark(
     prediction_stability = float(np.mean(shift_preds == clean_preds))
 
     return {
-        "bundle_dir": os.fspath(bundle_dir),
-        "model": str(prep["model"]),
+        "bundle_dir": os.fspath(resolved_dir),
+        "model": f"{prep['model']} (fallback-ci)" if is_fallback_weights else str(prep["model"]),
+        "is_fallback_weights": is_fallback_weights,
         "data_origin": data_origin,
         "samples_evaluated": int(len(x_raw)),
         "clean_accuracy": round(clean_acc, 4),

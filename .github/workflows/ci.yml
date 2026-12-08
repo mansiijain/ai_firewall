@@ -11,7 +11,30 @@ permissions:
   contents: read
 
 jobs:
+  dashboard-build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - name: Install and build React SPA
+        working-directory: dashboard
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+      - name: Upload built dashboard artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-dist
+          path: dashboard/dist/
+
   quality-and-tests:
+    needs: [dashboard-build]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,6 +46,11 @@ jobs:
           python-version: "3.11"
       - name: Bootstrap environment
         run: uv sync --all-groups
+      - name: Download built dashboard SPA
+        uses: actions/download-artifact@v4
+        with:
+          name: dashboard-dist
+          path: dashboard/dist
       - name: Doctor health check
         run: uv run fogguard doctor
       - name: Ruff lint and format
@@ -45,23 +73,6 @@ jobs:
         with:
           sarif_file: artifacts/workflows/detect-and-respond.sarif
           category: fogguard-workflow-ifc
-
-  dashboard-build:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: dashboard/package-lock.json
-      - name: Install and build React SPA
-        working-directory: dashboard
-        run: |
-          npm ci --ignore-scripts
-          npm run build
 
   security-sbom-and-containers:
     needs: [quality-and-tests, dashboard-build]

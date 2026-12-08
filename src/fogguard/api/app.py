@@ -22,7 +22,7 @@ from fastapi import (
     WebSocketDisconnect,
 )
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -540,7 +540,7 @@ def create_app(
         except WebSocketDisconnect:
             container.broadcaster.disconnect(ws)
 
-    # Serve production React SPA cleanly if built under dashboard/dist
+    # Serve production React SPA cleanly if built under dashboard/dist; otherwise safe fallback page
     if dashboard_dist.exists() and (dashboard_dist / "index.html").exists():
         assets_dir = dashboard_dist / "assets"
         if assets_dir.exists():
@@ -549,5 +549,21 @@ def create_app(
         @app.get("/", include_in_schema=False)
         def serve_spa_root() -> FileResponse:
             return FileResponse(dashboard_dist / "index.html")
+    else:
+
+        @app.get("/", include_in_schema=False)
+        def serve_fallback_root() -> HTMLResponse:
+            return HTMLResponse(
+                content=(
+                    "<!doctype html><html><head><title>FogGuard AI Firewall</title></head>"
+                    "<body><h1>FogGuard AI Firewall Control Plane</h1>"
+                    "<p>API running safely in observe mode. "
+                    "Build dashboard SPA via <code>cd dashboard && npm run build</code>.</p>"
+                    "<ul><li><a href='/docs'>OpenAPI Docs</a></li>"
+                    "<li><a href='/healthz'>Healthz</a></li>"
+                    "<li><a href='/metrics'>Prometheus Metrics</a></li></ul></body></html>"
+                ),
+                status_code=200,
+            )
 
     return app

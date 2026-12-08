@@ -153,9 +153,19 @@ def _softmax(logits: np.ndarray) -> np.ndarray:
 async def fn_infer(payload: dict[str, Any], ctx: InvocationContext) -> dict[str, Any]:
     """Run ONNX Runtime flagship or osmotic lite inference on flow features."""
     flagship_dir = Path(
-        str(payload.get("flagship_bundle_dir", "artifacts/runs/cicids2018_honest_flagship"))
+        str(
+            payload.get("flagship_bundle_dir")
+            or os.environ.get("FOGGUARD_FLAGSHIP_BUNDLE_DIR")
+            or "artifacts/runs/cicids2018_honest_flagship"
+        )
     )
-    lite_dir = Path(str(payload.get("lite_bundle_dir", "artifacts/runs/cicids2018_honest_lite")))
+    lite_dir = Path(
+        str(
+            payload.get("lite_bundle_dir")
+            or os.environ.get("FOGGUARD_LITE_BUNDLE_DIR")
+            or "artifacts/runs/cicids2018_honest_lite"
+        )
+    )
     chosen_dir = lite_dir if ctx.osmotic_variant == "lite" else flagship_dir
     loaded = _load_onnx_bundle(chosen_dir, ctx.model_cache)
     if loaded is None and chosen_dir != flagship_dir:

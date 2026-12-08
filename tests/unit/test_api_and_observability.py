@@ -100,3 +100,12 @@ def test_api_health_metrics_scoring_rbac_and_websocket(tmp_path: Path) -> None:
         with client.websocket_connect("/ws/stream") as ws:
             hello = ws.receive_json()
             assert hello["type"] == "hello"
+
+    # Fresh clone without dashboard/dist still serves fallback landing page 200 OK
+    no_spa_app = create_app(
+        work_dir=tmp_path / "api_no_dist",
+        dashboard_dist=tmp_path / "missing_dist",
+    )
+    with TestClient(no_spa_app) as c2:
+        root = c2.get("/")
+        assert root.status_code == 200 and "FogGuard AI Firewall" in root.text

@@ -24,6 +24,56 @@ from fogguard.workflow.parser import parse_workflow_yaml
 runner = CliRunner()
 
 
+@pytest.fixture(autouse=True)
+def _ensure_onnx_bundles(
+    tmp_path_factory: pytest.TempPathFactory,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Provide lightweight deterministic ONNX bundles when gitignored runs/ is absent in CI."""
+    flag_dir = Path("artifacts/runs/cicids2018_honest_flagship")
+    lite_dir = Path("artifacts/runs/cicids2018_honest_lite")
+    if (flag_dir / "model.onnx").exists() and (lite_dir / "model.onnx").exists():
+        return
+
+    from fogguard.redteam.suite import ensure_fallback_onnx_bundle
+
+    base = tmp_path_factory.mktemp("onnx_bundles")
+    monkeypatch.setenv(
+        "FOGGUARD_FLAGSHIP_BUNDLE_DIR",
+        str(ensure_fallback_onnx_bundle(base / "dcnn_bilstm", model_name="dcnn_bilstm")),
+    )
+    monkeypatch.setenv(
+        "FOGGUARD_LITE_BUNDLE_DIR",
+        str(ensure_fallback_onnx_bundle(base / "dcnn_bilstm_lite", model_name="dcnn_bilstm_lite")),
+    )
+
+
+def test_ci_fallback_onnx_bundle_env_override(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify exact fresh-clone env-var bundle loading path locally as well as in CI."""
+    from fogguard.redteam.suite import ensure_fallback_onnx_bundle
+
+    fb_full = ensure_fallback_onnx_bundle(tmp_path / "full", model_name="dcnn_bilstm")
+    fb_lite = ensure_fallback_onnx_bundle(tmp_path / "lite", model_name="dcnn_bilstm_lite")
+    monkeypatch.setenv("FOGGUARD_FLAGSHIP_BUNDLE_DIR", str(fb_full))
+    monkeypatch.setenv("FOGGUARD_LITE_BUNDLE_DIR", str(fb_lite))
+
+    plan = json.loads(
+        Path("artifacts/workflows/detect-and-respond.plan.json").read_text(encoding="utf-8")
+    )
+    res = WorkflowOrchestrator(osmotic_mode="auto", dry_run=True).invoke_sync(
+        plan,
+        {
+            "flow_id": "fb-probe",
+            "src_ip": "192.168.1.5",
+            "packet_count": 10,
+            "simulate_high_load": True,
+        },
+    )
+    assert "dcnn_bilstm_lite (lite)" in res.stage_outputs["infer_ids"]["model_id"]
+
+
 def test_flagship_plan_runs_end_to_end_with_real_onnx_and_ifc_declassification() -> None:
     plan_path = Path("artifacts/workflows/detect-and-respond.plan.json")
     assert plan_path.exists()
