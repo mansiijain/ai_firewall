@@ -9,13 +9,15 @@ RUN npm run build
 
 FROM python:3.11.11-slim AS py-builder
 WORKDIR /app
-ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_NO_CACHE=1
 RUN pip install --no-cache-dir uv==0.5.14
 COPY pyproject.toml README.md ./
 COPY configs/contracts ./configs/contracts
 COPY src ./src
 RUN uv venv /app/.venv \
-    && uv pip install --python /app/.venv/bin/python --no-cache-dir .
+    && uv pip install --python /app/.venv/bin/python --no-cache-dir \
+        --index-strategy unsafe-best-match \
+        --extra-index-url https://download.pytorch.org/whl/cpu .
 
 FROM python:3.11.11-slim AS runtime
 WORKDIR /app
